@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>SmartTank Pro | Simple Mobile Water Controller</title>
   <meta name="theme-color" content="#070b14">
   <meta name="description" content="Commercial IoT Water Tank Automation - Sub-30ms Real-Time Mobile Controller">
@@ -86,6 +86,23 @@
     .motor-running-anim {
       animation: pulse-slow 2s infinite ease-in-out;
     }
+
+    /* Easy to read: raises every small text size and brightens grey text in one place */
+    .text-\[8px\], .text-\[9px\], .text-\[10px\], .text-\[11px\] { font-size: 16px !important; line-height: 1.4 !important; }
+    .text-xs, .text-sm { font-size: 18px !important; line-height: 1.4 !important; }
+    .text-base { font-size: 20px !important; }
+    .text-slate-400, .text-slate-500 { color: #cbd5e1 !important; }
+    #weeklyBarChartContainer { height: 8rem; }
+    #weeklyBarChartContainer * { font-size: 13px !important; }
+    select, input[type="time"] { min-height: 48px; }
+    select:disabled, input:disabled, input:disabled + div { opacity: 0.5; }
+    .big-switch { transform: scale(1.35); transform-origin: right center; }
+    .motor-btn { width: 15rem; height: 15rem; padding: 1rem; text-align: center; }
+    /* Larger text can make a window taller than the phone, so it must scroll */
+    [id^="modal"].fixed { align-items: flex-start; overflow-y: auto; }
+    [id^="modal"].fixed > div { margin: auto; }
+    /* Technical details stay hidden until "For technician" is tapped */
+    body:not(.show-tech) .tech { display: none !important; }
   </style>
 </head>
 
@@ -93,7 +110,7 @@
 
   <!-- Mobile Sticky Top Navigation -->
   <header class="border-b border-slate-800/80 bg-slate-950/80 sticky top-0 z-40 backdrop-blur-lg">
-    <div class="max-w-md mx-auto px-4 h-15 py-3 flex items-center justify-between">
+    <div class="max-w-md mx-auto px-4 py-3 flex flex-wrap gap-2 items-center justify-between">
       
       <!-- Brand Logo & Title -->
       <div class="flex items-center space-x-2.5">
@@ -103,9 +120,8 @@
         <div>
           <h1 class="text-base font-extrabold tracking-tight text-white flex items-center gap-1.5 leading-none">
             Smart<span class="text-sky-400">Tank</span>
-            <span class="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">PRO</span>
           </h1>
-          <p class="text-[10px] text-slate-400 font-medium mt-0.5" data-i18n="app_sub">Real-Time Mobile Controller</p>
+          <p class="hidden sm:block text-[10px] text-slate-400 font-medium mt-0.5" data-i18n="app_sub">Real-Time Mobile Controller</p>
         </div>
       </div>
 
@@ -113,14 +129,14 @@
       <div class="flex items-center space-x-1.5 flex-shrink-0">
         <!-- Permanent Install App Button (Compact Icon on Navbar) -->
         <button id="btnNavInstall" onclick="triggerPwaInstall()"
-          class="w-8 h-8 rounded-xl bg-emerald-500/15 active:bg-emerald-500/30 text-emerald-400 border border-emerald-500/30 flex items-center justify-center transition shadow-sm"
+          class="tech w-11 h-11 rounded-xl bg-emerald-500/15 active:bg-emerald-500/30 text-emerald-400 border border-emerald-500/30 flex items-center justify-center transition shadow-sm"
           title="Install App on Phone">
           <i data-lucide="download" class="w-4 h-4"></i>
         </button>
 
         <!-- Compact Language Selector Pill -->
         <button onclick="openModal('modalLanguage')"
-          class="h-8 px-2 rounded-xl bg-slate-800/90 active:bg-slate-700 text-slate-200 border border-slate-700/80 text-xs font-bold transition flex items-center space-x-1 shadow-sm"
+          class="h-11 px-2 rounded-xl bg-slate-800/90 active:bg-slate-700 text-slate-200 border border-slate-700/80 text-xs font-bold transition flex items-center space-x-1 shadow-sm"
           title="Change Language">
           <i data-lucide="globe" class="w-3.5 h-3.5 text-sky-400"></i>
           <span id="currentLangLabel" class="text-[11px] font-black uppercase">EN</span>
@@ -128,21 +144,21 @@
 
         <!-- Interactive Visual Help / Guided Tour Button -->
         <button onclick="startInteractiveTour(0)"
-          class="w-8 h-8 rounded-xl bg-sky-500/10 active:bg-sky-500/20 text-sky-400 border border-sky-500/20 flex items-center justify-center transition"
+          class="w-11 h-11 rounded-xl bg-sky-500/10 active:bg-sky-500/20 text-sky-400 border border-sky-500/20 flex items-center justify-center transition"
           title="How It Works (Interactive Tour)">
           <i data-lucide="help-circle" class="w-4 h-4"></i>
         </button>
 
         <!-- Sound Toggle -->
         <button id="btnSound" onclick="toggleSound()"
-          class="w-8 h-8 rounded-xl bg-slate-800/80 active:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center transition"
+          class="w-11 h-11 rounded-xl bg-slate-800/80 active:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center transition"
           title="Toggle Sound">
           <i data-lucide="volume-2" class="w-4 h-4" id="iconSound"></i>
         </button>
 
         <!-- Add Device Button -->
         <button onclick="openModal('modalAddDevice')"
-          class="w-8 h-8 rounded-xl bg-sky-600 active:bg-sky-500 text-white flex items-center justify-center transition shadow-md shadow-sky-600/30"
+          class="tech w-11 h-11 rounded-xl bg-sky-600 active:bg-sky-500 text-white flex items-center justify-center transition shadow-md shadow-sky-600/30"
           title="Add Device">
           <i data-lucide="plus" class="w-4 h-4"></i>
         </button>
@@ -154,28 +170,8 @@
   <!-- Main Body Content (Mobile First Container) -->
   <main class="max-w-md mx-auto px-4 py-4 w-full flex-1 space-y-4">
 
-    <!-- Permanent Mobile App Install Banner -->
-    <div id="pwaInstallBanner" class="glass-card rounded-2xl p-3 border border-sky-500/30 flex items-center justify-between shadow-lg">
-      <div class="flex items-center space-x-2.5">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-sky-500 to-blue-600 flex items-center justify-center text-white shadow-md shadow-sky-500/20 flex-shrink-0">
-          <i data-lucide="smartphone" class="w-4.5 h-4.5"></i>
-        </div>
-        <div>
-          <div class="text-xs font-bold text-white flex items-center gap-1.5">
-            <span data-i18n="install_banner_title">Install SmartTank on Phone</span>
-            <span class="text-[9px] font-bold px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-300">1-Tap</span>
-          </div>
-          <p class="text-[10px] text-slate-300 mt-0.5" data-i18n="install_banner_sub">Add to home screen for 1-tap fast access like a native app!</p>
-        </div>
-      </div>
-      <button onclick="triggerPwaInstall()" class="px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-500 active:scale-95 text-white font-bold text-xs shadow-md shadow-sky-600/30 transition flex items-center gap-1 flex-shrink-0">
-        <i data-lucide="download" class="w-3.5 h-3.5"></i>
-        <span data-i18n="install_app">Install App</span>
-      </button>
-    </div>
-
     <!-- Compact Gateway Status Pill -->
-    <div class="flex items-center justify-between px-3.5 py-2 rounded-xl bg-slate-900/60 border border-slate-800/80 text-[11px] text-slate-400">
+    <div class="tech flex items-center justify-between px-3.5 py-2 rounded-xl bg-slate-900/60 border border-slate-800/80 text-[11px] text-slate-400">
       <div class="flex items-center space-x-2">
         <span id="mqttDot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
         <span id="mqttStatusText" class="font-medium text-slate-300" data-i18n="connecting">Connecting Gateway...</span>
@@ -190,6 +186,29 @@
     <div id="deviceContainer" class="space-y-4">
       <!-- Injected device cards -->
     </div>
+
+    <!-- Permanent Mobile App Install Banner -->
+    <div id="pwaInstallBanner" class="glass-card rounded-2xl p-3 border border-sky-500/30 flex items-center justify-between shadow-lg">
+      <div class="flex items-center space-x-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-sky-500 to-blue-600 flex items-center justify-center text-white shadow-md shadow-sky-500/20 flex-shrink-0">
+          <i data-lucide="smartphone" class="w-4.5 h-4.5"></i>
+        </div>
+        <div>
+          <div class="text-xs font-bold text-white flex items-center gap-1.5">
+            <span data-i18n="install_banner_title">Install SmartTank on Phone</span>
+          </div>
+          <p class="text-[10px] text-slate-300 mt-0.5" data-i18n="install_banner_sub">Add to home screen for 1-tap fast access like a native app!</p>
+        </div>
+      </div>
+      <button onclick="triggerPwaInstall()" class="px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-500 active:scale-95 text-white font-bold text-xs shadow-md shadow-sky-600/30 transition flex items-center gap-1 flex-shrink-0">
+        <i data-lucide="download" class="w-3.5 h-3.5"></i>
+        <span data-i18n="install_app">Install App</span>
+      </button>
+    </div>
+
+    <!-- Shown only until phone alerts are allowed -->
+    <button id="btnPhoneAlerts" onclick="enablePhoneAlerts()" data-i18n="alerts_btn"
+      class="hidden w-full min-h-[56px] px-4 rounded-2xl bg-amber-400 active:bg-amber-300 text-slate-950 text-base font-bold"></button>
 
     <!-- Empty State -->
     <div id="emptyState" class="hidden text-center py-12 px-4 glass-card rounded-3xl border border-slate-800">
@@ -225,12 +244,12 @@
           <div>
             <h3 class="text-xs font-bold text-white flex items-center gap-1.5">
               <span data-i18n="history_title">Weekly Usage & Motor History</span>
-              <span class="text-[9px] font-mono font-bold px-1.5 py-0.2 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/20" data-i18n="auto_recorded">In Chip</span>
+              <span class="text-[9px] font-mono font-bold px-1.5 py-0.2 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/20 tech" data-i18n="auto_recorded">In Chip</span>
             </h3>
             <p class="text-[10px] text-slate-400" data-i18n="history_subtitle">Automatic run tracking & daily schedule insights</p>
           </div>
         </div>
-        <button onclick="refreshHistoryFromDevice()" class="p-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 active:scale-95 text-slate-300 transition" title="Sync from Chip">
+        <button onclick="refreshHistoryFromDevice()" class="tech p-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 active:scale-95 text-slate-300 transition" title="Sync from Chip">
           <i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i>
         </button>
       </div>
@@ -255,7 +274,7 @@
       <div>
         <div class="flex items-center justify-between text-[10px] text-slate-400 mb-1.5 font-medium">
           <span data-i18n="chart_label">Daily Runtime (Last 7 Days)</span>
-          <span class="text-slate-500 font-mono text-[9px]" id="chartRangeLabel">7 Days</span>
+          <span class="text-slate-500 font-mono text-[9px]" id="chartRangeLabel" hidden>7 Days</span>
         </div>
         <div class="flex items-end justify-between gap-1.5 h-16 pt-2 pb-1 px-2 bg-slate-950/70 rounded-2xl border border-slate-900" id="weeklyBarChartContainer">
           <!-- Populated by JS -->
@@ -266,7 +285,7 @@
       <div>
         <div class="text-[10px] uppercase font-bold text-slate-400 tracking-wider mb-2 flex items-center justify-between">
           <span data-i18n="recent_runs">Recent Motor Sessions</span>
-          <span class="text-[9px] text-slate-500" id="historySessionCount">0 Runs</span>
+          <span class="tech text-[9px] text-slate-500" id="historySessionCount">0 Runs</span>
         </div>
         <div id="recentSessionsList" class="space-y-1.5 max-h-48 overflow-y-auto terminal-scroll">
           <!-- Populated by JS -->
@@ -274,8 +293,8 @@
       </div>
     </div>
 
-    <!-- Collapsible Activity History Drawer (Optimized for Phones) -->
-    <div class="glass-card rounded-2xl border border-slate-800 overflow-hidden">
+    <!-- Technical event log -->
+    <div class="tech glass-card rounded-2xl border border-slate-800 overflow-hidden">
       <button onclick="toggleLogVisibility()" class="w-full px-4 py-3 flex items-center justify-between text-left text-xs font-bold text-slate-300 active:bg-slate-800/50 transition">
         <div class="flex items-center space-x-2">
           <i data-lucide="history" class="w-4 h-4 text-sky-400"></i>
@@ -306,7 +325,7 @@
 
   <!-- Mobile Footer -->
   <footer class="py-3 text-center text-[10px] text-slate-500">
-    SmartTank Pro • 50-Year Zero-Maintenance Architecture
+    <button id="btnTech" onclick="toggleTech()" class="min-h-[44px] px-4 underline" data-i18n="tech_show"></button>
   </footer>
 
   <!-- ========================================================================= -->
@@ -648,7 +667,7 @@
     const I18N = {
       en: {
         label: "English",
-        app_sub: "Real-Time Mobile Controller",
+        app_sub: "Water motor control",
         add: "Add",
         connecting: "Connecting Gateway...",
         auto_sync: "Auto-Sync",
@@ -672,36 +691,38 @@
         link_btn: "Link Controller",
         start_motor: "START MOTOR",
         stop_motor: "STOP MOTOR",
-        tap_to_run: "TAP TO RUN",
-        tap_to_stop: "TAP TO SHUT OFF",
+        tap_to_run: "Tap to start",
+        tap_to_stop: "Tap to stop",
         motor_running: "MOTOR RUNNING",
         motor_stopped: "MOTOR STOPPED",
-        tank_header: "Overhead Tank",
-        tank_normal: "Normal / Refill Ready",
-        tank_full: "💧 100% FULL (Auto-Cut)",
+        tank_header: "Roof tank",
+        tank_normal: "Tank is not full",
+        tank_full: "Tank is full",
         badge_full: "FULL",
         badge_normal: "NORMAL",
-        online: "ONLINE",
-        offline: "OFFLINE",
-        connecting_hw: "Connecting to controller...",
-        offline_msg: "Device is offline or lost Wi-Fi",
-        check_controller: "CHECK CONTROLLER",
+        online: "Connected",
+        offline: "Not connected",
+        connecting_hw: "Please wait...",
+        offline_msg: "Check power and Wi-Fi at the motor box",
+        check_controller: "Cannot control the motor now",
         remove: "Remove",
         confirm_remove: "Remove device {id} from this phone?",
         uptime: "Uptime",
         run: "Run",
-        presets_title: "Smart Presets & Safety",
+        presets_title: "Settings",
         active_badge: "ACTIVE",
-        chip_synced: "In Chip (EEPROM)",
-        chip_saving: "Saving to Chip...",
+        chip_synced: "Saved",
+        chip_saving: "Saving...",
         sync_chip: "Sync from Chip",
-        morning_timer_title: "Morning Water Timer",
-        morning_timer_desc: "Automatically turns motor ON at this time to catch municipal supply.",
+        morning_timer_title: "Start every day",
+        morning_timer_desc: "The motor starts by itself at these times.",
+        add_time: "Add time",
+        remove_time: "Remove time",
         daily: "Daily",
-        max_runtime_title: "Motor Safety Lock (Max Run)",
-        max_runtime_desc: "Shuts motor off if running continuously to protect pump from coil burnout.",
-        full_tank_safety: "100% Full Auto-Cut",
-        full_tank_desc: "Auto-shuts motor off within 5 seconds when tank reaches 100% full.",
+        max_runtime_title: "Longest running time",
+        max_runtime_desc: "The motor stops after this time, even if the tank is not full.",
+        full_tank_safety: "Stop when tank is full",
+        full_tank_desc: "Keep this ON.",
         locked_badge: "LOCKED",
         protected_badge: "PROTECTED",
         chime_title: "Phone Tank Full Chime",
@@ -723,38 +744,61 @@
         ota_failed: "Update Failed",
         install_app: "Install App",
         install_banner_title: "Install SmartTank on Phone",
-        install_banner_sub: "Add to home screen for 1-tap fast access like a native app!",
-        tour_step1_title: "Big Motor Button (Tap to Start / Stop)",
-        tour_step1_desc: "Tap this big round button to start pumping water. Tap again to stop. Green = Motor ON, Red = Motor OFF.",
-        tour_step2_title: "Water Tank Level & Auto-Cut",
-        tour_step2_desc: "Shows your roof tank. When it reaches 100% FULL, the motor cuts off automatically in 5 seconds so water NEVER spills.",
-        tour_step3_title: "Morning Water Timer & Safety",
-        tour_step3_desc: "Set morning municipal water time here. Motor runs on time and auto-shuts off after 60 mins to prevent motor coil burnout.",
+        install_banner_sub: "Open it with one tap from your home screen.",
+        tour_step1_title: "Motor button",
+        tour_step1_desc: "Green button: tap to start the motor. Red button: tap to stop it.",
+        tour_step2_title: "Is the tank full?",
+        tour_step2_desc: "This shows if the tank is full. You will see a message when the motor stops because the tank is full.",
+        tour_step3_title: "Start every day",
+        tour_step3_desc: "Choose a time here and turn the switch on. The motor will start at that time every day.",
         tour_step4_title: "1-Tap Home Screen App",
         tour_step4_desc: "Install SmartTank on your home screen so you can open it anytime like a native app without Chrome!",
         tour_finish: "Start Using SmartTank &rarr;",
         tour_step_counter: "Step {step} of 4",
-        history_title: "Weekly Motor & Water Usage",
-        history_subtitle: "Automatic run tracking & daily schedule insights",
+        history_title: "Motor history",
+        history_subtitle: "When the motor ran, and for how long",
         stat_runtime: "This Week",
         stat_water: "Water Filled",
         stat_power: "Power Units",
-        chart_label: "Daily Runtime (Last 7 Days)",
-        recent_runs: "Recent Motor Sessions",
+        chart_label: "Minutes each day",
+        recent_runs: "Last few times",
         auto_recorded: "In Chip",
-        no_runs_yet: "No motor runs recorded yet. Start your motor or wait for schedule to see insights!",
-        trigger_schedule: "Morning Schedule",
-        trigger_touch: "Touch Sensor",
-        trigger_app: "Mobile App",
+        no_runs_yet: "The motor has not run yet.",
+        trigger_schedule: "Daily timer",
+        trigger_touch: "Touch button",
+        trigger_app: "Phone",
         trigger_manual: "Web Button",
-        reason_tank_full: "Tank Full (Auto-Cut)",
-        reason_safety: "Safety Limit (Auto-Cut)",
+        reason_tank_full: "Tank full",
+        reason_safety: "Time limit",
         reason_stopped: "Stopped Manually",
+        status_unknown: "Not known right now",
+        check_internet: "Check this phone's internet",
+        running_for: "Running for {m} min",
+        minutes: "{m} minutes",
+        today: "Today",
+        yesterday: "Yesterday",
+        ok: "OK",
+        notice_full_title: "Tank full. Motor stopped.",
+        notice_full_text: "You do not need to do anything.",
+        notice_timer_title: "Time limit reached. Motor stopped.",
+        notice_timer_text: "Please check the water in the tank.",
+        notice_blocked_title: "Motor did not start. Tank is full.",
+        notice_blocked_text: "Try again after some water is used. If the tank is not full, call your technician.",
+        notice_skipped_title: "Daily start skipped. Tank is full.",
+        notice_skipped_text: "If the tank is not full, call your technician.",
+        notice_noreply_title: "The motor box did not answer.",
+        notice_noreply_text: "Try again. To stop the motor now, turn off its main switch.",
+        alerts_btn: "🔔 Turn on phone alerts",
+        alerts_ready: "Phone alerts are on. They work while SmartTank is still open in the background.",
+        autocut_off_warn: "Warning: the motor will not stop when the tank is full",
+        autocut_confirm: "The motor will NOT stop when the tank is full. Water may overflow. Turn this off?",
+        tech_show: "For technician",
+        tech_hide: "Hide technician options",
         ran_for: "Ran for"
       },
       hi: {
         label: "हिंदी",
-        app_sub: "लाइव मोबाइल कंट्रोलर",
+        app_sub: "पानी की मोटर का कंट्रोल",
         add: "जोड़ें",
         connecting: "गेटवे से जुड़ रहा है...",
         auto_sync: "ऑटो-सिंक",
@@ -782,32 +826,34 @@
         tap_to_stop: "बंद करने के लिए दबाएं",
         motor_running: "मोटर चालू है",
         motor_stopped: "मोटर बंद है",
-        tank_header: "छत की पानी की टंकी",
-        tank_normal: "पानी सामान्य / भरने को तैयार",
-        tank_full: "💧 टंकी पूरी भर गई (ऑटो-कट)",
+        tank_header: "छत की टंकी",
+        tank_normal: "टंकी अभी भरी नहीं है",
+        tank_full: "टंकी भर गई है",
         badge_full: "फुल (100%)",
         badge_normal: "तैयार",
-        online: "ऑनलाइन",
-        offline: "ऑफलाइन",
-        connecting_hw: "कंट्रोलर से जुड़ रहा है...",
-        offline_msg: "डिवाइस बंद है या वाई-फाई कटा है",
-        check_controller: "कंट्रोलर चेक करें",
+        online: "जुड़ा है",
+        offline: "जुड़ा नहीं है",
+        connecting_hw: "कृपया रुकें...",
+        offline_msg: "मोटर बॉक्स की बिजली और वाई-फाई देखें",
+        check_controller: "अभी मोटर कंट्रोल नहीं हो सकती",
         remove: "हटाएं",
         confirm_remove: "क्या आप डिवाइस {id} को इस फोन से हटाना चाहते हैं?",
         uptime: "चालू समय",
         run: "रन",
-        presets_title: "स्मार्ट टाइमर और सुरक्षा सेटिंग्स",
+        presets_title: "सेटिंग्स",
         active_badge: "चालू",
-        chip_synced: "चिप में सुरक्षित (EEPROM)",
-        chip_saving: "चिप में सेव हो रहा है...",
+        chip_synced: "सेव है",
+        chip_saving: "सेव हो रहा है...",
         sync_chip: "चिप से रीफ्रेश करें",
-        morning_timer_title: "सुबह का ऑटो-स्टार्ट टाइमर",
-        morning_timer_desc: "सरकारी पानी आने के समय मोटर अपने आप चालू हो जाएगी।",
+        morning_timer_title: "रोज़ अपने आप चालू",
+        morning_timer_desc: "इन समय पर मोटर अपने आप चालू होगी।",
+        add_time: "समय जोड़ें",
+        remove_time: "समय हटाएँ",
         daily: "रोजाना",
-        max_runtime_title: "मोटर सुरक्षा लॉक (मैक्स रनटाइम)",
-        max_runtime_desc: "मोटर को लगातार चलने से रोककर मोटर कॉइल जलने से बचाता है।",
-        full_tank_safety: "100% टंकी फुल ऑटो-कट",
-        full_tank_desc: "टंकी भरते ही 5 सेकंड में मोटर अपने आप बंद हो जाती है।",
+        max_runtime_title: "ज़्यादा से ज़्यादा समय",
+        max_runtime_desc: "इस समय के बाद मोटर बंद हो जाएगी, चाहे टंकी न भरी हो।",
+        full_tank_safety: "टंकी भरने पर बंद",
+        full_tank_desc: "इसे हमेशा चालू रखें।",
         locked_badge: "सुरक्षित",
         protected_badge: "सुरक्षित",
         chime_title: "टंकी फुल होने पर फोन पर घंटी",
@@ -829,38 +875,61 @@
         ota_failed: "अपडेट विफल",
         install_app: "ऐप इंस्टॉल करें",
         install_banner_title: "स्मार्टटैंक को होम स्क्रीन पर जोड़ें",
-        install_banner_sub: "यूट्यूब या व्हाट्सऐप की तरह 1-टच में खोलने के लिए फोन पर जोड़ें!",
-        tour_step1_title: "बड़ा मोटर बटन (चालू / बंद करें)",
-        tour_step1_desc: "यह आपकी मोटर का मुख्य बटन है। इसे दबाते ही मोटर चालू हो जाएगी, दोबारा दबाने से बंद। हरा = चालू, लाल = बंद।",
-        tour_step2_title: "पानी की टंकी और 100% ऑटो-कट",
-        tour_step2_desc: "यह आपकी छत की टंकी है। जैसे ही टंकी पूरी भर जाएगी, मोटर 5 सेकंड में खुद बंद हो जाएगी ताकि पानी कभी ओवरफ्लो न हो।",
-        tour_step3_title: "सुबह का टाइमर और सुरक्षा लॉक",
-        tour_step3_desc: "यहाँ से सुबह सरकारी पानी आने का समय सेट करें। मोटर अपने समय पर चलेगी और 60 मिनट बाद खुद बंद होकर मोटर को जलने से बचाएगी।",
+        install_banner_sub: "होम स्क्रीन से एक टच में खोलें।",
+        tour_step1_title: "मोटर का बटन",
+        tour_step1_desc: "हरा बटन दबाने से मोटर चालू होगी। लाल बटन दबाने से बंद होगी।",
+        tour_step2_title: "क्या टंकी भर गई?",
+        tour_step2_desc: "यहाँ दिखेगा कि टंकी भरी है या नहीं। टंकी भरने पर मोटर बंद होगी तो यहाँ संदेश दिखेगा।",
+        tour_step3_title: "रोज़ अपने आप चालू",
+        tour_step3_desc: "यहाँ समय चुनें और स्विच चालू करें। मोटर रोज़ उसी समय चालू होगी।",
         tour_step4_title: "1-टच फोन ऐप बनाएं",
         tour_step4_desc: "स्मार्टटैंक को अपने फोन की होम स्क्रीन पर जोड़ें, ताकि आप इसे व्हाट्सऐप की तरह सीधे 1 टच में खोल सकें!",
         tour_finish: "ऐप शुरू करें &rarr;",
         tour_step_counter: "चरण {step} / 4",
-        history_title: "हफ्ते का मोटर व पानी रिकॉर्ड",
-        history_subtitle: "दैनिक मोटर चलने का समय और पानी का हिसाब",
+        history_title: "मोटर कब चली",
+        history_subtitle: "मोटर कब और कितनी देर चली",
         stat_runtime: "इस हफ्ते",
         stat_water: "पानी भरा",
         stat_power: "बिजली यूनिट",
-        chart_label: "दैनिक समय (पिछले 7 दिन)",
-        recent_runs: "हाल ही में चली मोटर",
+        chart_label: "रोज़ कितने मिनट चली",
+        recent_runs: "पिछली कुछ बार",
         auto_recorded: "चिप में सुरक्षित",
-        no_runs_yet: "अभी तक कोई मोटर रिकॉर्ड नहीं है। मोटर चलाने पर यहाँ चार्ट दिखेगा!",
-        trigger_schedule: "सुबह का टाइमर",
-        trigger_touch: "टच स्विच",
-        trigger_app: "मोबाइल ऐप",
+        no_runs_yet: "मोटर अभी तक नहीं चली है।",
+        trigger_schedule: "रोज़ का टाइमर",
+        trigger_touch: "टच बटन",
+        trigger_app: "फोन",
         trigger_manual: "वेब बटन",
-        reason_tank_full: "टंकी फुल (ऑटो-कट)",
-        reason_safety: "सुरक्षा लिमिट ऑटो-ऑफ",
+        reason_tank_full: "टंकी भर गई",
+        reason_safety: "समय पूरा हुआ",
         reason_stopped: "हाथ से बंद किया",
+        status_unknown: "अभी पता नहीं",
+        check_internet: "इस फोन का इंटरनेट देखें",
+        running_for: "{m} मिनट से चल रही है",
+        minutes: "{m} मिनट",
+        today: "आज",
+        yesterday: "कल",
+        ok: "ठीक है",
+        notice_full_title: "टंकी भर गई। मोटर बंद हो गई।",
+        notice_full_text: "आपको कुछ करने की ज़रूरत नहीं है।",
+        notice_timer_title: "समय पूरा हुआ। मोटर बंद हो गई।",
+        notice_timer_text: "कृपया टंकी में पानी देख लें।",
+        notice_blocked_title: "मोटर चालू नहीं हुई। टंकी भरी है।",
+        notice_blocked_text: "थोड़ा पानी इस्तेमाल होने के बाद फिर कोशिश करें। अगर टंकी भरी नहीं है, तो मिस्त्री को बुलाएं।",
+        notice_skipped_title: "आज टाइमर से मोटर नहीं चली। टंकी भरी है।",
+        notice_skipped_text: "अगर टंकी भरी नहीं है, तो मिस्त्री को बुलाएं।",
+        notice_noreply_title: "मोटर बॉक्स से जवाब नहीं आया।",
+        notice_noreply_text: "फिर कोशिश करें। मोटर अभी बंद करनी हो तो उसका मेन स्विच बंद करें।",
+        alerts_btn: "🔔 फोन अलर्ट चालू करें",
+        alerts_ready: "फोन अलर्ट चालू हैं। ये तभी आएंगे जब SmartTank पीछे खुला रहेगा।",
+        autocut_off_warn: "ध्यान दें: टंकी भरने पर मोटर बंद नहीं होगी",
+        autocut_confirm: "टंकी भरने पर मोटर बंद नहीं होगी। पानी बाहर बह सकता है। क्या इसे बंद करना है?",
+        tech_show: "मिस्त्री के लिए",
+        tech_hide: "मिस्त्री वाले विकल्प छुपाएं",
         ran_for: "चली"
       },
       hinglish: {
         label: "Hinglish",
-        app_sub: "Live Mobile Controller",
+        app_sub: "Paani ki motor ka control",
         add: "Add",
         connecting: "Connecting Gateway...",
         auto_sync: "Auto-Sync",
@@ -884,36 +953,38 @@
         link_btn: "Controller Link Karein",
         start_motor: "START MOTOR",
         stop_motor: "STOP MOTOR",
-        tap_to_run: "CHALANE KE LIYE DABAYE",
-        tap_to_stop: "BAND KARNE KE LIYE DABAYE",
+        tap_to_run: "Chalu karne ke liye dabayein",
+        tap_to_stop: "Band karne ke liye dabayein",
         motor_running: "MOTOR CHALU HAI",
         motor_stopped: "MOTOR BAND HAI",
-        tank_header: "Chhat Ki Tanki",
-        tank_normal: "Normal / Bharne Ke Liye Ready",
-        tank_full: "💧 TANKI 100% FULL (Auto-Cut)",
+        tank_header: "Chhat ki tanki",
+        tank_normal: "Tanki abhi full nahi hai",
+        tank_full: "Tanki full ho gayi hai",
         badge_full: "FULL",
         badge_normal: "READY",
-        online: "ONLINE",
-        offline: "OFFLINE",
-        connecting_hw: "Connecting to controller...",
-        offline_msg: "Device offline hai ya Wi-Fi disconnected",
-        check_controller: "CHECK CONTROLLER",
+        online: "Connected",
+        offline: "Connected nahi",
+        connecting_hw: "Thoda rukiye...",
+        offline_msg: "Motor box ki bijli aur Wi-Fi dekhein",
+        check_controller: "Abhi motor control nahi ho sakti",
         remove: "Remove",
         confirm_remove: "Device {id} ko remove karein?",
         uptime: "Uptime",
         run: "Run",
-        presets_title: "Smart Presets & Safety",
+        presets_title: "Settings",
         active_badge: "ACTIVE",
-        chip_synced: "Chip EEPROM Me Safe",
-        chip_saving: "Chip Me Save Ho Raha...",
+        chip_synced: "Saved",
+        chip_saving: "Save ho raha hai...",
         sync_chip: "Chip Se Sync Karein",
-        morning_timer_title: "Subah Ka Auto-Start Timer",
-        morning_timer_desc: "Municipal water supply aane par motor apne aap chalu ho jayegi.",
+        morning_timer_title: "Roz apne aap chalu",
+        morning_timer_desc: "In time par motor apne aap chalu hogi.",
+        add_time: "Time add karein",
+        remove_time: "Time hatayein",
         daily: "Daily",
-        max_runtime_title: "Motor Safety Lock (Max Run)",
-        max_runtime_desc: "Motor ko continuous chalne se rok kar coil jalne se bachata hai.",
-        full_tank_safety: "100% Full Auto-Cut",
-        full_tank_desc: "Tanki bharte hi 5 second mein motor apne aap band ho jati hai.",
+        max_runtime_title: "Zyada se zyada time",
+        max_runtime_desc: "Is time ke baad motor band ho jayegi, chahe tanki full na ho.",
+        full_tank_safety: "Tanki full hone par band",
+        full_tank_desc: "Ise hamesha ON rakhein.",
         locked_badge: "LOCKED",
         protected_badge: "PROTECTED",
         chime_title: "Tanki Full Phone Alert",
@@ -935,38 +1006,61 @@
         ota_failed: "Update Fail Hua",
         install_app: "App Install Karein",
         install_banner_title: "SmartTank Phone Mein Install Karein",
-        install_banner_sub: "Home screen par add karein, WhatsApp ki tarah 1-touch mein direct khulega!",
-        tour_step1_title: "Bada Motor Button (Tap to Start / Stop)",
-        tour_step1_desc: "Yeh aapka main switch hai. Ek baar dabate hi motor chalu ho jayegi, dubara dabane se band. Green = Chalu, Red = Band.",
-        tour_step2_title: "Chhat Ki Tanki & Auto-Cut",
-        tour_step2_desc: "Yeh aapki chhat ki tanki hai. Tanki full hote hi motor 5 second mein apne aap band ho jayegi taaki overflow na ho.",
-        tour_step3_title: "Subah Ka Timer & Safety Lock",
-        tour_step3_desc: "Subah supply paani aane ka time set karein. Motor time par chalu hogi aur 60 min safety lock se motor kabhi nahi jalegi.",
+        install_banner_sub: "Home screen se ek touch mein kholein.",
+        tour_step1_title: "Motor ka button",
+        tour_step1_desc: "Green button dabane se motor chalu hogi. Red button dabane se band hogi.",
+        tour_step2_title: "Kya tanki full hai?",
+        tour_step2_desc: "Yahan dikhega ki tanki full hai ya nahi. Tanki full hone par motor band hogi to message dikhega.",
+        tour_step3_title: "Roz apne aap chalu",
+        tour_step3_desc: "Yahan time chunein aur switch ON karein. Motor roz usi time chalu hogi.",
         tour_step4_title: "1-Tap Home Screen App",
         tour_step4_desc: "SmartTank ko phone screen par add karein, taaki WhatsApp ki tarah bina Chrome khole direct use kar sakein!",
         tour_finish: "Shuru Karein &rarr;",
         tour_step_counter: "Step {step} of 4",
-        history_title: "Weekly Motor & Water Usage",
-        history_subtitle: "Daily motor run time aur paani ka hisaab",
+        history_title: "Motor kab chali",
+        history_subtitle: "Motor kab aur kitni der chali",
         stat_runtime: "Is Hafte",
         stat_water: "Paani Bhara",
         stat_power: "Bijli Units",
-        chart_label: "Daily Time (Last 7 Days)",
-        recent_runs: "Recent Motor Runs",
+        chart_label: "Roz kitne minute chali",
+        recent_runs: "Pichli kuch baar",
         auto_recorded: "Chip Safe",
-        no_runs_yet: "Abhi koi run record nahi hai. Motor chalne par yahan chart dikhega!",
-        trigger_schedule: "Morning Timer",
-        trigger_touch: "Touch Switch",
-        trigger_app: "Mobile App",
+        no_runs_yet: "Motor abhi tak nahi chali hai.",
+        trigger_schedule: "Daily timer",
+        trigger_touch: "Touch button",
+        trigger_app: "Phone",
         trigger_manual: "Web Button",
-        reason_tank_full: "Tanki Full (Auto-Cut)",
-        reason_safety: "Safety Limit Cutoff",
+        reason_tank_full: "Tanki full",
+        reason_safety: "Time pura hua",
         reason_stopped: "Band Kiya",
+        status_unknown: "Abhi pata nahi",
+        check_internet: "Is phone ka internet dekhein",
+        running_for: "{m} minute se chal rahi hai",
+        minutes: "{m} minute",
+        today: "Aaj",
+        yesterday: "Kal",
+        ok: "Theek hai",
+        notice_full_title: "Tanki full. Motor band ho gayi.",
+        notice_full_text: "Aapko kuch karne ki zaroorat nahi hai.",
+        notice_timer_title: "Time pura hua. Motor band ho gayi.",
+        notice_timer_text: "Tanki mein paani check kar lein.",
+        notice_blocked_title: "Motor chalu nahi hui. Tanki full hai.",
+        notice_blocked_text: "Thoda paani use hone ke baad phir try karein. Agar tanki full nahi hai, to mistri ko bulayein.",
+        notice_skipped_title: "Aaj timer se motor nahi chali. Tanki full hai.",
+        notice_skipped_text: "Agar tanki full nahi hai, to mistri ko bulayein.",
+        notice_noreply_title: "Motor box se jawab nahi aaya.",
+        notice_noreply_text: "Phir try karein. Motor abhi band karni ho to uska main switch band karein.",
+        alerts_btn: "🔔 Phone alert chalu karein",
+        alerts_ready: "Phone alert chalu hain. Ye tabhi aayenge jab SmartTank background mein khula rahega.",
+        autocut_off_warn: "Dhyan dein: tanki full hone par motor band nahi hogi",
+        autocut_confirm: "Tanki full hone par motor band NAHI hogi. Paani overflow ho sakta hai. Kya ise band karna hai?",
+        tech_show: "Technician ke liye",
+        tech_hide: "Technician options chupayein",
         ran_for: "Chali"
       },
       pa: {
         label: "ਪੰਜਾਬੀ",
-        app_sub: "ਲਾਈਵ ਮੋਬਾਈਲ ਕੰਟਰੋਲਰ",
+        app_sub: "ਪਾਣੀ ਵਾਲੀ ਮੋਟਰ ਦਾ ਕੰਟਰੋਲ",
         add: "ਜੋੜੋ",
         connecting: "ਗੇਟਵੇਅ ਨਾਲ ਜੁੜ ਰਿਹਾ ਹੈ...",
         auto_sync: "ਆਟੋ-ਸਿੰਕ",
@@ -994,32 +1088,34 @@
         tap_to_stop: "ਬੰਦ ਕਰਨ ਲਈ ਦਬਾਓ",
         motor_running: "ਮੋਟਰ ਚੱਲ ਰਹੀ ਹੈ",
         motor_stopped: "ਮੋਟਰ ਬੰਦ ਹੈ",
-        tank_header: "ਛੱਤ ਦੀ ਪਾਣੀ ਵਾਲੀ ਟੈਂਕੀ",
-        tank_normal: "ਪਾਣੀ ਆਮ / ਭਰਨ ਲਈ ਤਿਆਰ",
-        tank_full: "💧 ਟੈਂਕੀ ਪੂਰੀ ਭਰ ਗਈ (ਆਟੋ-ਕੱਟ)",
+        tank_header: "ਛੱਤ ਵਾਲੀ ਟੈਂਕੀ",
+        tank_normal: "ਟੈਂਕੀ ਅਜੇ ਭਰੀ ਨਹੀਂ ਹੈ",
+        tank_full: "ਟੈਂਕੀ ਭਰ ਗਈ ਹੈ",
         badge_full: "ਫੁੱਲ (100%)",
         badge_normal: "ਤਿਆਰ",
-        online: "ਔਨਲਾਈਨ",
-        offline: "ਔਫਲਾਈਨ",
-        connecting_hw: "ਕੰਟਰੋਲਰ ਨਾਲ ਜੁੜ ਰਿਹਾ ਹੈ...",
-        offline_msg: "ਡਿਵਾਈਸ ਬੰਦ ਹੈ ਜਾਂ ਵਾਈ-ਫਾਈ ਨਹੀਂ ਹੈ",
-        check_controller: "ਕੰਟਰੋਲਰ ਚੈੱਕ ਕਰੋ",
+        online: "ਜੁੜਿਆ ਹੈ",
+        offline: "ਜੁੜਿਆ ਨਹੀਂ ਹੈ",
+        connecting_hw: "ਕਿਰਪਾ ਕਰਕੇ ਰੁਕੋ...",
+        offline_msg: "ਮੋਟਰ ਬਾਕਸ ਦੀ ਬਿਜਲੀ ਅਤੇ ਵਾਈ-ਫਾਈ ਦੇਖੋ",
+        check_controller: "ਹੁਣੇ ਮੋਟਰ ਕੰਟਰੋਲ ਨਹੀਂ ਹੋ ਸਕਦੀ",
         remove: "ਹਟਾਓ",
         confirm_remove: "ਕੀ ਤੁਸੀਂ ਡਿਵਾਈਸ {id} ਨੂੰ ਹਟਾਉਣਾ ਚਾਹੁੰਦੇ ਹੋ?",
         uptime: "ਚਾਲੂ ਸਮਾਂ",
         run: "ਰਨ",
-        presets_title: "ਸਮਾਰਟ ਟਾਈਮਰ ਅਤੇ ਸੁਰੱਖਿਆ",
+        presets_title: "ਸੈਟਿੰਗਾਂ",
         active_badge: "ਚਾਲੂ",
-        chip_synced: "ਚਿੱਪ 'ਚ ਸੁਰੱਖਿਅਤ (EEPROM)",
-        chip_saving: "ਚਿੱਪ 'ਚ ਸੇਵ ਹੋ ਰਿਹਾ...",
+        chip_synced: "ਸੇਵ ਹੈ",
+        chip_saving: "ਸੇਵ ਹੋ ਰਿਹਾ ਹੈ...",
         sync_chip: "ਚਿੱਪ ਤੋਂ ਸਿੰਕ ਕਰੋ",
-        morning_timer_title: "ਸਵੇਰ ਦਾ ਆਟੋ-ਸਟਾਰਟ ਟਾਈਮਰ",
-        morning_timer_desc: "ਸਰਕਾਰੀ ਪਾਣੀ ਆਉਣ 'ਤੇ ਮੋਟਰ ਆਪਣੇ ਆਪ ਚਾਲੂ ਹੋ ਜਾਵੇਗੀ।",
+        morning_timer_title: "ਰੋਜ਼ ਆਪਣੇ ਆਪ ਚਾਲੂ",
+        morning_timer_desc: "ਇਨ੍ਹਾਂ ਸਮਿਆਂ 'ਤੇ ਮੋਟਰ ਆਪਣੇ ਆਪ ਚਾਲੂ ਹੋਵੇਗੀ।",
+        add_time: "ਸਮਾਂ ਜੋੜੋ",
+        remove_time: "ਸਮਾਂ ਹਟਾਓ",
         daily: "ਰੋਜ਼ਾਨਾ",
-        max_runtime_title: "ਮੋਟਰ ਸੁਰੱਖਿਆ ਲਾਕ (ਵੱਧ ਤੋਂ ਵੱਧ ਸਮਾਂ)",
-        max_runtime_desc: "ਮੋਟਰ ਨੂੰ ਲਗਾਤਾਰ ਚੱਲਣ ਤੋਂ ਰੋਕ ਕੇ ਸੜਨ ਤੋਂ ਬਚਾਉਂਦਾ ਹੈ।",
-        full_tank_safety: "100% ਟੈਂਕੀ ਫੁੱਲ ਆਟੋ-ਕੱਟ",
-        full_tank_desc: "ਟੈਂਕੀ ਭਰਦੇ ਹੀ 5 ਸੈਕਿੰਡ ਵਿੱਚ ਮੋਟਰ ਆਪਣੇ ਆਪ ਬੰਦ ਹੋ ਜਾਂਦੀ ਹੈ।",
+        max_runtime_title: "ਵੱਧ ਤੋਂ ਵੱਧ ਸਮਾਂ",
+        max_runtime_desc: "ਇਸ ਸਮੇਂ ਤੋਂ ਬਾਅਦ ਮੋਟਰ ਬੰਦ ਹੋ ਜਾਵੇਗੀ, ਭਾਵੇਂ ਟੈਂਕੀ ਨਾ ਭਰੀ ਹੋਵੇ।",
+        full_tank_safety: "ਟੈਂਕੀ ਭਰਨ ਤੇ ਬੰਦ",
+        full_tank_desc: "ਇਸਨੂੰ ਹਮੇਸ਼ਾ ਚਾਲੂ ਰੱਖੋ।",
         locked_badge: "ਸੁਰੱਖਿਅਤ",
         protected_badge: "ਸੁਰੱਖਿਅਤ",
         chime_title: "ਟੈਂਕੀ ਫੁੱਲ ਹੋਣ 'ਤੇ ਫੋਨ 'ਤੇ ਘੰਟੀ",
@@ -1041,33 +1137,56 @@
         ota_failed: "ਅੱਪਡੇਟ ਅਸਫਲ",
         install_app: "ਐਪ ਇੰਸਟਾਲ ਕਰੋ",
         install_banner_title: "ਸਮਾਰਟਟੈਂਕ ਨੂੰ ਹੋਮ ਸਕ੍ਰੀਨ 'ਤੇ ਜੋੜੋ",
-        install_banner_sub: "1-ਟੱਚ ਨਾਲ ਸਿੱਧਾ ਖੋਲ੍ਹਣ ਲਈ ਫੋਨ ਸਕ੍ਰੀਨ 'ਤੇ ਜੋੜੋ!",
-        tour_step1_title: "ਵੱਡਾ ਮੋਟਰ ਬਟਨ (ਚਾਲੂ / ਬੰਦ ਕਰੋ)",
-        tour_step1_desc: "ਇਹ ਤੁਹਾਡੀ ਮੋਟਰ ਦਾ ਮੁੱਖ ਸਵਿੱਚ ਹੈ। ਇਸਨੂੰ ਦਬਾਉਣ 'ਤੇ ਮੋਟਰ ਚੱਲ ਪਵੇਗੀ, ਦੁਬਾਰਾ ਦਬਾਉਣ 'ਤੇ ਬੰਦ ਹੋ ਜਾਵੇਗੀ। ਹਰਾ = ਚਾਲੂ, ਲਾਲ = ਬੰਦ।",
-        tour_step2_title: "ਪਾਣੀ ਵਾਲੀ ਟੈਂਕੀ ਅਤੇ 100% ਆਟੋ-ਕੱਟ",
-        tour_step2_desc: "ਇਹ ਤੁਹਾਡੀ ਛੱਤ ਵਾਲੀ ਟੈਂਕੀ ਹੈ। ਜਿਵੇਂ ਹੀ ਟੈਂਕੀ ਪੂਰੀ ਭਰ ਜਾਵੇਗੀ, ਮੋਟਰ 5 ਸੈਕਿੰਡ ਵਿੱਚ ਬੰਦ ਹੋ ਜਾਵੇਗੀ ਤਾਂ ਜੋ ਪਾਣੀ ਕਦੇ ਬਾਹਰ ਨਾ ਡਿੱਗੇ।",
-        tour_step3_title: "ਸਵੇਰ ਦਾ ਟਾਈਮਰ ਅਤੇ ਸੁਰੱਖਿਆ ਲਾਕ",
-        tour_step3_desc: "ਇੱਥੋਂ ਸਵੇਰ ਦੇ ਸਰਕਾਰੀ ਪਾਣੀ ਦਾ ਸਮਾਂ ਸੈੱਟ ਕਰੋ। ਮੋਟਰ ਆਪਣੇ ਆਪ ਚੱਲੇਗੀ ਅਤੇ 60 ਮਿੰਟ ਸੁਰੱਖਿਆ ਲਾਕ ਨਾਲ ਮੋਟਰ ਸੜਨ ਤੋਂ ਬਚੀ ਰਹੇਗੀ।",
+        install_banner_sub: "ਹੋਮ ਸਕ੍ਰੀਨ ਤੋਂ ਇੱਕ ਟੱਚ ਨਾਲ ਖੋਲ੍ਹੋ।",
+        tour_step1_title: "ਮੋਟਰ ਦਾ ਬਟਨ",
+        tour_step1_desc: "ਹਰਾ ਬਟਨ ਦਬਾਉਣ ਨਾਲ ਮੋਟਰ ਚਾਲੂ ਹੋਵੇਗੀ। ਲਾਲ ਬਟਨ ਦਬਾਉਣ ਨਾਲ ਬੰਦ ਹੋਵੇਗੀ।",
+        tour_step2_title: "ਕੀ ਟੈਂਕੀ ਭਰ ਗਈ?",
+        tour_step2_desc: "ਇੱਥੇ ਦਿਖੇਗਾ ਕਿ ਟੈਂਕੀ ਭਰੀ ਹੈ ਜਾਂ ਨਹੀਂ। ਟੈਂਕੀ ਭਰਨ ਤੇ ਮੋਟਰ ਬੰਦ ਹੋਵੇਗੀ ਤਾਂ ਸੁਨੇਹਾ ਦਿਖੇਗਾ।",
+        tour_step3_title: "ਰੋਜ਼ ਆਪਣੇ ਆਪ ਚਾਲੂ",
+        tour_step3_desc: "ਇੱਥੇ ਸਮਾਂ ਚੁਣੋ ਅਤੇ ਸਵਿੱਚ ਚਾਲੂ ਕਰੋ। ਮੋਟਰ ਰੋਜ਼ ਉਸੇ ਸਮੇਂ ਚਾਲੂ ਹੋਵੇਗੀ।",
         tour_step4_title: "1-ਟੱਚ ਫੋਨ ਐਪ ਬਣਾਓ",
         tour_step4_desc: "ਸਮਾਰਟਟੈਂਕ ਨੂੰ ਆਪਣੇ ਫੋਨ ਦੀ ਹੋਮ ਸਕ੍ਰੀਨ 'ਤੇ ਜੋੜੋ, ਤਾਂ ਜੋ ਤੁਸੀਂ ਇਸਨੂੰ ਬਿਨਾਂ ਕਰੋਮ ਖੋਲ੍ਹੇ 1 ਟੱਚ ਨਾਲ ਸਿੱਧਾ ਵਰਤ ਸਕੋ!",
         tour_finish: "ਐਪ ਸ਼ੁਰੂ ਕਰੋ &rarr;",
         tour_step_counter: "ਕਦਮ {step} / 4",
-        history_title: "ਹਫ਼ਤੇ ਦਾ ਮੋਟਰ ਅਤੇ ਪਾਣੀ ਰਿਕਾਰਡ",
-        history_subtitle: "ਹਰ ਰੋਜ਼ ਮੋਟਰ ਚੱਲਣ ਦਾ ਸਮਾਂ ਅਤੇ ਪਾਣੀ ਦਾ ਹਿਸਾਬ",
+        history_title: "ਮੋਟਰ ਕਦੋਂ ਚੱਲੀ",
+        history_subtitle: "ਮੋਟਰ ਕਦੋਂ ਅਤੇ ਕਿੰਨੀ ਦੇਰ ਚੱਲੀ",
         stat_runtime: "ਇਸ ਹਫ਼ਤੇ",
         stat_water: "ਪਾਣੀ ਭਰਿਆ",
         stat_power: "ਬਿਜਲੀ ਯੂਨਿਟ",
-        chart_label: "ਰੋਜ਼ਾਨਾ ਸਮਾਂ (ਪਿਛਲੇ 7 ਦਿਨ)",
-        recent_runs: "ਹਾਲ ਹੀ ਵਿੱਚ ਚੱਲੀ ਮੋਟਰ",
+        chart_label: "ਰੋਜ਼ ਕਿੰਨੇ ਮਿੰਟ ਚੱਲੀ",
+        recent_runs: "ਪਿਛਲੀਆਂ ਕੁਝ ਵਾਰ",
         auto_recorded: "ਚਿੱਪ 'ਚ ਸੁਰੱਖਿਅਤ",
-        no_runs_yet: "ਅਜੇ ਕੋਈ ਮੋਟਰ ਰਿਕਾਰਡ ਨਹੀਂ ਹੈ। ਮੋਟਰ ਚੱਲਣ 'ਤੇ ਇੱਥੇ ਚਾਰਟ ਦਿਖੇਗਾ!",
-        trigger_schedule: "ਸਵੇਰ ਦਾ ਟਾਈਮਰ",
-        trigger_touch: "ਟੱਚ ਸਵਿੱਚ",
-        trigger_app: "ਮੋਬਾਈਲ ਐਪ",
+        no_runs_yet: "ਮੋਟਰ ਅਜੇ ਤੱਕ ਨਹੀਂ ਚੱਲੀ।",
+        trigger_schedule: "ਰੋਜ਼ ਦਾ ਟਾਈਮਰ",
+        trigger_touch: "ਟੱਚ ਬਟਨ",
+        trigger_app: "ਫੋਨ",
         trigger_manual: "ਵੈੱਬ ਬਟਨ",
-        reason_tank_full: "ਟੈਂਕੀ ਫੁੱਲ (ਆਟੋ-ਕੱਟ)",
-        reason_safety: "ਸੁਰੱਖਿਆ ਲਿਮਿਟ ਆਟੋ-ਆਫ਼",
+        reason_tank_full: "ਟੈਂਕੀ ਭਰ ਗਈ",
+        reason_safety: "ਸਮਾਂ ਪੂਰਾ ਹੋਇਆ",
         reason_stopped: "ਹੱਥ ਨਾਲ ਬੰਦ ਕੀਤਾ",
+        status_unknown: "ਹੁਣੇ ਪਤਾ ਨਹੀਂ",
+        check_internet: "ਇਸ ਫੋਨ ਦਾ ਇੰਟਰਨੈੱਟ ਦੇਖੋ",
+        running_for: "{m} ਮਿੰਟ ਤੋਂ ਚੱਲ ਰਹੀ ਹੈ",
+        minutes: "{m} ਮਿੰਟ",
+        today: "ਅੱਜ",
+        yesterday: "ਕੱਲ੍ਹ",
+        ok: "ਠੀਕ ਹੈ",
+        notice_full_title: "ਟੈਂਕੀ ਭਰ ਗਈ। ਮੋਟਰ ਬੰਦ ਹੋ ਗਈ।",
+        notice_full_text: "ਤੁਹਾਨੂੰ ਕੁਝ ਕਰਨ ਦੀ ਲੋੜ ਨਹੀਂ।",
+        notice_timer_title: "ਸਮਾਂ ਪੂਰਾ ਹੋਇਆ। ਮੋਟਰ ਬੰਦ ਹੋ ਗਈ।",
+        notice_timer_text: "ਕਿਰਪਾ ਕਰਕੇ ਟੈਂਕੀ ਵਿੱਚ ਪਾਣੀ ਦੇਖ ਲਓ।",
+        notice_blocked_title: "ਮੋਟਰ ਚਾਲੂ ਨਹੀਂ ਹੋਈ। ਟੈਂਕੀ ਭਰੀ ਹੈ।",
+        notice_blocked_text: "ਥੋੜ੍ਹਾ ਪਾਣੀ ਵਰਤਣ ਤੋਂ ਬਾਅਦ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ। ਜੇ ਟੈਂਕੀ ਭਰੀ ਨਹੀਂ ਹੈ, ਤਾਂ ਮਿਸਤਰੀ ਨੂੰ ਬੁਲਾਓ।",
+        notice_skipped_title: "ਅੱਜ ਟਾਈਮਰ ਨਾਲ ਮੋਟਰ ਨਹੀਂ ਚੱਲੀ। ਟੈਂਕੀ ਭਰੀ ਹੈ।",
+        notice_skipped_text: "ਜੇ ਟੈਂਕੀ ਭਰੀ ਨਹੀਂ ਹੈ, ਤਾਂ ਮਿਸਤਰੀ ਨੂੰ ਬੁਲਾਓ।",
+        notice_noreply_title: "ਮੋਟਰ ਬਾਕਸ ਤੋਂ ਜਵਾਬ ਨਹੀਂ ਆਇਆ।",
+        notice_noreply_text: "ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ। ਮੋਟਰ ਹੁਣੇ ਬੰਦ ਕਰਨੀ ਹੋਵੇ ਤਾਂ ਉਸਦਾ ਮੇਨ ਸਵਿੱਚ ਬੰਦ ਕਰੋ।",
+        alerts_btn: "🔔 ਫੋਨ ਅਲਰਟ ਚਾਲੂ ਕਰੋ",
+        alerts_ready: "ਫੋਨ ਅਲਰਟ ਚਾਲੂ ਹਨ। ਇਹ ਤਾਂ ਹੀ ਆਉਣਗੇ ਜਦੋਂ SmartTank ਪਿੱਛੇ ਖੁੱਲ੍ਹਾ ਰਹੇਗਾ।",
+        autocut_off_warn: "ਧਿਆਨ ਦਿਓ: ਟੈਂਕੀ ਭਰਨ ਤੇ ਮੋਟਰ ਬੰਦ ਨਹੀਂ ਹੋਵੇਗੀ",
+        autocut_confirm: "ਟੈਂਕੀ ਭਰਨ ਤੇ ਮੋਟਰ ਬੰਦ ਨਹੀਂ ਹੋਵੇਗੀ। ਪਾਣੀ ਬਾਹਰ ਵਹਿ ਸਕਦਾ ਹੈ। ਕੀ ਇਸਨੂੰ ਬੰਦ ਕਰਨਾ ਹੈ?",
+        tech_show: "ਮਿਸਤਰੀ ਲਈ",
+        tech_hide: "ਮਿਸਤਰੀ ਵਾਲੇ ਵਿਕਲਪ ਲੁਕਾਓ",
         ran_for: "ਚੱਲੀ"
       }
     };
@@ -1159,7 +1278,7 @@
         color: "from-amber-500 to-orange-600",
         targetSelector: () => {
           const firstDev = devices[0];
-          return firstDev ? (document.getElementById(`presetMorningTime-${firstDev.id}`)?.closest('.glass-card, .p-3.5') || document.getElementById(`card-${firstDev.id}`)) : null;
+          return firstDev ? (document.getElementById(`presetTimes-${firstDev.id}`)?.closest('.rounded-2xl') || document.getElementById(`card-${firstDev.id}`)) : null;
         },
         titleKey: "tour_step3_title",
         descKey: "tour_step3_desc"
@@ -1167,7 +1286,7 @@
       {
         icon: "smartphone",
         color: "from-indigo-500 to-purple-600",
-        targetSelector: () => document.getElementById("btnNavInstall") || document.getElementById("pwaInstallBanner"),
+        targetSelector: () => document.getElementById("pwaInstallBanner"),
         titleKey: "tour_step4_title",
         descKey: "tour_step4_desc"
       }
@@ -1393,12 +1512,131 @@
 
     let devices = JSON.parse(localStorage.getItem("smarttank_devices") || "[]");
     let deviceStates = {};
-    let tankFullTimestamps = {};
-    let tankFullDismissed = {};
     let soundEnabled = true;
     let logCounter = 0;
 
     const DEVICE_OFFLINE_TIMEOUT_MS = 20000;
+    const pendingRelay = {}; // devId -> { target, timer }: start/stop sent, not yet confirmed by the chip
+
+    const LOCALES = { en: "en-IN", hi: "hi-IN", hinglish: "en-IN", pa: "pa-IN" };
+
+    function escapeHtml(text) {
+      const el = document.createElement("div");
+      el.textContent = text;
+      return el.innerHTML.replace(/"/g, "&quot;");
+    }
+
+    function formatWhen(epochSec) {
+      const d = new Date(epochSec * 1000);
+      const time = d.toLocaleTimeString(LOCALES[currentLang], { hour: "numeric", minute: "2-digit", hour12: true });
+      const yesterday = new Date();
+      yesterday.setDate(yesterday.getDate() - 1);
+      if (d.toDateString() === new Date().toDateString()) return `${t("today")}, ${time}`;
+      if (d.toDateString() === yesterday.toDateString()) return `${t("yesterday")}, ${time}`;
+      return `${d.toLocaleDateString(LOCALES[currentLang], { day: "numeric", month: "short" })}, ${time}`;
+    }
+
+    // -------------------------------------------------------------------------
+    // Big on-screen messages + phone alerts
+    // Stops come from the retained run log, so they also appear when the app is opened later. Refused starts
+    // only come as live alerts. The state's tankFull field is always 0 (since v2.9.5), so it is not used.
+    // -------------------------------------------------------------------------
+    const LOG_NOTICES = { 1: "full", 2: "timer" };
+    const ALERT_NOTICES = { TANK_FULL: "full", DRY_RUN: "timer", PROBE_WET_BLOCK: "blocked", PROBE_WET_SKIP: "skipped" };
+    const NOTICE_MAX_AGE_SEC = 12 * 3600; // older stops are only listed in the history
+    const NOTICE_LOUD_AGE_SEC = 600;      // a stop missed while the phone slept still rings if it is this recent
+    const notices = {};                   // devId -> { kind, at, shownAt, id, target }
+
+    function showNotice(devId, kind, { at = 0, id = "", target, loud = true } = {}) {
+      // One stop arrives twice (run log + alert): merge them, ring once
+      const cur = notices[devId];
+      const same = cur && cur.kind === kind && Date.now() - cur.shownAt < 10000 ? cur : null;
+      notices[devId] = {
+        kind, target,
+        at: at || (same ? same.at : 0),
+        id: id || (same ? same.id : ""),
+        shownAt: same ? same.shownAt : Date.now()
+      };
+      renderNotice(devId);
+      if (!loud || same) return;
+
+      [0, 350, 700].forEach(ms => setTimeout(() => playBeep(980, 0.3, "triangle"), ms));
+      if ("vibrate" in navigator) navigator.vibrate([300, 150, 300]);
+      if (document.hidden && "serviceWorker" in navigator && "Notification" in window && Notification.permission === "granted") {
+        const dev = devices.find(d => d.id === devId);
+        navigator.serviceWorker.ready.then(reg => reg.showNotification(t(`notice_${kind}_title`), {
+          body: `${dev ? dev.name + ": " : ""}${t(`notice_${kind}_text`)}`,
+          icon: "icon.svg",
+          tag: `smarttank-${devId}`,
+          renotify: true
+        })).catch(err => console.warn("Phone alert failed:", err));
+      }
+    }
+
+    function showStopFromLog(devId, run, retained) {
+      const kind = LOG_NOTICES[Number(run.off)];
+      if (!kind) return clearNotice(devId, ["full", "timer"]); // the last run was stopped by a person
+
+      const id = `${run.t}:${run.d}`;
+      const heardKey = `smarttank_notice_heard_${devId}`;
+      const heard = localStorage.getItem(heardKey) === id;
+      const ageSec = Math.abs(Date.now() / 1000 - run.t);
+      if (retained) {
+        if (!run.t || ageSec > NOTICE_MAX_AGE_SEC) return;             // no clock on the device, or too old
+        if ((deviceStates[devId] || {}).relay === 1) return;           // a newer run has started
+        if (localStorage.getItem(`smarttank_notice_ok_${devId}`) === id) return;
+        if (heard && notices[devId]) return;                           // reconnect: keep what is on screen
+      }
+      localStorage.setItem(heardKey, id);
+      showNotice(devId, kind, { at: run.t, id, loud: !retained || (!heard && ageSec < NOTICE_LOUD_AGE_SEC) });
+    }
+
+    function clearNotice(devId, kinds) {
+      if (!notices[devId] || !kinds.includes(notices[devId].kind)) return;
+      delete notices[devId];
+      renderNotice(devId);
+    }
+
+    function dismissNotice(devId) {
+      const n = notices[devId];
+      if (n && n.id) localStorage.setItem(`smarttank_notice_ok_${devId}`, n.id);
+      delete notices[devId];
+      renderNotice(devId);
+      triggerHaptic("click");
+    }
+
+    function renderNotice(devId) {
+      const box = document.getElementById(`notice-${devId}`);
+      if (!box) return;
+      const n = notices[devId];
+      box.classList.toggle("hidden", !n);
+      if (!n) return;
+      const good = n.kind === "full";
+      box.className = `mb-4 p-4 rounded-2xl text-center text-slate-950 ${good ? "bg-emerald-300" : "bg-amber-300"}`;
+      document.getElementById(`noticeIcon-${devId}`).textContent = good ? "✅" : "⚠️";
+      document.getElementById(`noticeTitle-${devId}`).textContent = t(`notice_${n.kind}_title`);
+      document.getElementById(`noticeText-${devId}`).textContent = t(`notice_${n.kind}_text`);
+      document.getElementById(`noticeTime-${devId}`).textContent = formatWhen(n.at || n.shownAt / 1000);
+    }
+
+    function updateAlertsButton() {
+      const supported = "Notification" in window && "serviceWorker" in navigator;
+      document.getElementById("btnPhoneAlerts").classList.toggle("hidden", !supported || Notification.permission !== "default");
+    }
+
+    async function enablePhoneAlerts() {
+      playBeep(880, 0.1); // this tap also lets the browser play sounds later
+      const permission = await Notification.requestPermission();
+      updateAlertsButton();
+      if (permission === "granted") alert(t("alerts_ready"));
+    }
+
+    function toggleTech() {
+      const on = document.body.classList.toggle("show-tech");
+      const btn = document.getElementById("btnTech");
+      btn.dataset.i18n = on ? "tech_hide" : "tech_show";
+      btn.textContent = t(btn.dataset.i18n);
+    }
 
     // Web Audio Synthesizer
     let audioCtx = null;
@@ -1473,7 +1711,7 @@
 
     function autoPairFromUrl() {
       const urlParams = new URLSearchParams(window.location.search);
-      const pairId = (urlParams.get("pair") || urlParams.get("id") || "").trim().toUpperCase();
+      const pairId = (urlParams.get("pair") || urlParams.get("id") || "").toUpperCase().replace(/[^A-Z0-9_-]/g, "");
       const pairKey = (urlParams.get("key") || "").trim();
 
       if (pairId && pairKey) {
@@ -1508,6 +1746,8 @@
       initMQTT();
       fetchCloudReleaseInfo();
       checkPwaStandalone();
+      if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(err => console.warn("Phone alerts unavailable:", err));
+      updateAlertsButton();
 
       // 2. First-Time Language Check
       const hasChosenLang = localStorage.getItem("smarttank_lang");
@@ -1532,6 +1772,59 @@
     // -------------------------------------------------------------------------
     // Device Presets Manager (Authoritative Source of Truth: ESP-01 EEPROM)
     // -------------------------------------------------------------------------
+    // Daily start times. Firmware 3.1+ reports a list (schedTimes); older firmware reports one (schedTime).
+    const MAX_TIMES = 6;
+    const isTime = v => /^([01]\d|2[0-3]):[0-5]\d$/.test(v);
+
+    function scheduleTimes(state, cached) {
+      const list = [state && state.schedTimes, state && [state.schedTime], cached.times, [cached.morningTime]]
+        .map(l => Array.isArray(l) ? l.filter(isTime) : [])
+        .find(l => l.length);
+      return list ? list.slice(0, MAX_TIMES) : ["06:30"];
+    }
+
+    function timeRowsHtml(devId, times) {
+      return times.map(v => `
+        <div class="flex items-center gap-2">
+          <input type="time" value="${v}" aria-label="${t("morning_timer_title")}" onchange="updateDevicePreset('${devId}')"
+                 class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1 text-xs text-white font-mono outline-none focus:border-sky-500 font-bold">
+          ${times.length > 1 ? `<button type="button" aria-label="${t("remove_time")} ${v}" onclick="removeScheduleTime(this, '${devId}')"
+                 class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700">&times;</button>` : ""}
+        </div>`).join("");
+    }
+
+    function readTimeInputs(devId) {
+      return [...document.querySelectorAll(`#presetTimeList-${devId} input`)].map(i => i.value).filter(isTime);
+    }
+
+    // Redraws only when the list really changed, and never under a time field that is being edited.
+    function renderScheduleTimes(devId, force) {
+      const box = document.getElementById(`presetTimeList-${devId}`);
+      if (!box) return;
+      const state = deviceStates[devId];
+      const times = getDevicePresets(devId).times;
+      const addBtn = document.getElementById(`presetAddTime-${devId}`);
+      if (addBtn) {
+        addBtn.hidden = !(state && Array.isArray(state.schedTimes)); // older firmware holds only one time
+        addBtn.disabled = times.length >= MAX_TIMES;
+      }
+      const editing = box.contains(document.activeElement) && document.activeElement.type === "time";
+      if (!force && (editing || box.dataset.times === times.join())) return;
+      box.dataset.times = times.join();
+      box.innerHTML = timeRowsHtml(devId, times);
+    }
+
+    function addScheduleTime(devId) {
+      const times = readTimeInputs(devId);
+      const next = ["06:00", "18:00", "12:00", "09:00", "15:00", "21:00", "00:00"].find(v => !times.includes(v));
+      updateDevicePreset(devId, times.concat(next));
+    }
+
+    function removeScheduleTime(button, devId) {
+      button.parentElement.remove();
+      updateDevicePreset(devId);
+    }
+
     function getDevicePresets(devId) {
       const chipState = deviceStates[devId];
       const raw = localStorage.getItem(`smarttank_presets_${devId}`);
@@ -1545,9 +1838,7 @@
         morningSchedule: (chipState && typeof chipState.scheduleOn !== "undefined")
           ? (chipState.scheduleOn === 1)
           : (typeof cached.morningSchedule !== "undefined" ? cached.morningSchedule : false),
-        morningTime: (chipState && chipState.schedTime)
-          ? chipState.schedTime
-          : (cached.morningTime || "06:30"),
+        times: scheduleTimes(chipState, cached),
         maxRuntime: (chipState && chipState.maxRuntime)
           ? chipState.maxRuntime
           : (cached.maxRuntime || 60),
@@ -1569,30 +1860,36 @@
       }
     }
 
-    function updateDevicePreset(devId) {
+    function updateDevicePreset(devId, newTimes) {
       const toggle = document.getElementById(`presetMorningToggle-${devId}`);
-      const timeInp = document.getElementById(`presetMorningTime-${devId}`);
+      const typed = newTimes || readTimeInputs(devId);
+      const times = typed.length ? [...new Set(typed)].sort() : getDevicePresets(devId).times;
+      const hasList = Array.isArray(deviceStates[devId] && deviceStates[devId].schedTimes);
       const maxSelect = document.getElementById(`presetMaxRuntime-${devId}`);
       const badge = document.getElementById(`schedSourceBadge-${devId}`);
 
       const preset = {
         morningSchedule: toggle ? toggle.checked : false,
-        morningTime: timeInp ? timeInp.value : "06:30",
+        times,
         maxRuntime: maxSelect ? parseInt(maxSelect.value, 10) : 60,
         chimeEnabled: true
       };
 
       if (badge) {
         badge.innerText = t("chip_saving");
-        badge.className = "text-[9px] font-mono font-bold px-1.5 py-0.2 rounded bg-amber-500/15 text-amber-400 border border-amber-500/20 animate-pulse";
+        badge.className = "text-[9px] font-bold text-amber-300";
       }
 
       // Update local memory
       if (!deviceStates[devId]) deviceStates[devId] = {};
       deviceStates[devId].scheduleOn = preset.morningSchedule ? 1 : 0;
-      deviceStates[devId].schedTime = preset.morningTime;
+      deviceStates[devId].schedTime = times[0];
+      if (hasList) deviceStates[devId].schedTimes = times;
       deviceStates[devId].maxRuntime = preset.maxRuntime;
       localStorage.setItem(`smarttank_presets_${devId}`, JSON.stringify(preset));
+      const timeBox = document.getElementById(`presetTimeList-${devId}`);
+      if (timeBox) timeBox.dataset.times = ""; // typed rows may differ from the saved list (duplicates): redraw once editing ends
+      renderScheduleTimes(devId, !!newTimes);
 
       triggerHaptic("click");
       playBeep(720, 0.08);
@@ -1602,28 +1899,12 @@
         const cmdTopic = `smarttank/${devId}/cmd`;
         const payload = {
           schedule_on: preset.morningSchedule ? 1 : 0,
-          schedule_time: preset.morningTime,
-          max_runtime: preset.maxRuntime
+          max_runtime: preset.maxRuntime,
+          ...(hasList ? { schedule_times: times } : { schedule_time: times[0] })
         };
         mqttClient.publish(cmdTopic, JSON.stringify(payload), { qos: 1 });
-        appendLog("CONFIG", `Saving to Chip EEPROM [${devId}]: Morning ${preset.morningTime} (${preset.morningSchedule ? "ON" : "OFF"}), Max Run ${preset.maxRuntime}m`, "emerald");
+        appendLog("CONFIG", `Saving to Chip EEPROM [${devId}]: Start times ${times.join(", ")} (${preset.morningSchedule ? "ON" : "OFF"}), Max Run ${preset.maxRuntime}m`, "emerald");
       }
-    }
-
-    function toggleRelayPolarity(devId) {
-      const state = deviceStates[devId] || {};
-      const currentActiveLow = (typeof state.activeLow !== "undefined") ? state.activeLow : 1;
-      const newActiveLow = currentActiveLow === 1 ? 0 : 1;
-      state.activeLow = newActiveLow;
-      deviceStates[devId] = state;
-      const lbl = document.getElementById(`relayPolarityLabel-${devId}`);
-      if (lbl) lbl.innerText = newActiveLow ? "Active-LOW" : "Active-HIGH";
-      if (mqttClient && mqttClient.connected) {
-        mqttClient.publish(`smarttank/${devId}/cmd`, JSON.stringify({ relay_active_low: newActiveLow }), { qos: 1 });
-        appendLog("CONFIG", `Switched relay driver polarity for [${devId}] to Active-${newActiveLow ? "LOW" : "HIGH"}`, "sky");
-      }
-      triggerHaptic("click");
-      playBeep(750, 0.1);
     }
 
     // -------------------------------------------------------------------------
@@ -1655,10 +1936,10 @@
         document.getElementById("mqttStatusText").innerText = "Gateway Disconnected";
       });
 
-      mqttClient.on("message", (topic, message) => {
+      mqttClient.on("message", (topic, message, packet) => {
         try {
           const payload = JSON.parse(message.toString());
-          handleIncomingMQTT(topic, payload);
+          handleIncomingMQTT(topic, payload, packet && packet.retain);
         } catch (e) {
           console.error("MQTT JSON parse error:", e);
         }
@@ -1679,7 +1960,7 @@
       refreshHistoryFromDevice();
     }
 
-    function handleIncomingMQTT(topic, data) {
+    function handleIncomingMQTT(topic, data, retained) {
       const parts = topic.split("/");
       const devId = parts[1];
       const type = parts[2];
@@ -1697,30 +1978,33 @@
       }
       else if (type === "state") {
         const wasOnline = deviceStates[devId].online;
-        const wasFull = deviceStates[devId].tankFull === 1;
 
+        // A retained state can be hours old (device offline): show its values, but it is not proof of life.
         deviceStates[devId] = {
           ...deviceStates[devId],
           ...data,
-          online: true,
-          lastSeen: Date.now()
+          ...(retained ? {} : { online: true, lastSeen: Date.now() })
         };
 
-        if (!wasOnline) {
+        const pend = pendingRelay[devId];
+        if (pend && data.relay === pend.target) {
+          clearTimeout(pend.timer);
+          delete pendingRelay[devId];
+        }
+
+        if (!wasOnline && !retained) {
           appendLog("DEVICE", `[${devId}] connected and active.`, "emerald");
           playBeep(980, 0.1);
         }
 
-        // Pleasant Tank-Full Chime when state changes from normal to 100% full (only if not dismissed)
-        const isDismissed = (tankFullDismissed[devId] === true) || (localStorage.getItem(`smarttank_dismissed_${devId}`) === 'true');
-        if (!wasFull && data.tankFull === 1 && !isDismissed) {
-          triggerHaptic("start");
-          playBeep(880, 0.25, "triangle");
-          setTimeout(() => playBeep(1174, 0.35, "sine"), 200);
+        // Remove messages that no longer apply
+        if (data.relay === 1) clearNotice(devId, ["full", "timer", "blocked", "skipped"]);
+        if (!retained) {
+          if (data.sensorRaw === 1 || data.autoCut === 0) clearNotice(devId, ["blocked", "skipped"]);
+          if (notices[devId] && notices[devId].target === data.relay) clearNotice(devId, ["noreply"]);
         }
 
         updateDeviceStateDOM(devId, data);
-        updatePresenceDOM();
       }
       else if (type === "alert") {
         if (otaWatchdogTimers[devId]) {
@@ -1729,7 +2013,15 @@
           }
         }
         appendLog("ALERT", `[${data.type}] ${data.msg}`, "amber");
-        playBeep(650, 0.25, "triangle");
+        const kind = Object.hasOwn(ALERT_NOTICES, data.type) ? ALERT_NOTICES[data.type] : null;
+        if (kind && !retained) {
+          if (kind === "blocked" && pendingRelay[devId]) { // the device answered: stop waiting
+            clearTimeout(pendingRelay[devId].timer);
+            delete pendingRelay[devId];
+            updateDeviceStateDOM(devId, deviceStates[devId]);
+          }
+          showNotice(devId, kind);
+        }
 
         const otaStatus = document.getElementById(`otaStatusText-${devId}`);
         if (otaStatus) {
@@ -1747,6 +2039,7 @@
       }
       else if (type === "log") {
         saveRunLog(devId, data);
+        showStopFromLog(devId, data, retained);
         appendLog("CYCLE", `[${devId}] Motor run logged: ${Math.round((data.d || 0) / 60)} min`, "sky");
       }
       else if (type === "history") {
@@ -1888,8 +2181,6 @@
       const chartContainer = document.getElementById("weeklyBarChartContainer");
       if (chartContainer) {
         const days = [];
-        const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-
         for (let i = 6; i >= 0; i--) {
           const d = new Date(Date.now() - (i * oneDayMs));
           const dayStartEpoch = Math.floor(new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime() / 1000);
@@ -1901,7 +2192,7 @@
           const dayMin = Math.round(daySec / 60);
 
           days.push({
-            name: (i === 0) ? "Today" : dayNames[d.getDay()],
+            name: (i === 0) ? t("today") : d.toLocaleDateString(LOCALES[currentLang], { weekday: "short" }),
             isToday: i === 0,
             minutes: dayMin
           });
@@ -1947,17 +2238,9 @@
             // Time string formatting
             let timeStr = "";
             if (run.t && run.t > 100000) {
-              const runDate = new Date(run.t * 1000);
-              const isToday = runDate.toDateString() === (new Date()).toDateString();
-              const yesterday = new Date(Date.now() - 86400000);
-              const isYesterday = runDate.toDateString() === yesterday.toDateString();
-
-              const timePart = runDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: true });
-              if (isToday) timeStr = `Today, ${timePart}`;
-              else if (isYesterday) timeStr = `Yesterday, ${timePart}`;
-              else timeStr = `${runDate.getDate()} ${runDate.toLocaleString('default', { month: 'short' })}, ${timePart}`;
+              timeStr = formatWhen(run.t);
             } else {
-              timeStr = "Logged Run";
+              timeStr = "-";
             }
 
             return `
@@ -1967,11 +2250,11 @@
                     <i data-lucide="${stopBadge.icon}" class="w-4 h-4 text-sky-400"></i>
                   </div>
                   <div>
-                    <div class="font-bold text-white flex items-center gap-1.5">
+                    <div class="font-bold text-white flex flex-wrap items-center gap-x-1.5">
                       <span>${timeStr}</span>
                       <span class="text-[10px] text-emerald-400 font-mono font-bold">(${durationMin} min)</span>
                     </div>
-                    <div class="flex items-center gap-1 mt-1 text-[10px]">
+                    <div class="flex flex-wrap items-center gap-1 mt-1 text-[10px]">
                       <span class="px-1.5 py-0.2 rounded border ${startBadge.cls} flex items-center gap-1">
                         <i data-lucide="${startBadge.icon}" class="w-2.5 h-2.5"></i> ${startBadge.text}
                       </span>
@@ -2014,6 +2297,7 @@
 
       container.innerHTML = devices.map(dev => {
         const preset = getDevicePresets(dev.id);
+        const runtimes = [...new Set([15, 20, 25, 30, 45, 60, Number(preset.maxRuntime) || 30])].sort((a, b) => a - b);
 
         return `
         <div class="glass-card rounded-3xl p-5 border border-slate-800/80 relative overflow-hidden shadow-2xl transition" id="card-${dev.id}">
@@ -2021,11 +2305,11 @@
           <div id="bar-${dev.id}" class="absolute top-0 left-0 right-0 h-1.5 bg-slate-700 transition-colors duration-300"></div>
 
           <!-- Card Header -->
-          <div class="flex items-center justify-between mb-4 mt-1">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4 mt-1">
             <div>
               <div class="flex items-center space-x-2">
-                <h2 class="text-base font-extrabold text-white tracking-tight">${dev.name}</h2>
-                <span class="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700 uppercase">${dev.id}</span>
+                <h2 class="text-base font-extrabold text-white tracking-tight">${escapeHtml(dev.name)}</h2>
+                <span class="tech text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700 uppercase">${dev.id}</span>
               </div>
               <p class="text-[11px] text-slate-400 mt-0.5 flex items-center gap-1.5" id="subtext-${dev.id}">
                 <span>${t("connecting_hw")}</span>
@@ -2036,11 +2320,18 @@
               <span id="badge-${dev.id}" class="flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/10 text-rose-400 border border-rose-500/20">
                 <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span> ${t("offline")}
               </span>
-              <a href="https://t.me/YourSmartTankBot?start=${dev.id}" target="_blank"
-                 class="p-1.5 rounded-xl bg-sky-500/10 active:bg-sky-500/20 text-sky-400 border border-sky-500/20 transition"
-                 title="Open Telegram Bot">
-                <i data-lucide="send" class="w-3.5 h-3.5"></i>
-              </a>
+            </div>
+          </div>
+
+          <!-- Big message (tank full, time limit, start refused, no answer) -->
+          <div role="alert">
+            <div id="notice-${dev.id}" class="hidden">
+              <div id="noticeIcon-${dev.id}" class="text-4xl" aria-hidden="true"></div>
+              <div id="noticeTitle-${dev.id}" class="text-2xl font-black leading-tight mt-1"></div>
+              <div id="noticeText-${dev.id}" class="text-lg font-semibold leading-snug mt-2"></div>
+              <div id="noticeTime-${dev.id}" class="text-lg mt-1"></div>
+              <button onclick="dismissNotice('${dev.id}')"
+                class="mt-3 w-full min-h-[52px] rounded-xl bg-slate-950 text-white text-xl font-bold">${t("ok")}</button>
             </div>
           </div>
 
@@ -2053,19 +2344,9 @@
               <div>
                 <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
                   ${t("tank_header")}
-                  <span id="tankAutoResetCountdown-${dev.id}" class="text-[9px] text-amber-400 font-medium hidden"></span>
                 </div>
-                <div class="text-sm font-bold text-slate-200" id="tankText-${dev.id}">${t("connecting_hw")}</div>
-              </div>
-            </div>
-            <div class="flex items-center space-x-1.5">
-              <button id="btnResetTank-${dev.id}" onclick="manualResetTank('${dev.id}')"
-                class="hidden px-2 py-1 rounded-lg bg-sky-500/15 active:bg-sky-500/30 text-sky-400 border border-sky-500/30 text-[10px] font-bold transition flex items-center gap-1 shadow-sm"
-                title="Clear Tank Full Warning">
-                <i data-lucide="rotate-ccw" class="w-3 h-3"></i> Clear
-              </button>
-              <div id="tankIndicator-${dev.id}" class="text-[10px] font-bold px-2 py-0.5 rounded-lg bg-slate-800 text-slate-400 border border-slate-700">
-                ${t("badge_normal")}
+                <div class="text-xl font-bold text-slate-200" id="tankText-${dev.id}">${t("connecting_hw")}</div>
+                <div id="autoCutWarn-${dev.id}" class="hidden text-sm font-bold text-amber-300">${t("autocut_off_warn")}</div>
               </div>
             </div>
           </div>
@@ -2073,22 +2354,23 @@
           <!-- Big Tactile One-Handed Motor Button (Optimized for Android Thumb) -->
           <div class="flex flex-col items-center justify-center py-2">
             <button id="btnAction-${dev.id}" onclick="triggerMotorToggle('${dev.id}')" disabled
-                    class="w-40 h-40 rounded-full flex flex-col items-center justify-center gap-1 transition-all duration-300 transform active:scale-95 shadow-2xl bg-slate-800 border-4 border-slate-700 text-slate-500 cursor-not-allowed">
+                    class="motor-btn rounded-full flex flex-col items-center justify-center gap-1 transition-all duration-300 transform active:scale-95 shadow-2xl bg-slate-800 border-4 border-slate-700 text-slate-500 cursor-not-allowed">
               <i data-lucide="power" class="w-10 h-10 mb-0.5" id="btnIcon-${dev.id}"></i>
-              <span id="btnStateText-${dev.id}" class="text-sm font-black tracking-wider uppercase">${t("offline")}</span>
-              <span id="btnSubText-${dev.id}" class="text-[10px] font-medium opacity-80">${t("connecting")}</span>
+              <span id="btnStateText-${dev.id}" class="text-2xl leading-tight font-black">${t("offline")}</span>
+              <span id="btnSubText-${dev.id}" class="text-lg leading-tight font-semibold">${t("connecting_hw")}</span>
             </button>
           </div>
 
           <!-- Status Bar -->
-          <div class="my-3 py-2 px-3 rounded-xl bg-slate-900/50 border border-slate-800/60 flex items-center justify-between text-[11px] text-slate-400">
+          <div class="my-3 py-2 px-3 rounded-xl bg-slate-900/50 border border-slate-800/60 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
             <div class="flex items-center space-x-2">
               <span id="dotMotor-${dev.id}" class="w-2 h-2 rounded-full bg-slate-600"></span>
               <span id="motorStateText-${dev.id}" class="font-bold text-slate-400">${t("motor_stopped")}</span>
             </div>
             <div class="flex items-center space-x-2.5">
-              <span id="footerInfo-${dev.id}" class="text-slate-500">${t("uptime")}: --</span>
-              <button onclick="removeDevice('${dev.id}')" class="text-rose-400/80 hover:text-rose-400 active:underline text-[11px]">${t("remove")}</button>
+              <span id="runInfo-${dev.id}" class="font-bold text-white"></span>
+              <span id="footerInfo-${dev.id}" class="tech text-slate-500"></span>
+              <button onclick="removeDevice('${dev.id}')" class="tech text-rose-400/80 hover:text-rose-400 active:underline text-[11px]">${t("remove")}</button>
             </div>
           </div>
 
@@ -2101,7 +2383,7 @@
                 <i data-lucide="sliders" class="w-4 h-4 text-sky-400"></i>
                 <h3 class="text-xs font-bold text-white tracking-wide">${t("presets_title")}</h3>
               </div>
-              <span class="text-[9px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">${t("active_badge")}</span>
+              <span id="schedSourceBadge-${dev.id}" class="text-[9px] font-bold text-emerald-400"></span>
             </div>
 
             <div class="space-y-2.5">
@@ -2111,27 +2393,29 @@
                 <div class="pr-2 flex-1">
                   <div class="text-xs font-bold text-slate-200 flex items-center gap-1.5">
                     <span>⏰</span> <span>${t("morning_timer_title")}</span>
-                    <span id="schedSourceBadge-${dev.id}" class="text-[9px] font-mono font-bold px-1.5 py-0.2 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/20">${t("chip_synced")}</span>
                   </div>
                   <p class="text-[10px] text-slate-400 mt-0.5 leading-snug">${t("morning_timer_desc")}</p>
                   
-                  <div class="mt-2.5 flex items-center space-x-2">
-                    <input type="time" id="presetMorningTime-${dev.id}" value="${preset.morningTime || '06:30'}"
-                           onchange="updateDevicePreset('${dev.id}')"
-                           class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1 text-xs text-white font-mono outline-none focus:border-sky-500 font-bold">
-                    <span class="text-[10px] text-slate-400 font-medium">${t("daily")}</span>
-                    <button type="button" onclick="syncPresetsFromChip('${dev.id}')" title="${t('sync_chip')}"
-                            class="p-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-sky-400 border border-slate-700 transition">
-                      <i data-lucide="refresh-cw" class="w-3 h-3"></i>
-                    </button>
-                  </div>
+                  <fieldset id="presetTimes-${dev.id}" class="mt-2.5 space-y-2">
+                    <div id="presetTimeList-${dev.id}" class="space-y-2" data-times="${preset.times.join()}">${timeRowsHtml(dev.id, preset.times)}</div>
+                    <div class="flex items-center space-x-2">
+                      <button type="button" id="presetAddTime-${dev.id}" onclick="addScheduleTime('${dev.id}')"
+                              ${Array.isArray(deviceStates[dev.id]?.schedTimes) ? "" : "hidden"} ${preset.times.length >= MAX_TIMES ? "disabled" : ""}
+                              class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-sky-400 border border-slate-700 disabled:opacity-40">+ ${t("add_time")}</button>
+                      <span class="text-[10px] text-slate-400 font-medium">${t("daily")}</span>
+                      <button type="button" onclick="syncPresetsFromChip('${dev.id}')" title="${t('sync_chip')}"
+                              class="tech p-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-sky-400 border border-slate-700 transition">
+                        <i data-lucide="refresh-cw" class="w-3 h-3"></i>
+                      </button>
+                    </div>
+                  </fieldset>
                 </div>
 
                 <div>
-                  <label class="relative inline-flex items-center cursor-pointer">
+                  <label class="big-switch relative inline-flex items-center cursor-pointer">
                     <input type="checkbox" id="presetMorningToggle-${dev.id}" ${preset.morningSchedule ? 'checked' : ''}
-                           onchange="updateDevicePreset('${dev.id}')" class="sr-only peer">
-                    <div class="w-11 h-6 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-600"></div>
+                           aria-label="${t("morning_timer_title")}" onchange="updateDevicePreset('${dev.id}')" class="sr-only peer">
+                    <div class="w-11 h-6 bg-slate-800 peer-focus-visible:ring-4 peer-focus-visible:ring-sky-400 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-600"></div>
                   </label>
                 </div>
               </div>
@@ -2145,54 +2429,30 @@
                   <p class="text-[10px] text-slate-400 mt-0.5 leading-snug">${t("max_runtime_desc")}</p>
                   
                   <div class="mt-2.5 flex items-center space-x-2">
-                    <select id="presetMaxRuntime-${dev.id}" onchange="updateDevicePreset('${dev.id}')"
+                    <select id="presetMaxRuntime-${dev.id}" aria-label="${t("max_runtime_title")}" onchange="updateDevicePreset('${dev.id}')"
                             class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1 text-xs text-white outline-none focus:border-sky-500 font-bold">
-                      <option value="30" ${preset.maxRuntime == 30 ? 'selected' : ''}>30 Min Cutoff</option>
-                      <option value="45" ${preset.maxRuntime == 45 ? 'selected' : ''}>45 Min Cutoff</option>
-                      <option value="60" ${preset.maxRuntime == 60 ? 'selected' : ''}>60 Min Cutoff (Max)</option>
+                      ${runtimes.map(m => `<option value="${m}" ${m === Number(preset.maxRuntime) ? 'selected' : ''}>${t("minutes").replace("{m}", m)}</option>`).join("")}
                     </select>
                   </div>
                 </div>
 
-                <div>
-                  <span class="text-[10px] font-bold px-2 py-1 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">${t("protected_badge")}</span>
-                </div>
               </div>
 
               <!-- Preset 3: Tank Full 100% Auto-Cut (Selectable Toggle with Live Probe Status) -->
               <div class="p-3.5 rounded-2xl bg-slate-900/70 border border-slate-800/80 flex items-center justify-between">
                 <div class="pr-2 flex-1">
-                  <div class="text-xs font-bold text-slate-200 flex items-center gap-1.5">
+                  <div class="text-xs font-bold text-slate-200 flex flex-wrap items-center gap-1.5">
                     <span>💧</span> <span>${t("full_tank_safety")}</span>
-                    <span id="probeStatusBadge-${dev.id}" class="text-[9px] font-mono font-bold px-1.5 py-0.2 rounded bg-slate-800 text-slate-400 border border-slate-700">PROBE: --</span>
+                    <span id="probeStatusBadge-${dev.id}" class="tech text-[9px] font-mono font-bold px-1.5 py-0.2 rounded bg-slate-800 text-slate-400 border border-slate-700">PROBE: --</span>
                   </div>
                   <p class="text-[10px] text-slate-400 mt-0.5 leading-snug">${t("full_tank_desc")}</p>
                 </div>
                 <div>
-                  <label class="relative inline-flex items-center cursor-pointer">
+                  <label class="big-switch relative inline-flex items-center cursor-pointer">
                     <input type="checkbox" id="presetAutoCutToggle-${dev.id}" checked
-                           onchange="toggleAutoCutPreset('${dev.id}')" class="sr-only peer">
-                    <div class="w-11 h-6 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-sky-600"></div>
+                           aria-label="${t("full_tank_safety")}" onchange="toggleAutoCutPreset('${dev.id}')" class="sr-only peer">
+                    <div class="w-11 h-6 bg-slate-800 peer-focus-visible:ring-4 peer-focus-visible:ring-sky-400 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-sky-600"></div>
                   </label>
-                </div>
-              </div>
-
-              <!-- Preset 4: Relay Driver Polarity (Active-LOW / Active-HIGH) -->
-              <div class="p-3 rounded-2xl bg-slate-900/40 border border-slate-800/60 flex items-center justify-between">
-                <div>
-                  <div class="text-xs font-bold text-slate-200 flex items-center gap-1.5">
-                    <i data-lucide="zap" class="w-3.5 h-3.5 text-sky-400"></i>
-                    <span>Relay Hardware Mode</span>
-                  </div>
-                  <p class="text-[10px] text-slate-400 mt-0.5 leading-snug">
-                    Drive: <span id="relayPolarityLabel-${dev.id}" class="text-sky-400 font-mono font-bold">Active-LOW</span>
-                  </p>
-                </div>
-                <div>
-                  <button onclick="toggleRelayPolarity('${dev.id}')"
-                          class="px-2.5 py-1 rounded-xl bg-slate-800 hover:bg-slate-700 active:bg-slate-600 text-slate-300 border border-slate-700 text-[10px] font-bold transition">
-                    Flip Mode
-                  </button>
                 </div>
               </div>
 
@@ -2228,13 +2488,16 @@
       }).join("");
 
       lucide.createIcons();
+      devices.forEach(dev => {
+        renderNotice(dev.id);
+        if (deviceStates[dev.id] && typeof deviceStates[dev.id].relay !== "undefined") updateDeviceStateDOM(dev.id, deviceStates[dev.id]);
+      });
       updatePresenceDOM();
     }
 
     // Fast Dynamic DOM Updater (Zero Thrashing)
     function updateDeviceStateDOM(devId, data) {
       const isRunning = data.relay === 1;
-      const isFull = data.tankFull === 1;
 
       const btn = document.getElementById(`btnAction-${devId}`);
       const btnStateText = document.getElementById(`btnStateText-${devId}`);
@@ -2244,21 +2507,21 @@
       const bar = document.getElementById(`bar-${devId}`);
       const tankText = document.getElementById(`tankText-${devId}`);
       const tankWrap = document.getElementById(`tankIconWrap-${devId}`);
-      const tankIndicator = document.getElementById(`tankIndicator-${devId}`);
 
       if (btn) {
         btn.disabled = false;
         btn.style.cursor = "pointer";
 
         if (isRunning) {
-          btn.className = "w-40 h-40 rounded-full flex flex-col items-center justify-center gap-1 transition-all duration-300 transform active:scale-95 shadow-2xl bg-gradient-to-tr from-rose-600 to-red-500 border-4 border-rose-400 text-white shadow-rose-600/40 motor-running-anim";
+          btn.className = "motor-btn rounded-full flex flex-col items-center justify-center gap-1 transition-all duration-300 transform active:scale-95 shadow-2xl bg-gradient-to-tr from-rose-600 to-red-500 border-4 border-rose-400 text-white shadow-rose-600/40 motor-running-anim";
           if (btnStateText) btnStateText.innerText = t("stop_motor");
           if (btnSubText) btnSubText.innerText = t("tap_to_stop");
         } else {
-          btn.className = "w-40 h-40 rounded-full flex flex-col items-center justify-center gap-1 transition-all duration-300 transform active:scale-95 shadow-2xl bg-gradient-to-tr from-emerald-600 to-green-500 border-4 border-emerald-400 text-white shadow-emerald-600/40";
+          btn.className = "motor-btn rounded-full flex flex-col items-center justify-center gap-1 transition-all duration-300 transform active:scale-95 shadow-2xl bg-gradient-to-tr from-emerald-600 to-green-500 border-4 border-emerald-400 text-white shadow-emerald-600/40";
           if (btnStateText) btnStateText.innerText = t("start_motor");
           if (btnSubText) btnSubText.innerText = t("tap_to_run");
         }
+        if (pendingRelay[devId] && btnSubText) btnSubText.innerText = t("connecting_hw");
       }
 
       if (motorStateText && dotMotor) {
@@ -2277,61 +2540,19 @@
         bar.className = `absolute top-0 left-0 right-0 h-1.5 transition-colors duration-300 ${isRunning ? 'bg-emerald-500' : 'bg-slate-700'}`;
       }
 
-      const countdownEl = document.getElementById(`tankAutoResetCountdown-${devId}`);
-      const resetBtn = document.getElementById(`btnResetTank-${devId}`);
-      const isDismissed = (tankFullDismissed[devId] === true) || (localStorage.getItem(`smarttank_dismissed_${devId}`) === 'true');
-
-      if (isRunning) {
-        // Reset dismiss flag when motor is running (so next tank-full auto-cut will alert properly)
-        tankFullDismissed[devId] = false;
-        localStorage.removeItem(`smarttank_dismissed_${devId}`);
+      // sensorRaw: 0 = water is touching the full-level sensor
+      if (tankText && tankWrap) {
+        const known = data.sensorRaw === 0 || data.sensorRaw === 1;
+        const full = data.sensorRaw === 0;
+        tankText.innerText = !known ? t("status_unknown") : t(full ? "tank_full" : "tank_normal");
+        tankText.className = `text-xl font-bold ${full ? "text-emerald-400" : "text-slate-200"}`;
+        tankWrap.className = `w-10 h-10 flex-shrink-0 rounded-xl flex items-center justify-center transition ${full ? "bg-emerald-500/20 text-emerald-400" : "bg-slate-800 text-slate-400"}`;
       }
+      const autoCutWarn = document.getElementById(`autoCutWarn-${devId}`);
+      if (autoCutWarn) autoCutWarn.classList.toggle("hidden", data.autoCut !== 0);
 
-      if (tankText && tankIndicator && tankWrap) {
-        if (isFull && !isDismissed) {
-          if (!tankFullTimestamps[devId]) {
-            tankFullTimestamps[devId] = Date.now();
-          }
-          const elapsed = Date.now() - tankFullTimestamps[devId];
-          const remainingMs = (5 * 60 * 1000) - elapsed;
-
-          if (remainingMs <= 0) {
-            // 5 minutes elapsed: Permanently dismiss until next motor run
-            tankFullDismissed[devId] = true;
-            localStorage.setItem(`smarttank_dismissed_${devId}`, 'true');
-            tankFullTimestamps[devId] = 0;
-            tankText.className = "text-sm font-bold text-slate-200";
-            tankText.innerText = t("tank_normal") + " (Auto-cleared)";
-            tankWrap.className = "w-10 h-10 rounded-xl flex items-center justify-center transition bg-slate-800 text-slate-400";
-            tankIndicator.className = "text-[10px] font-bold px-2 py-0.5 rounded-lg bg-slate-800 text-slate-400 border border-slate-700";
-            tankIndicator.innerText = t("badge_normal");
-            if (countdownEl) countdownEl.classList.add("hidden");
-            if (resetBtn) resetBtn.classList.add("hidden");
-          } else {
-            const remMin = Math.ceil(remainingMs / 60000);
-            if (countdownEl) {
-              countdownEl.classList.remove("hidden");
-              countdownEl.innerText = `(Auto-clears in ${remMin}m)`;
-            }
-            if (resetBtn) resetBtn.classList.remove("hidden");
-
-            tankText.className = "text-sm font-bold text-emerald-400";
-            tankText.innerText = t("tank_full");
-            tankWrap.className = "w-10 h-10 rounded-xl flex items-center justify-center transition bg-emerald-500/20 text-emerald-400 border border-emerald-500/30";
-            tankIndicator.className = "text-[10px] font-bold px-2 py-0.5 rounded-lg bg-emerald-500/15 text-emerald-400 border border-emerald-500/30";
-            tankIndicator.innerText = t("badge_full");
-          }
-        } else {
-          // Normal water level
-          if (countdownEl) countdownEl.classList.add("hidden");
-          if (resetBtn) resetBtn.classList.add("hidden");
-          tankText.className = "text-sm font-bold text-slate-200";
-          tankText.innerText = t("tank_normal");
-          tankWrap.className = "w-10 h-10 rounded-xl flex items-center justify-center transition bg-slate-800 text-slate-400";
-          tankIndicator.className = "text-[10px] font-bold px-2 py-0.5 rounded-lg bg-slate-800 text-slate-400 border border-slate-700";
-          tankIndicator.innerText = t("badge_normal");
-        }
-      }
+      const runInfo = document.getElementById(`runInfo-${devId}`);
+      if (runInfo) runInfo.innerText = isRunning ? t("running_for").replace("{m}", Math.floor((data.runTime || 0) / 60)) : "";
 
       if (data.fw) {
         const fwBadge = document.getElementById(`fwBadge-${devId}`);
@@ -2342,32 +2563,29 @@
       const badge = document.getElementById(`schedSourceBadge-${devId}`);
       if (badge) {
         badge.innerText = t("chip_synced");
-        badge.className = "text-[9px] font-mono font-bold px-1.5 py-0.2 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/20";
+        badge.className = "text-[9px] font-bold text-emerald-400";
       }
 
       if (data.maxRuntime) {
         const sel = document.getElementById(`presetMaxRuntime-${devId}`);
-        if (sel && !sel.matches(":focus")) sel.value = String(data.maxRuntime);
+        if (sel && !sel.matches(":focus")) {
+          const m = Number(data.maxRuntime);
+          if (![...sel.options].some(o => Number(o.value) === m)) sel.add(new Option(t("minutes").replace("{m}", m), m));
+          sel.value = String(m);
+        }
       }
       if (typeof data.scheduleOn !== "undefined") {
         const toggle = document.getElementById(`presetMorningToggle-${devId}`);
         if (toggle) toggle.checked = (data.scheduleOn === 1);
       }
-      if (data.schedTime) {
-        const timeInput = document.getElementById(`presetMorningTime-${devId}`);
-        if (timeInput && !timeInput.matches(":focus")) timeInput.value = data.schedTime;
-      }
+      if (data.schedTime) renderScheduleTimes(devId);
       // Mirror confirmed chip EEPROM values to localStorage (offline cache only)
       if (typeof data.scheduleOn !== "undefined" || data.schedTime || data.maxRuntime) {
         const currentP = getDevicePresets(devId);
         if (typeof data.scheduleOn !== "undefined") currentP.morningSchedule = (data.scheduleOn === 1);
-        if (data.schedTime) currentP.morningTime = data.schedTime;
+        if (data.schedTime) currentP.times = scheduleTimes(data, {});
         if (data.maxRuntime) currentP.maxRuntime = data.maxRuntime;
         localStorage.setItem(`smarttank_presets_${devId}`, JSON.stringify(currentP));
-      }
-      if (typeof data.activeLow !== "undefined") {
-        const lbl = document.getElementById(`relayPolarityLabel-${devId}`);
-        if (lbl) lbl.innerText = data.activeLow === 1 ? "Active-LOW" : "Active-HIGH";
       }
       if (typeof data.autoCut !== "undefined") {
         const toggle = document.getElementById(`presetAutoCutToggle-${devId}`);
@@ -2378,10 +2596,10 @@
         if (probeBadge) {
           if (data.sensorRaw === 0) {
             probeBadge.innerText = "PROBE: WET (GND)";
-            probeBadge.className = "text-[9px] font-mono font-bold px-1.5 py-0.2 rounded bg-amber-500/15 text-amber-400 border border-amber-500/30";
+            probeBadge.className = "tech text-[9px] font-mono font-bold px-1.5 py-0.2 rounded bg-amber-500/15 text-amber-400 border border-amber-500/30";
           } else {
             probeBadge.innerText = "PROBE: DRY (OPEN)";
-            probeBadge.className = "text-[9px] font-mono font-bold px-1.5 py-0.2 rounded bg-slate-800 text-slate-400 border border-slate-700";
+            probeBadge.className = "tech text-[9px] font-mono font-bold px-1.5 py-0.2 rounded bg-slate-800 text-slate-400 border border-slate-700";
           }
         }
       }
@@ -2404,7 +2622,17 @@
         const runSecs = runSec % 60;
         const runStr = isRunning ? `${t("run")}: ${runMins}m ${runSecs}s • ` : "";
         footer.innerText = `${runStr}${t("uptime")}: ${Math.floor((data.uptime || 0) / 60)}m`;
+        // Local control link (v3 firmware): works on the home Wi-Fi even when the internet is down.
+        if (/^\d+\.\d+\.\d+\.\d+$/.test(data.ip || "")) {
+          const a = document.createElement("a");
+          a.href = `http://${data.ip}/`;
+          a.target = "_blank";
+          a.className = "text-sky-400 underline";
+          a.textContent = ` • Local: ${data.ip}`;
+          footer.appendChild(a);
+        }
       }
+      updatePresenceDOM(); // last word: never show old values as live while the device is offline
     }
 
     // Update Presence Watchdog
@@ -2423,51 +2651,51 @@
 
         if (!badge) return;
 
+        // A change made while the device is offline would be lost
+        ["presetMorningToggle", "presetTimes", "presetMaxRuntime", "presetAutoCutToggle"].forEach(id => {
+          const el = document.getElementById(`${id}-${dev.id}`);
+          if (el) el.disabled = !isOnline;
+        });
+
         if (isOnline) {
           badge.className = "flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20";
           badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> ${t("online")}`;
 
           if (subtext) {
-            subtext.innerHTML = `<span>Wi-Fi Signal: <b class="text-slate-200">${state.rssi || -60} dBm</b></span>`;
+            subtext.textContent = `Wi-Fi: ${Number(state.rssi) || "?"} dBm`;
+            subtext.classList.add("tech");
           }
         } else {
           badge.className = "flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/10 text-rose-400 border border-rose-500/20";
           badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span> ${t("offline")}`;
 
           if (subtext) {
-            subtext.innerHTML = `<span>${t("offline_msg")}</span>`;
+            subtext.textContent = t(mqttClient && mqttClient.connected ? "offline_msg" : "check_internet");
+            subtext.classList.remove("tech");
           }
+          const set = (id, text) => { const el = document.getElementById(`${id}-${dev.id}`); if (el) el.textContent = text; };
+          set("tankText", t("status_unknown"));
+          set("motorStateText", t("status_unknown"));
+          const motorText = document.getElementById(`motorStateText-${dev.id}`);
+          if (motorText) motorText.className = "font-bold text-slate-300";
+          const tankText = document.getElementById(`tankText-${dev.id}`);
+          if (tankText) tankText.className = "text-xl font-bold text-slate-200";
+          set("runInfo", "");
+          set("schedSourceBadge", "");
+          const dot = document.getElementById(`dotMotor-${dev.id}`);
+          if (dot) dot.className = "w-2 h-2 rounded-full bg-slate-500";
+          const bar = document.getElementById(`bar-${dev.id}`);
+          if (bar) bar.className = "absolute top-0 left-0 right-0 h-1.5 bg-slate-700";
 
           if (btn) {
             btn.disabled = true;
             btn.style.cursor = "not-allowed";
-            btn.className = "w-40 h-40 rounded-full flex flex-col items-center justify-center gap-1 transition-all duration-300 shadow-xl bg-slate-800 border-4 border-slate-700 text-slate-500 cursor-not-allowed";
+            btn.className = "motor-btn rounded-full flex flex-col items-center justify-center gap-1 transition-all duration-300 shadow-xl bg-slate-800 border-4 border-slate-700 text-slate-500 cursor-not-allowed";
             if (btnStateText) btnStateText.innerText = t("offline");
             if (btnSubText) btnSubText.innerText = t("check_controller");
           }
         }
       });
-    }
-
-    // -------------------------------------------------------------------------
-    // Manual Tank Warning Reset
-    // -------------------------------------------------------------------------
-    function manualResetTank(devId) {
-      triggerHaptic("start");
-      playBeep(640, 0.1);
-      tankFullDismissed[devId] = true;
-      localStorage.setItem(`smarttank_dismissed_${devId}`, 'true');
-      tankFullTimestamps[devId] = 0;
-      if (deviceStates[devId]) {
-        deviceStates[devId].tankFull = 0;
-      }
-      updateDeviceStateDOM(devId, deviceStates[devId] || {});
-      if (mqttClient && mqttClient.connected) {
-        mqttClient.publish(`smarttank/${devId}/cmd`, JSON.stringify({ cmd: "reset_tank" }), { qos: 1 });
-        appendLog("RESET", `[${devId}] Warning cleared & permanently dismissed.`, "sky");
-      }
-      // Also notify local controller if on same network
-      fetch(`http://192.168.1.81/api/reset_tank`, { mode: 'no-cors' }).catch(() => {});
     }
 
     // -------------------------------------------------------------------------
@@ -2478,40 +2706,36 @@
       const currentRelay = state.relay || 0;
       const targetRelay = currentRelay === 1 ? 0 : 1;
 
-      // Auto-release tank full lock on manual motor start
-      if (targetRelay === 1) {
-        tankFullDismissed[devId] = true;
-        localStorage.setItem(`smarttank_dismissed_${devId}`, 'true');
-        if (state.tankFull === 1) {
-          state.tankFull = 0;
-          tankFullTimestamps[devId] = 0;
-          updateDeviceStateDOM(devId, state);
-          if (mqttClient && mqttClient.connected) {
-            mqttClient.publish(`smarttank/${devId}/cmd`, JSON.stringify({ cmd: "reset_tank" }), { qos: 1 });
-          }
-          appendLog("START", `[${devId}] Starting motor (overriding previous tank-full latch).`, "sky");
-        }
-      }
+      clearNotice(devId, ["blocked", "skipped", "noreply"]);
 
       // Native Android tactile pulse
       triggerHaptic(targetRelay === 1 ? "start" : "stop");
       playBeep(targetRelay === 1 ? 840 : 380, 0.12);
 
-      // Optimistic 0ms UI update
-      state.relay = targetRelay;
-      deviceStates[devId] = state;
+      // No optimistic flip: the button shows "waiting" until the chip echoes the new state (or 8 s pass).
+      if (pendingRelay[devId] || !(mqttClient && mqttClient.connected)) return;
+      const cmdTopic = `smarttank/${devId}/cmd`;
+      mqttClient.publish(cmdTopic, JSON.stringify({ relay: targetRelay }), { qos: 1 });
+      appendLog("COMMAND", `Sent ${targetRelay ? "START" : "STOP"} command to [${devId}] via MQTT.`, "sky");
+      pendingRelay[devId] = {
+        target: targetRelay,
+        timer: setTimeout(() => {
+          delete pendingRelay[devId];
+          appendLog("WARN", `[${devId}] did not confirm ${targetRelay ? "START" : "STOP"}. `, "rose");
+          showNotice(devId, "noreply", { target: targetRelay });
+          updateDeviceStateDOM(devId, deviceStates[devId] || {});
+        }, 8000)
+      };
       updateDeviceStateDOM(devId, state);
-
-      if (mqttClient && mqttClient.connected) {
-        const cmdTopic = `smarttank/${devId}/cmd`;
-        mqttClient.publish(cmdTopic, JSON.stringify({ relay: targetRelay }), { qos: 1 });
-        appendLog("COMMAND", `Sent ${targetRelay ? "START" : "STOP"} command to [${devId}] via MQTT.`, "sky");
-      }
     }
 
     function toggleAutoCutPreset(devId) {
       const toggle = document.getElementById(`presetAutoCutToggle-${devId}`);
       const enabled = toggle && toggle.checked ? 1 : 0;
+      if (!enabled && !confirm(t("autocut_confirm"))) {
+        toggle.checked = true;
+        return;
+      }
       triggerHaptic("click");
       playBeep(enabled ? 840 : 440, 0.08);
       if (mqttClient && mqttClient.connected) {
@@ -2651,7 +2875,7 @@
 
     function handleDevicePairing(e) {
       e.preventDefault();
-      const id = document.getElementById("inputDevId").value.trim().toUpperCase();
+      const id = document.getElementById("inputDevId").value.toUpperCase().replace(/[^A-Z0-9_-]/g, "");
       const key = document.getElementById("inputDevKey").value.trim().toUpperCase();
       const name = document.getElementById("inputDevName").value.trim() || "Roof Tank Motor";
 
@@ -2742,8 +2966,9 @@
       entry.innerHTML = `
         <span class="text-slate-600 font-mono select-none">[${timeStr}]</span>
         <span class="px-1.5 py-0.2 rounded text-[9px] font-bold border uppercase tracking-wider ${colors[color] || colors.slate}">${category}</span>
-        <span class="text-slate-300 flex-1 break-words">${message}</span>
+        <span class="text-slate-300 flex-1 break-words"></span>
       `;
+      entry.lastElementChild.textContent = message;
 
       terminal.appendChild(entry);
       terminal.scrollTop = terminal.scrollHeight;
