@@ -87,17 +87,18 @@
       animation: pulse-slow 2s infinite ease-in-out;
     }
 
-    /* Easy to read: raises every small text size and brightens grey text in one place */
-    .text-\[8px\], .text-\[9px\], .text-\[10px\], .text-\[11px\] { font-size: 16px !important; line-height: 1.4 !important; }
-    .text-xs, .text-sm { font-size: 18px !important; line-height: 1.4 !important; }
-    .text-base { font-size: 20px !important; }
+    /* Sizes in one place: the root size scales spacing and large text; small text keeps a readable floor; grey text brightened */
+    html { font-size: 14px; }
+    .text-\[8px\], .text-\[9px\], .text-\[10px\], .text-\[11px\] { font-size: 13px !important; line-height: 1.4 !important; }
+    .text-xs, .text-sm { font-size: 15px !important; line-height: 1.4 !important; }
+    .text-base { font-size: 16px !important; }
     .text-slate-400, .text-slate-500 { color: #cbd5e1 !important; }
     #weeklyBarChartContainer { height: 8rem; }
     #weeklyBarChartContainer * { font-size: 13px !important; }
-    select, input[type="time"] { min-height: 48px; }
+    select, input[type="time"] { min-height: 40px; }
     select:disabled, input:disabled, input:disabled + div { opacity: 0.5; }
-    .big-switch { transform: scale(1.35); transform-origin: right center; }
-    .motor-btn { width: 15rem; height: 15rem; padding: 1rem; text-align: center; }
+    .big-switch { transform: scale(1.15); transform-origin: right center; }
+    .motor-btn { width: 14rem; height: 14rem; padding: 1rem; text-align: center; }
     /* Larger text can make a window taller than the phone, so it must scroll */
     [id^="modal"].fixed { align-items: flex-start; overflow-y: auto; }
     [id^="modal"].fixed > div { margin: auto; }
@@ -666,6 +667,9 @@
   <script>
     const I18N = {
       en: {
+        under_min: "less than 1 minute",
+        stopped_label: "Stopped",
+        started_label: "Started",
         label: "English",
         app_sub: "Water motor control",
         add: "Add",
@@ -695,7 +699,7 @@
         tap_to_stop: "Tap to stop",
         motor_running: "MOTOR RUNNING",
         motor_stopped: "MOTOR STOPPED",
-        tank_header: "Roof tank",
+        tank_header: "Water tank",
         tank_normal: "Tank is not full",
         tank_full: "Tank is full",
         badge_full: "FULL",
@@ -714,15 +718,15 @@
         chip_synced: "Saved",
         chip_saving: "Saving...",
         sync_chip: "Sync from Chip",
-        morning_timer_title: "Start every day",
-        morning_timer_desc: "The motor starts by itself at these times.",
+        morning_timer_title: "Automatic start",
+        morning_timer_desc: "The motor starts by itself every day at these times.",
         add_time: "Add time",
         remove_time: "Remove time",
         daily: "Daily",
-        max_runtime_title: "Longest running time",
-        max_runtime_desc: "The motor stops after this time, even if the tank is not full.",
+        max_runtime_title: "Safety timer",
+        max_runtime_desc: "The motor never runs longer than this.",
         full_tank_safety: "Stop when tank is full",
-        full_tank_desc: "Keep this ON.",
+        full_tank_desc: "The motor stops when water reaches the top. Keep this on.",
         locked_badge: "LOCKED",
         protected_badge: "PROTECTED",
         chime_title: "Phone Tank Full Chime",
@@ -757,19 +761,19 @@
         tour_step_counter: "Step {step} of 4",
         history_title: "Motor history",
         history_subtitle: "When the motor ran, and for how long",
-        stat_runtime: "This Week",
+        stat_runtime: "Run time this week",
         stat_water: "Water Filled",
-        stat_power: "Power Units",
-        chart_label: "Minutes each day",
-        recent_runs: "Last few times",
+        stat_power: "Electricity units (about)",
+        chart_label: "Minutes the motor ran each day",
+        recent_runs: "Recent runs",
         auto_recorded: "In Chip",
         no_runs_yet: "The motor has not run yet.",
-        trigger_schedule: "Daily timer",
+        trigger_schedule: "Timer",
         trigger_touch: "Touch button",
         trigger_app: "Phone",
-        trigger_manual: "Web Button",
+        trigger_manual: "Wi-Fi page",
         reason_tank_full: "Tank full",
-        reason_safety: "Time limit",
+        reason_safety: "Safety timer",
         reason_stopped: "Stopped Manually",
         status_unknown: "Not known right now",
         check_internet: "Check this phone's internet",
@@ -797,6 +801,9 @@
         ran_for: "Ran for"
       },
       hi: {
+        under_min: "1 मिनट से कम",
+        stopped_label: "बंद",
+        started_label: "चालू",
         label: "हिंदी",
         app_sub: "पानी की मोटर का कंट्रोल",
         add: "जोड़ें",
@@ -826,7 +833,7 @@
         tap_to_stop: "बंद करने के लिए दबाएं",
         motor_running: "मोटर चालू है",
         motor_stopped: "मोटर बंद है",
-        tank_header: "छत की टंकी",
+        tank_header: "पानी की टंकी",
         tank_normal: "टंकी अभी भरी नहीं है",
         tank_full: "टंकी भर गई है",
         badge_full: "फुल (100%)",
@@ -845,15 +852,15 @@
         chip_synced: "सेव है",
         chip_saving: "सेव हो रहा है...",
         sync_chip: "चिप से रीफ्रेश करें",
-        morning_timer_title: "रोज़ अपने आप चालू",
-        morning_timer_desc: "इन समय पर मोटर अपने आप चालू होगी।",
+        morning_timer_title: "अपने आप चालू",
+        morning_timer_desc: "मोटर रोज़ इन समय पर अपने आप चालू होगी।",
         add_time: "समय जोड़ें",
         remove_time: "समय हटाएँ",
         daily: "रोजाना",
-        max_runtime_title: "ज़्यादा से ज़्यादा समय",
-        max_runtime_desc: "इस समय के बाद मोटर बंद हो जाएगी, चाहे टंकी न भरी हो।",
+        max_runtime_title: "सुरक्षा टाइमर",
+        max_runtime_desc: "मोटर इससे ज़्यादा देर कभी नहीं चलेगी।",
         full_tank_safety: "टंकी भरने पर बंद",
-        full_tank_desc: "इसे हमेशा चालू रखें।",
+        full_tank_desc: "पानी ऊपर पहुँचते ही मोटर बंद होगी। इसे चालू रखें।",
         locked_badge: "सुरक्षित",
         protected_badge: "सुरक्षित",
         chime_title: "टंकी फुल होने पर फोन पर घंटी",
@@ -888,19 +895,19 @@
         tour_step_counter: "चरण {step} / 4",
         history_title: "मोटर कब चली",
         history_subtitle: "मोटर कब और कितनी देर चली",
-        stat_runtime: "इस हफ्ते",
+        stat_runtime: "इस हफ़्ते मोटर चली",
         stat_water: "पानी भरा",
-        stat_power: "बिजली यूनिट",
-        chart_label: "रोज़ कितने मिनट चली",
-        recent_runs: "पिछली कुछ बार",
+        stat_power: "बिजली यूनिट (लगभग)",
+        chart_label: "मोटर रोज़ कितने मिनट चली",
+        recent_runs: "पिछली बार",
         auto_recorded: "चिप में सुरक्षित",
         no_runs_yet: "मोटर अभी तक नहीं चली है।",
-        trigger_schedule: "रोज़ का टाइमर",
+        trigger_schedule: "टाइमर",
         trigger_touch: "टच बटन",
         trigger_app: "फोन",
-        trigger_manual: "वेब बटन",
+        trigger_manual: "वाई-फाई पेज",
         reason_tank_full: "टंकी भर गई",
-        reason_safety: "समय पूरा हुआ",
+        reason_safety: "सुरक्षा टाइमर",
         reason_stopped: "हाथ से बंद किया",
         status_unknown: "अभी पता नहीं",
         check_internet: "इस फोन का इंटरनेट देखें",
@@ -928,6 +935,9 @@
         ran_for: "चली"
       },
       hinglish: {
+        under_min: "1 minute se kam",
+        stopped_label: "Band",
+        started_label: "Chalu",
         label: "Hinglish",
         app_sub: "Paani ki motor ka control",
         add: "Add",
@@ -957,7 +967,7 @@
         tap_to_stop: "Band karne ke liye dabayein",
         motor_running: "MOTOR CHALU HAI",
         motor_stopped: "MOTOR BAND HAI",
-        tank_header: "Chhat ki tanki",
+        tank_header: "Paani ki tanki",
         tank_normal: "Tanki abhi full nahi hai",
         tank_full: "Tanki full ho gayi hai",
         badge_full: "FULL",
@@ -976,15 +986,15 @@
         chip_synced: "Saved",
         chip_saving: "Save ho raha hai...",
         sync_chip: "Chip Se Sync Karein",
-        morning_timer_title: "Roz apne aap chalu",
-        morning_timer_desc: "In time par motor apne aap chalu hogi.",
+        morning_timer_title: "Apne aap chalu",
+        morning_timer_desc: "Motor roz in time par apne aap chalu hogi.",
         add_time: "Time add karein",
         remove_time: "Time hatayein",
         daily: "Daily",
-        max_runtime_title: "Zyada se zyada time",
-        max_runtime_desc: "Is time ke baad motor band ho jayegi, chahe tanki full na ho.",
+        max_runtime_title: "Safety timer",
+        max_runtime_desc: "Motor isse zyada der kabhi nahi chalegi.",
         full_tank_safety: "Tanki full hone par band",
-        full_tank_desc: "Ise hamesha ON rakhein.",
+        full_tank_desc: "Paani upar pahunchte hi motor band hogi. Ise chalu rakhein.",
         locked_badge: "LOCKED",
         protected_badge: "PROTECTED",
         chime_title: "Tanki Full Phone Alert",
@@ -1019,19 +1029,19 @@
         tour_step_counter: "Step {step} of 4",
         history_title: "Motor kab chali",
         history_subtitle: "Motor kab aur kitni der chali",
-        stat_runtime: "Is Hafte",
+        stat_runtime: "Is hafte motor chali",
         stat_water: "Paani Bhara",
-        stat_power: "Bijli Units",
-        chart_label: "Roz kitne minute chali",
-        recent_runs: "Pichli kuch baar",
+        stat_power: "Bijli unit (lagbhag)",
+        chart_label: "Motor roz kitne minute chali",
+        recent_runs: "Pichhli baar",
         auto_recorded: "Chip Safe",
         no_runs_yet: "Motor abhi tak nahi chali hai.",
-        trigger_schedule: "Daily timer",
+        trigger_schedule: "Timer",
         trigger_touch: "Touch button",
         trigger_app: "Phone",
-        trigger_manual: "Web Button",
+        trigger_manual: "Wi-Fi page",
         reason_tank_full: "Tanki full",
-        reason_safety: "Time pura hua",
+        reason_safety: "Safety timer",
         reason_stopped: "Band Kiya",
         status_unknown: "Abhi pata nahi",
         check_internet: "Is phone ka internet dekhein",
@@ -1059,6 +1069,9 @@
         ran_for: "Chali"
       },
       pa: {
+        under_min: "1 ਮਿੰਟ ਤੋਂ ਘੱਟ",
+        stopped_label: "ਬੰਦ",
+        started_label: "ਚਾਲੂ",
         label: "ਪੰਜਾਬੀ",
         app_sub: "ਪਾਣੀ ਵਾਲੀ ਮੋਟਰ ਦਾ ਕੰਟਰੋਲ",
         add: "ਜੋੜੋ",
@@ -1088,7 +1101,7 @@
         tap_to_stop: "ਬੰਦ ਕਰਨ ਲਈ ਦਬਾਓ",
         motor_running: "ਮੋਟਰ ਚੱਲ ਰਹੀ ਹੈ",
         motor_stopped: "ਮੋਟਰ ਬੰਦ ਹੈ",
-        tank_header: "ਛੱਤ ਵਾਲੀ ਟੈਂਕੀ",
+        tank_header: "ਪਾਣੀ ਵਾਲੀ ਟੈਂਕੀ",
         tank_normal: "ਟੈਂਕੀ ਅਜੇ ਭਰੀ ਨਹੀਂ ਹੈ",
         tank_full: "ਟੈਂਕੀ ਭਰ ਗਈ ਹੈ",
         badge_full: "ਫੁੱਲ (100%)",
@@ -1107,15 +1120,15 @@
         chip_synced: "ਸੇਵ ਹੈ",
         chip_saving: "ਸੇਵ ਹੋ ਰਿਹਾ ਹੈ...",
         sync_chip: "ਚਿੱਪ ਤੋਂ ਸਿੰਕ ਕਰੋ",
-        morning_timer_title: "ਰੋਜ਼ ਆਪਣੇ ਆਪ ਚਾਲੂ",
-        morning_timer_desc: "ਇਨ੍ਹਾਂ ਸਮਿਆਂ 'ਤੇ ਮੋਟਰ ਆਪਣੇ ਆਪ ਚਾਲੂ ਹੋਵੇਗੀ।",
+        morning_timer_title: "ਆਪਣੇ ਆਪ ਚਾਲੂ",
+        morning_timer_desc: "ਮੋਟਰ ਰੋਜ਼ ਇਨ੍ਹਾਂ ਸਮਿਆਂ 'ਤੇ ਆਪਣੇ ਆਪ ਚਾਲੂ ਹੋਵੇਗੀ।",
         add_time: "ਸਮਾਂ ਜੋੜੋ",
         remove_time: "ਸਮਾਂ ਹਟਾਓ",
         daily: "ਰੋਜ਼ਾਨਾ",
-        max_runtime_title: "ਵੱਧ ਤੋਂ ਵੱਧ ਸਮਾਂ",
-        max_runtime_desc: "ਇਸ ਸਮੇਂ ਤੋਂ ਬਾਅਦ ਮੋਟਰ ਬੰਦ ਹੋ ਜਾਵੇਗੀ, ਭਾਵੇਂ ਟੈਂਕੀ ਨਾ ਭਰੀ ਹੋਵੇ।",
+        max_runtime_title: "ਸੁਰੱਖਿਆ ਟਾਈਮਰ",
+        max_runtime_desc: "ਮੋਟਰ ਇਸ ਤੋਂ ਵੱਧ ਸਮਾਂ ਕਦੇ ਨਹੀਂ ਚੱਲੇਗੀ।",
         full_tank_safety: "ਟੈਂਕੀ ਭਰਨ ਤੇ ਬੰਦ",
-        full_tank_desc: "ਇਸਨੂੰ ਹਮੇਸ਼ਾ ਚਾਲੂ ਰੱਖੋ।",
+        full_tank_desc: "ਪਾਣੀ ਉੱਪਰ ਪਹੁੰਚਣ 'ਤੇ ਮੋਟਰ ਬੰਦ ਹੋਵੇਗੀ। ਇਸਨੂੰ ਚਾਲੂ ਰੱਖੋ।",
         locked_badge: "ਸੁਰੱਖਿਅਤ",
         protected_badge: "ਸੁਰੱਖਿਅਤ",
         chime_title: "ਟੈਂਕੀ ਫੁੱਲ ਹੋਣ 'ਤੇ ਫੋਨ 'ਤੇ ਘੰਟੀ",
@@ -1150,19 +1163,19 @@
         tour_step_counter: "ਕਦਮ {step} / 4",
         history_title: "ਮੋਟਰ ਕਦੋਂ ਚੱਲੀ",
         history_subtitle: "ਮੋਟਰ ਕਦੋਂ ਅਤੇ ਕਿੰਨੀ ਦੇਰ ਚੱਲੀ",
-        stat_runtime: "ਇਸ ਹਫ਼ਤੇ",
+        stat_runtime: "ਇਸ ਹਫ਼ਤੇ ਮੋਟਰ ਚੱਲੀ",
         stat_water: "ਪਾਣੀ ਭਰਿਆ",
-        stat_power: "ਬਿਜਲੀ ਯੂਨਿਟ",
-        chart_label: "ਰੋਜ਼ ਕਿੰਨੇ ਮਿੰਟ ਚੱਲੀ",
-        recent_runs: "ਪਿਛਲੀਆਂ ਕੁਝ ਵਾਰ",
+        stat_power: "ਬਿਜਲੀ ਯੂਨਿਟ (ਲਗਭਗ)",
+        chart_label: "ਮੋਟਰ ਰੋਜ਼ ਕਿੰਨੇ ਮਿੰਟ ਚੱਲੀ",
+        recent_runs: "ਪਿਛਲੀ ਵਾਰ",
         auto_recorded: "ਚਿੱਪ 'ਚ ਸੁਰੱਖਿਅਤ",
         no_runs_yet: "ਮੋਟਰ ਅਜੇ ਤੱਕ ਨਹੀਂ ਚੱਲੀ।",
-        trigger_schedule: "ਰੋਜ਼ ਦਾ ਟਾਈਮਰ",
+        trigger_schedule: "ਟਾਈਮਰ",
         trigger_touch: "ਟੱਚ ਬਟਨ",
         trigger_app: "ਫੋਨ",
-        trigger_manual: "ਵੈੱਬ ਬਟਨ",
+        trigger_manual: "ਵਾਈ-ਫਾਈ ਪੇਜ",
         reason_tank_full: "ਟੈਂਕੀ ਭਰ ਗਈ",
-        reason_safety: "ਸਮਾਂ ਪੂਰਾ ਹੋਇਆ",
+        reason_safety: "ਸੁਰੱਖਿਆ ਟਾਈਮਰ",
         reason_stopped: "ਹੱਥ ਨਾਲ ਬੰਦ ਕੀਤਾ",
         status_unknown: "ਹੁਣੇ ਪਤਾ ਨਹੀਂ",
         check_internet: "ਇਸ ਫੋਨ ਦਾ ਇੰਟਰਨੈੱਟ ਦੇਖੋ",
@@ -2174,7 +2187,7 @@
         }
       }
       if (elWater) elWater.innerText = `~${estWaterLiters.toLocaleString()} L`;
-      if (elPower) elPower.innerText = `~${estPowerKwh} kWh`;
+      if (elPower) elPower.innerText = `~${estPowerKwh}`;
       if (elCount) elCount.innerText = `${history.length} Runs`;
 
       // 2. Build 7-Day Daily Bar Chart (from 6 days ago up to today)
@@ -2252,15 +2265,14 @@
                   <div>
                     <div class="font-bold text-white flex flex-wrap items-center gap-x-1.5">
                       <span>${timeStr}</span>
-                      <span class="text-[10px] text-emerald-400 font-mono font-bold">(${durationMin} min)</span>
+                      <span class="text-[10px] text-emerald-400 font-bold">${run.d < 60 ? t("under_min") : t("minutes").replace("{m}", durationMin)}</span>
                     </div>
                     <div class="flex flex-wrap items-center gap-1 mt-1 text-[10px]">
                       <span class="px-1.5 py-0.2 rounded border ${startBadge.cls} flex items-center gap-1">
-                        <i data-lucide="${startBadge.icon}" class="w-2.5 h-2.5"></i> ${startBadge.text}
+                        <i data-lucide="${startBadge.icon}" class="w-2.5 h-2.5"></i> ${t("started_label")}: ${startBadge.text}
                       </span>
-                      <span class="text-slate-500">&rarr;</span>
                       <span class="px-1.5 py-0.2 rounded border ${stopBadge.cls} flex items-center gap-1">
-                        <i data-lucide="${stopBadge.icon}" class="w-2.5 h-2.5"></i> ${stopBadge.text}
+                        <i data-lucide="${stopBadge.icon}" class="w-2.5 h-2.5"></i> ${t("stopped_label")}: ${stopBadge.text}
                       </span>
                     </div>
                   </div>
