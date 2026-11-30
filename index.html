@@ -189,7 +189,7 @@
     </div>
 
     <!-- Permanent Mobile App Install Banner -->
-    <div id="pwaInstallBanner" class="glass-card rounded-2xl p-3 border border-sky-500/30 flex items-center justify-between shadow-lg">
+    <div id="pwaInstallBanner" class="glass-card rounded-2xl p-3 border border-sky-500/30 flex flex-wrap gap-2 items-center justify-between shadow-lg">
       <div class="flex items-center space-x-2.5">
         <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-sky-500 to-blue-600 flex items-center justify-center text-white shadow-md shadow-sky-500/20 flex-shrink-0">
           <i data-lucide="smartphone" class="w-4.5 h-4.5"></i>
@@ -453,55 +453,92 @@
       </div>
 
       <!-- Language Options Grid -->
-      <div class="grid grid-cols-1 gap-2.5 mb-5" id="langOptions">
-        <!-- English -->
+      <div class="grid grid-cols-2 gap-2 mb-5" id="langOptions">
         <button onclick="selectLanguage('en')" id="optLang-en"
           class="flex items-center justify-between p-3.5 rounded-2xl border transition active:scale-98 bg-slate-900/80 border-slate-700 hover:border-sky-500">
-          <div class="flex items-center space-x-3">
-            <span class="text-xl">🇬🇧</span>
-            <div class="text-left">
-              <div class="text-sm font-bold text-white">English</div>
-              <div class="text-[11px] text-slate-400">Default International</div>
-            </div>
+          <div class="text-left">
+            <div class="text-sm font-bold text-white">English</div>
+            <div class="text-[11px] text-slate-400">English</div>
           </div>
           <span class="check-icon text-sky-400 font-bold hidden">✓</span>
         </button>
-
-        <!-- Hindi -->
         <button onclick="selectLanguage('hi')" id="optLang-hi"
           class="flex items-center justify-between p-3.5 rounded-2xl border transition active:scale-98 bg-slate-900/80 border-slate-700 hover:border-sky-500">
-          <div class="flex items-center space-x-3">
-            <span class="text-xl">🇮🇳</span>
-            <div class="text-left">
-              <div class="text-sm font-bold text-white">हिंदी (Hindi)</div>
-              <div class="text-[11px] text-slate-400">आसान घरेलू हिंदी</div>
-            </div>
+          <div class="text-left">
+            <div class="text-sm font-bold text-white">हिंदी</div>
+            <div class="text-[11px] text-slate-400">Hindi</div>
           </div>
           <span class="check-icon text-sky-400 font-bold hidden">✓</span>
         </button>
-
-        <!-- Hinglish -->
         <button onclick="selectLanguage('hinglish')" id="optLang-hinglish"
           class="flex items-center justify-between p-3.5 rounded-2xl border transition active:scale-98 bg-slate-900/80 border-slate-700 hover:border-sky-500">
-          <div class="flex items-center space-x-3">
-            <span class="text-xl">🗣️</span>
-            <div class="text-left">
-              <div class="text-sm font-bold text-white">Hinglish</div>
-              <div class="text-[11px] text-slate-400">Motor Chalu / Band</div>
-            </div>
+          <div class="text-left">
+            <div class="text-sm font-bold text-white">Hinglish</div>
+            <div class="text-[11px] text-slate-400">Hindi + English</div>
           </div>
           <span class="check-icon text-sky-400 font-bold hidden">✓</span>
         </button>
-
-        <!-- Punjabi -->
         <button onclick="selectLanguage('pa')" id="optLang-pa"
           class="flex items-center justify-between p-3.5 rounded-2xl border transition active:scale-98 bg-slate-900/80 border-slate-700 hover:border-sky-500">
-          <div class="flex items-center space-x-3">
-            <span class="text-xl">🌾</span>
-            <div class="text-left">
-              <div class="text-sm font-bold text-white">ਪੰਜਾਬੀ (Punjabi)</div>
-              <div class="text-[11px] text-slate-400">ਪਾਣੀ ਵਾਲੀ ਟੈਂਕੀ</div>
-            </div>
+          <div class="text-left">
+            <div class="text-sm font-bold text-white">ਪੰਜਾਬੀ</div>
+            <div class="text-[11px] text-slate-400">Punjabi</div>
+          </div>
+          <span class="check-icon text-sky-400 font-bold hidden">✓</span>
+        </button>
+        <button onclick="selectLanguage('bn')" id="optLang-bn"
+          class="flex items-center justify-between p-3.5 rounded-2xl border transition active:scale-98 bg-slate-900/80 border-slate-700 hover:border-sky-500">
+          <div class="text-left">
+            <div class="text-sm font-bold text-white">বাংলা</div>
+            <div class="text-[11px] text-slate-400">Bengali</div>
+          </div>
+          <span class="check-icon text-sky-400 font-bold hidden">✓</span>
+        </button>
+        <button onclick="selectLanguage('mr')" id="optLang-mr"
+          class="flex items-center justify-between p-3.5 rounded-2xl border transition active:scale-98 bg-slate-900/80 border-slate-700 hover:border-sky-500">
+          <div class="text-left">
+            <div class="text-sm font-bold text-white">मराठी</div>
+            <div class="text-[11px] text-slate-400">Marathi</div>
+          </div>
+          <span class="check-icon text-sky-400 font-bold hidden">✓</span>
+        </button>
+        <button onclick="selectLanguage('te')" id="optLang-te"
+          class="flex items-center justify-between p-3.5 rounded-2xl border transition active:scale-98 bg-slate-900/80 border-slate-700 hover:border-sky-500">
+          <div class="text-left">
+            <div class="text-sm font-bold text-white">తెలుగు</div>
+            <div class="text-[11px] text-slate-400">Telugu</div>
+          </div>
+          <span class="check-icon text-sky-400 font-bold hidden">✓</span>
+        </button>
+        <button onclick="selectLanguage('ta')" id="optLang-ta"
+          class="flex items-center justify-between p-3.5 rounded-2xl border transition active:scale-98 bg-slate-900/80 border-slate-700 hover:border-sky-500">
+          <div class="text-left">
+            <div class="text-sm font-bold text-white">தமிழ்</div>
+            <div class="text-[11px] text-slate-400">Tamil</div>
+          </div>
+          <span class="check-icon text-sky-400 font-bold hidden">✓</span>
+        </button>
+        <button onclick="selectLanguage('gu')" id="optLang-gu"
+          class="flex items-center justify-between p-3.5 rounded-2xl border transition active:scale-98 bg-slate-900/80 border-slate-700 hover:border-sky-500">
+          <div class="text-left">
+            <div class="text-sm font-bold text-white">ગુજરાતી</div>
+            <div class="text-[11px] text-slate-400">Gujarati</div>
+          </div>
+          <span class="check-icon text-sky-400 font-bold hidden">✓</span>
+        </button>
+        <button onclick="selectLanguage('kn')" id="optLang-kn"
+          class="flex items-center justify-between p-3.5 rounded-2xl border transition active:scale-98 bg-slate-900/80 border-slate-700 hover:border-sky-500">
+          <div class="text-left">
+            <div class="text-sm font-bold text-white">ಕನ್ನಡ</div>
+            <div class="text-[11px] text-slate-400">Kannada</div>
+          </div>
+          <span class="check-icon text-sky-400 font-bold hidden">✓</span>
+        </button>
+        <button onclick="selectLanguage('ml')" id="optLang-ml"
+          class="flex items-center justify-between p-3.5 rounded-2xl border transition active:scale-98 bg-slate-900/80 border-slate-700 hover:border-sky-500">
+          <div class="text-left">
+            <div class="text-sm font-bold text-white">മലയാളം</div>
+            <div class="text-[11px] text-slate-400">Malayalam</div>
           </div>
           <span class="check-icon text-sky-400 font-bold hidden">✓</span>
         </button>
@@ -1205,6 +1242,720 @@
         tech_show: "ਮਿਸਤਰੀ ਲਈ",
         tech_hide: "ਮਿਸਤਰੀ ਵਾਲੇ ਵਿਕਲਪ ਲੁਕਾਓ",
         ran_for: "ਚੱਲੀ"
+      },
+      bn: {
+        add: "যোগ করুন",
+        label: "বাংলা",
+        app_sub: "জলের মোটর কন্ট্রোল",
+        no_devices: "কোনো কন্ট্রোলার যুক্ত নেই",
+        no_devices_sub: "SmartTank কন্ট্রোলার চালু করুন এবং বাক্সের QR কোড স্ক্যান করুন।",
+        pair_first: "প্রথম কন্ট্রোলার যুক্ত করুন",
+        view_guide: "📖 এটি কীভাবে কাজ করে",
+        choose_lang: "আপনার ভাষা বেছে নিন",
+        choose_lang_sub: "উপরের বার থেকে যেকোনো সময় বদলাতে পারবেন।",
+        continue: "এগিয়ে যান &rarr;",
+        pair_new: "নতুন কন্ট্রোলার যুক্ত করুন",
+        pair_box_sub: "বাক্সের স্টিকারে লেখা ডিভাইস আইডি ও সিক্রেট কী দিন।",
+        lbl_device_id: "ডিভাইস আইডি",
+        lbl_secret_key: "সিক্রেট কী",
+        lbl_nickname: "ডিভাইসের নাম",
+        link_btn: "যুক্ত করুন",
+        start_motor: "মোটর চালু করুন",
+        stop_motor: "মোটর বন্ধ করুন",
+        tap_to_run: "চালু করতে চাপুন",
+        tap_to_stop: "বন্ধ করতে চাপুন",
+        motor_running: "মোটর চলছে",
+        motor_stopped: "মোটর বন্ধ আছে",
+        tank_header: "জলের ট্যাঙ্ক",
+        tank_normal: "ট্যাঙ্ক ভরা নেই",
+        tank_full: "ট্যাঙ্ক ভরে গেছে",
+        last_full: "শেষবার ট্যাঙ্ক ভরেছিল",
+        online: "যুক্ত আছে",
+        offline: "যুক্ত নেই",
+        connecting_hw: "একটু অপেক্ষা করুন...",
+        offline_msg: "মোটর বক্সের বিদ্যুৎ ও ওয়াই-ফাই দেখুন",
+        check_controller: "এখন মোটর নিয়ন্ত্রণ করা যাচ্ছে না",
+        remove: "সরান",
+        confirm_remove: "এই ফোন থেকে {id} ডিভাইস সরাবেন?",
+        presets_title: "সেটিংস",
+        chip_synced: "সেভ হয়েছে",
+        chip_saving: "সেভ হচ্ছে...",
+        morning_timer_title: "নিজে থেকে চালু",
+        morning_timer_desc: "মোটর প্রতিদিন এই সময়গুলোতে নিজে থেকে চালু হবে।",
+        add_time: "সময় যোগ করুন",
+        remove_time: "সময় মুছুন",
+        daily: "প্রতিদিন",
+        max_runtime_title: "সুরক্ষা টাইমার",
+        max_runtime_desc: "মোটর এর চেয়ে বেশি সময় কখনও চলবে না।",
+        full_tank_safety: "ট্যাঙ্ক ভরলে বন্ধ",
+        full_tank_desc: "জল উপরে পৌঁছলে মোটর বন্ধ হবে। এটি চালু রাখুন।",
+        back: "&larr; পিছনে",
+        next: "পরের &rarr;",
+        install_app: "অ্যাপ ইনস্টল করুন",
+        install_banner_title: "ফোনে SmartTank ইনস্টল করুন",
+        install_banner_sub: "হোম স্ক্রিন থেকে এক চাপেই খুলুন।",
+        tour_step1_title: "মোটর বোতাম",
+        tour_step1_desc: "সবুজ বোতাম: মোটর চালু করতে চাপুন। লাল বোতাম: বন্ধ করতে চাপুন।",
+        tour_step2_title: "ট্যাঙ্ক কি ভরেছে?",
+        tour_step2_desc: "ট্যাঙ্ক ভরেছে কি না এখানে দেখা যায়। ভরে গিয়ে মোটর বন্ধ হলে বার্তা আসবে।",
+        tour_step3_title: "নিজে থেকে চালু",
+        tour_step3_desc: "এখানে সময় বেছে সুইচ চালু করুন। মোটর প্রতিদিন সেই সময়ে চালু হবে।",
+        tour_step4_title: "হোম স্ক্রিনে অ্যাপ",
+        tour_step4_desc: "SmartTank হোম স্ক্রিনে ইনস্টল করুন, যাতে যেকোনো সময় সহজে খোলা যায়।",
+        tour_finish: "SmartTank ব্যবহার শুরু করুন &rarr;",
+        tour_step_counter: "ধাপ {step} / 4",
+        history_title: "মোটরের ইতিহাস",
+        history_subtitle: "মোটর কখন আর কতক্ষণ চলেছে",
+        stat_runtime: "এই সপ্তাহে চলেছে",
+        stat_power: "বিদ্যুৎ ইউনিট (আনুমানিক)",
+        chart_label: "প্রতিদিন মোটর কত মিনিট চলেছে",
+        recent_runs: "সাম্প্রতিক",
+        no_runs_yet: "মোটর এখনও চলেনি।",
+        started_label: "চালু",
+        stopped_label: "বন্ধ",
+        under_min: "১ মিনিটের কম",
+        trigger_schedule: "টাইমার",
+        trigger_touch: "টাচ বোতাম",
+        trigger_app: "ফোন",
+        trigger_manual: "ওয়াই-ফাই পেজ",
+        reason_tank_full: "ট্যাঙ্ক ভরা",
+        reason_safety: "সুরক্ষা টাইমার",
+        reason_stopped: "হাতে বন্ধ",
+        status_unknown: "এখন জানা নেই",
+        check_internet: "এই ফোনের ইন্টারনেট দেখুন",
+        running_for: "{m} মিনিট ধরে চলছে",
+        minutes: "{m} মিনিট",
+        today: "আজ",
+        yesterday: "গতকাল",
+        ok: "ঠিক আছে",
+        notice_full_title: "ট্যাঙ্ক ভরেছে। মোটর বন্ধ।",
+        notice_full_text: "আপনার কিছু করতে হবে না।",
+        notice_timer_title: "সময়সীমা শেষ। মোটর বন্ধ।",
+        notice_timer_text: "ট্যাঙ্কের জল দেখে নিন।",
+        notice_blocked_title: "মোটর চালু হয়নি। ট্যাঙ্ক ভরা।",
+        notice_blocked_text: "কিছু জল খরচের পর আবার চেষ্টা করুন। ট্যাঙ্ক ভরা না থাকলে টেকনিশিয়ানকে ডাকুন।",
+        notice_skipped_title: "আজকের নিজে চালু বাদ গেল। ট্যাঙ্ক ভরা।",
+        notice_skipped_text: "ট্যাঙ্ক ভরা না থাকলে টেকনিশিয়ানকে ডাকুন।",
+        notice_noreply_title: "মোটর বক্স সাড়া দিল না।",
+        notice_noreply_text: "আবার চেষ্টা করুন। এখনই মোটর বন্ধ করতে মেইন সুইচ বন্ধ করুন।",
+        alerts_btn: "🔔 ফোনে সতর্কবার্তা চালু করুন",
+        alerts_ready: "ফোন সতর্কবার্তা চালু হয়েছে। SmartTank পিছনে খোলা থাকলে কাজ করবে।",
+        autocut_off_warn: "সতর্কতা: ট্যাঙ্ক ভরলেও মোটর বন্ধ হবে না",
+        autocut_confirm: "ট্যাঙ্ক ভরলে মোটর বন্ধ হবে না। জল উপচে পড়তে পারে। এটি বন্ধ করবেন?",
+        tech_show: "টেকনিশিয়ানের জন্য",
+        tech_hide: "টেকনিশিয়ান অপশন লুকান"
+      },
+      mr: {
+        add: "जोडा",
+        label: "मराठी",
+        app_sub: "पाण्याच्या मोटरचे नियंत्रण",
+        no_devices: "एकही कंट्रोलर जोडलेला नाही",
+        no_devices_sub: "SmartTank कंट्रोलर चालू करा आणि बॉक्सवरील QR कोड स्कॅन करा.",
+        pair_first: "पहिला कंट्रोलर जोडा",
+        view_guide: "📖 हे कसे काम करते",
+        choose_lang: "तुमची भाषा निवडा",
+        choose_lang_sub: "वरच्या पट्टीतून कधीही बदलता येईल.",
+        continue: "पुढे चला &rarr;",
+        pair_new: "नवीन कंट्रोलर जोडा",
+        pair_box_sub: "बॉक्सवरील स्टिकरवरचा डिव्हाइस आयडी आणि सीक्रेट की टाका.",
+        lbl_device_id: "डिव्हाइस आयडी",
+        lbl_secret_key: "सीक्रेट की",
+        lbl_nickname: "डिव्हाइसचे नाव",
+        link_btn: "जोडा",
+        start_motor: "मोटर सुरू करा",
+        stop_motor: "मोटर बंद करा",
+        tap_to_run: "सुरू करण्यासाठी दाबा",
+        tap_to_stop: "बंद करण्यासाठी दाबा",
+        motor_running: "मोटर चालू आहे",
+        motor_stopped: "मोटर बंद आहे",
+        tank_header: "पाण्याची टाकी",
+        tank_normal: "टाकी भरलेली नाही",
+        tank_full: "टाकी भरली आहे",
+        last_full: "टाकी शेवटची भरली",
+        online: "जोडलेले",
+        offline: "जोडलेले नाही",
+        connecting_hw: "कृपया थांबा...",
+        offline_msg: "मोटर बॉक्सची वीज आणि वाय-फाय तपासा",
+        check_controller: "आत्ता मोटर नियंत्रित करता येत नाही",
+        remove: "काढा",
+        confirm_remove: "या फोनमधून {id} डिव्हाइस काढायचे?",
+        presets_title: "सेटिंग्ज",
+        chip_synced: "सेव्ह झाले",
+        chip_saving: "सेव्ह होत आहे...",
+        morning_timer_title: "आपोआप सुरू",
+        morning_timer_desc: "मोटर रोज या वेळांना आपोआप सुरू होईल.",
+        add_time: "वेळ जोडा",
+        remove_time: "वेळ काढा",
+        daily: "दररोज",
+        max_runtime_title: "सुरक्षा टायमर",
+        max_runtime_desc: "मोटर यापेक्षा जास्त वेळ कधीही चालणार नाही.",
+        full_tank_safety: "टाकी भरल्यावर बंद",
+        full_tank_desc: "पाणी वर पोहोचताच मोटर बंद होईल. हे चालू ठेवा.",
+        back: "&larr; मागे",
+        next: "पुढे &rarr;",
+        install_app: "ॲप इंस्टॉल करा",
+        install_banner_title: "फोनवर SmartTank इंस्टॉल करा",
+        install_banner_sub: "होम स्क्रीनवरून एका टॅपमध्ये उघडा.",
+        tour_step1_title: "मोटरचे बटण",
+        tour_step1_desc: "हिरवे बटण: मोटर सुरू करण्यासाठी दाबा. लाल बटण: बंद करण्यासाठी दाबा.",
+        tour_step2_title: "टाकी भरली आहे का?",
+        tour_step2_desc: "टाकी भरली आहे का ते येथे दिसते. टाकी भरून मोटर बंद झाल्यावर संदेश दिसेल.",
+        tour_step3_title: "आपोआप सुरू",
+        tour_step3_desc: "येथे वेळ निवडा आणि स्विच चालू करा. मोटर रोज त्या वेळी सुरू होईल.",
+        tour_step4_title: "होम स्क्रीनवर ॲप",
+        tour_step4_desc: "SmartTank होम स्क्रीनवर इंस्टॉल करा, म्हणजे कधीही सहज उघडता येईल.",
+        tour_finish: "SmartTank वापरायला सुरुवात करा &rarr;",
+        tour_step_counter: "पायरी {step} / 4",
+        history_title: "मोटरचा इतिहास",
+        history_subtitle: "मोटर केव्हा आणि किती वेळ चालली",
+        stat_runtime: "या आठवड्यात चालली",
+        stat_power: "वीज युनिट (अंदाजे)",
+        chart_label: "मोटर रोज किती मिनिटे चालली",
+        recent_runs: "अलीकडील नोंदी",
+        no_runs_yet: "मोटर अजून चालली नाही.",
+        started_label: "सुरू",
+        stopped_label: "बंद",
+        under_min: "1 मिनिटापेक्षा कमी",
+        trigger_schedule: "टायमर",
+        trigger_touch: "टच बटण",
+        trigger_app: "फोन",
+        trigger_manual: "वाय-फाय पेज",
+        reason_tank_full: "टाकी भरली",
+        reason_safety: "सुरक्षा टायमर",
+        reason_stopped: "हाताने बंद",
+        status_unknown: "सध्या माहीत नाही",
+        check_internet: "या फोनचे इंटरनेट तपासा",
+        running_for: "{m} मिनिटांपासून चालू",
+        minutes: "{m} मिनिटे",
+        today: "आज",
+        yesterday: "काल",
+        ok: "ठीक आहे",
+        notice_full_title: "टाकी भरली. मोटर बंद झाली.",
+        notice_full_text: "तुम्हाला काहीही करण्याची गरज नाही.",
+        notice_timer_title: "वेळ संपली. मोटर बंद झाली.",
+        notice_timer_text: "टाकीतील पाणी तपासा.",
+        notice_blocked_title: "मोटर सुरू झाली नाही. टाकी भरली आहे.",
+        notice_blocked_text: "थोडे पाणी वापरल्यावर पुन्हा प्रयत्न करा. टाकी भरलेली नसेल तर तंत्रज्ञाला बोलवा.",
+        notice_skipped_title: "आपोआप सुरू होणे टाळले. टाकी भरली आहे.",
+        notice_skipped_text: "टाकी भरलेली नसेल तर तंत्रज्ञाला बोलवा.",
+        notice_noreply_title: "मोटर बॉक्सकडून उत्तर आले नाही.",
+        notice_noreply_text: "पुन्हा प्रयत्न करा. मोटर लगेच बंद करायची असल्यास मेन स्विच बंद करा.",
+        alerts_btn: "🔔 फोनवर सूचना चालू करा",
+        alerts_ready: "फोन सूचना चालू आहेत. SmartTank मागे उघडे असताना त्या येतात.",
+        autocut_off_warn: "सावधान: टाकी भरली तरी मोटर बंद होणार नाही",
+        autocut_confirm: "टाकी भरल्यावर मोटर बंद होणार नाही. पाणी ओसंडू शकते. हे बंद करायचे?",
+        tech_show: "तंत्रज्ञासाठी",
+        tech_hide: "तंत्रज्ञ पर्याय लपवा"
+      },
+      te: {
+        add: "జోడించు",
+        label: "తెలుగు",
+        app_sub: "నీటి మోటార్ కంట్రోల్",
+        no_devices: "ఏ కంట్రోలర్ జత కాలేదు",
+        no_devices_sub: "SmartTank కంట్రోలర్‌ను ఆన్ చేసి, బాక్స్‌పై ఉన్న QR కోడ్ స్కాన్ చేయండి.",
+        pair_first: "మొదటి కంట్రోలర్ జత చేయండి",
+        view_guide: "📖 ఇది ఎలా పనిచేస్తుంది",
+        choose_lang: "మీ భాషను ఎంచుకోండి",
+        choose_lang_sub: "పైన ఉన్న బార్ నుండి ఎప్పుడైనా మార్చవచ్చు.",
+        continue: "కొనసాగించు &rarr;",
+        pair_new: "కొత్త కంట్రోలర్ జత చేయండి",
+        pair_box_sub: "బాక్స్ స్టిక్కర్‌పై ఉన్న డివైస్ ఐడి, సీక్రెట్ కీ నమోదు చేయండి.",
+        lbl_device_id: "డివైస్ ఐడి",
+        lbl_secret_key: "సీక్రెట్ కీ",
+        lbl_nickname: "డివైస్ పేరు",
+        link_btn: "జత చేయండి",
+        start_motor: "మోటార్ ఆన్ చేయండి",
+        stop_motor: "మోటార్ ఆపండి",
+        tap_to_run: "ఆన్ చేయడానికి నొక్కండి",
+        tap_to_stop: "ఆపడానికి నొక్కండి",
+        motor_running: "మోటార్ నడుస్తోంది",
+        motor_stopped: "మోటార్ ఆగి ఉంది",
+        tank_header: "నీటి ట్యాంక్",
+        tank_normal: "ట్యాంక్ నిండలేదు",
+        tank_full: "ట్యాంక్ నిండింది",
+        last_full: "ట్యాంక్ చివరిసారి నిండింది",
+        online: "కనెక్ట్ అయింది",
+        offline: "కనెక్ట్ కాలేదు",
+        connecting_hw: "దయచేసి ఆగండి...",
+        offline_msg: "మోటార్ బాక్స్ కరెంట్, వై-ఫై చూడండి",
+        check_controller: "ఇప్పుడు మోటార్‌ను నియంత్రించలేరు",
+        remove: "తీసివేయి",
+        confirm_remove: "ఈ ఫోన్ నుండి {id} డివైస్ తీసివేయాలా?",
+        presets_title: "సెట్టింగ్‌లు",
+        chip_synced: "సేవ్ అయింది",
+        chip_saving: "సేవ్ అవుతోంది...",
+        morning_timer_title: "ఆటోమేటిక్ స్టార్ట్",
+        morning_timer_desc: "మోటార్ రోజూ ఈ సమయాల్లో దానంతట అదే ఆన్ అవుతుంది.",
+        add_time: "సమయం జోడించు",
+        remove_time: "సమయం తీసివేయి",
+        daily: "రోజూ",
+        max_runtime_title: "భద్రతా టైమర్",
+        max_runtime_desc: "మోటార్ ఇంతకంటే ఎక్కువ సేపు ఎప్పుడూ నడవదు.",
+        full_tank_safety: "ట్యాంక్ నిండగానే ఆపు",
+        full_tank_desc: "నీరు పైకి చేరగానే మోటార్ ఆగుతుంది. దీన్ని ఆన్‌లో ఉంచండి.",
+        back: "&larr; వెనుకకు",
+        next: "తరువాత &rarr;",
+        install_app: "యాప్ ఇన్‌స్టాల్ చేయండి",
+        install_banner_title: "ఫోన్‌లో SmartTank ఇన్‌స్టాల్ చేయండి",
+        install_banner_sub: "హోమ్ స్క్రీన్ నుండి ఒక్క ట్యాప్‌తో తెరవండి.",
+        tour_step1_title: "మోటార్ బటన్",
+        tour_step1_desc: "ఆకుపచ్చ బటన్: మోటార్ ఆన్ చేయడానికి నొక్కండి. ఎరుపు బటన్: ఆపడానికి నొక్కండి.",
+        tour_step2_title: "ట్యాంక్ నిండిందా?",
+        tour_step2_desc: "ట్యాంక్ నిండిందో లేదో ఇక్కడ కనిపిస్తుంది. నిండి మోటార్ ఆగినప్పుడు సందేశం వస్తుంది.",
+        tour_step3_title: "ఆటోమేటిక్ స్టార్ట్",
+        tour_step3_desc: "ఇక్కడ సమయం ఎంచుకుని స్విచ్ ఆన్ చేయండి. మోటార్ రోజూ ఆ సమయానికి ఆన్ అవుతుంది.",
+        tour_step4_title: "హోమ్ స్క్రీన్‌పై యాప్",
+        tour_step4_desc: "SmartTank‌ను హోమ్ స్క్రీన్‌పై ఇన్‌స్టాల్ చేస్తే ఎప్పుడైనా సులభంగా తెరవవచ్చు.",
+        tour_finish: "SmartTank వాడటం ప్రారంభించండి &rarr;",
+        tour_step_counter: "దశ {step} / 4",
+        history_title: "మోటార్ చరిత్ర",
+        history_subtitle: "మోటార్ ఎప్పుడు, ఎంతసేపు నడిచింది",
+        stat_runtime: "ఈ వారం నడిచిన సమయం",
+        stat_power: "కరెంట్ యూనిట్లు (సుమారు)",
+        chart_label: "మోటార్ రోజూ ఎన్ని నిమిషాలు నడిచింది",
+        recent_runs: "ఇటీవలివి",
+        no_runs_yet: "మోటార్ ఇంకా నడవలేదు.",
+        started_label: "ఆన్",
+        stopped_label: "ఆఫ్",
+        under_min: "1 నిమిషం కంటే తక్కువ",
+        trigger_schedule: "టైమర్",
+        trigger_touch: "టచ్ బటన్",
+        trigger_app: "ఫోన్",
+        trigger_manual: "వై-ఫై పేజీ",
+        reason_tank_full: "ట్యాంక్ నిండింది",
+        reason_safety: "భద్రతా టైమర్",
+        reason_stopped: "చేతితో ఆపారు",
+        status_unknown: "ప్రస్తుతం తెలియదు",
+        check_internet: "ఈ ఫోన్ ఇంటర్నెట్ చూడండి",
+        running_for: "{m} నిమిషాలుగా నడుస్తోంది",
+        minutes: "{m} నిమిషాలు",
+        today: "ఈరోజు",
+        yesterday: "నిన్న",
+        ok: "సరే",
+        notice_full_title: "ట్యాంక్ నిండింది. మోటార్ ఆగింది.",
+        notice_full_text: "మీరు ఏమీ చేయనవసరం లేదు.",
+        notice_timer_title: "సమయ పరిమితి ముగిసింది. మోటార్ ఆగింది.",
+        notice_timer_text: "ట్యాంక్‌లో నీరు చూడండి.",
+        notice_blocked_title: "మోటార్ ఆన్ కాలేదు. ట్యాంక్ నిండి ఉంది.",
+        notice_blocked_text: "కొంత నీరు వాడాక మళ్లీ ప్రయత్నించండి. ట్యాంక్ నిండకపోతే టెక్నీషియన్‌ను పిలవండి.",
+        notice_skipped_title: "ఆటోమేటిక్ స్టార్ట్ దాటవేయబడింది. ట్యాంక్ నిండి ఉంది.",
+        notice_skipped_text: "ట్యాంక్ నిండకపోతే టెక్నీషియన్‌ను పిలవండి.",
+        notice_noreply_title: "మోటార్ బాక్స్ స్పందించలేదు.",
+        notice_noreply_text: "మళ్లీ ప్రయత్నించండి. వెంటనే మోటార్ ఆపాలంటే మెయిన్ స్విచ్ ఆఫ్ చేయండి.",
+        alerts_btn: "🔔 ఫోన్ అలర్ట్‌లు ఆన్ చేయండి",
+        alerts_ready: "ఫోన్ అలర్ట్‌లు ఆన్ అయ్యాయి. SmartTank వెనుక తెరిచి ఉన్నప్పుడు పనిచేస్తాయి.",
+        autocut_off_warn: "హెచ్చరిక: ట్యాంక్ నిండినా మోటార్ ఆగదు",
+        autocut_confirm: "ట్యాంక్ నిండినా మోటార్ ఆగదు. నీరు పొంగవచ్చు. దీన్ని ఆఫ్ చేయాలా?",
+        tech_show: "టెక్నీషియన్ కోసం",
+        tech_hide: "టెక్నీషియన్ ఎంపికలు దాచు"
+      },
+      ta: {
+        add: "சேர்",
+        label: "தமிழ்",
+        app_sub: "தண்ணீர் மோட்டார் கட்டுப்பாடு",
+        no_devices: "எந்த கட்டுப்படுத்தியும் இணைக்கப்படவில்லை",
+        no_devices_sub: "SmartTank கட்டுப்படுத்தியை இயக்கி, பெட்டியில் உள்ள QR குறியீட்டை ஸ்கேன் செய்யவும்.",
+        pair_first: "முதல் கட்டுப்படுத்தியை இணைக்கவும்",
+        view_guide: "📖 இது எப்படி வேலை செய்கிறது",
+        choose_lang: "உங்கள் மொழியைத் தேர்ந்தெடுக்கவும்",
+        choose_lang_sub: "மேலே உள்ள பட்டியில் எப்போது வேண்டுமானாலும் மாற்றலாம்.",
+        continue: "தொடரவும் &rarr;",
+        pair_new: "புதிய கட்டுப்படுத்தியை இணைக்கவும்",
+        pair_box_sub: "பெட்டி ஸ்டிக்கரில் உள்ள சாதன ஐடி மற்றும் ரகசிய விசையை உள்ளிடவும்.",
+        lbl_device_id: "சாதன ஐடி",
+        lbl_secret_key: "ரகசிய விசை",
+        lbl_nickname: "சாதனத்தின் பெயர்",
+        link_btn: "இணைக்கவும்",
+        start_motor: "மோட்டாரை இயக்கு",
+        stop_motor: "மோட்டாரை நிறுத்து",
+        tap_to_run: "இயக்க தட்டவும்",
+        tap_to_stop: "நிறுத்த தட்டவும்",
+        motor_running: "மோட்டார் ஓடுகிறது",
+        motor_stopped: "மோட்டார் நின்றுள்ளது",
+        tank_header: "தண்ணீர் தொட்டி",
+        tank_normal: "தொட்டி நிரம்பவில்லை",
+        tank_full: "தொட்டி நிரம்பியது",
+        last_full: "தொட்டி கடைசியாக நிரம்பியது",
+        online: "இணைந்துள்ளது",
+        offline: "இணைப்பு இல்லை",
+        connecting_hw: "காத்திருக்கவும்...",
+        offline_msg: "மோட்டார் பெட்டியின் மின்சாரம், வைஃபை சரிபார்க்கவும்",
+        check_controller: "இப்போது மோட்டாரைக் கட்டுப்படுத்த முடியாது",
+        remove: "நீக்கு",
+        confirm_remove: "இந்த ஃபோனிலிருந்து {id} சாதனத்தை நீக்கவா?",
+        presets_title: "அமைப்புகள்",
+        chip_synced: "சேமிக்கப்பட்டது",
+        chip_saving: "சேமிக்கிறது...",
+        morning_timer_title: "தானாக இயங்குதல்",
+        morning_timer_desc: "மோட்டார் தினமும் இந்த நேரங்களில் தானாக இயங்கும்.",
+        add_time: "நேரம் சேர்",
+        remove_time: "நேரத்தை நீக்கு",
+        daily: "தினமும்",
+        max_runtime_title: "பாதுகாப்பு டைமர்",
+        max_runtime_desc: "மோட்டார் இதற்கு மேல் ஒருபோதும் ஓடாது.",
+        full_tank_safety: "தொட்டி நிரம்பினால் நிறுத்து",
+        full_tank_desc: "தண்ணீர் மேலே வந்ததும் மோட்டார் நிற்கும். இதை இயக்கத்தில் வைக்கவும்.",
+        back: "&larr; பின்",
+        next: "அடுத்து &rarr;",
+        install_app: "செயலியை நிறுவு",
+        install_banner_title: "ஃபோனில் SmartTank நிறுவுங்கள்",
+        install_banner_sub: "முகப்புத் திரையிலிருந்து ஒரே தட்டில் திறக்கவும்.",
+        tour_step1_title: "மோட்டார் பொத்தான்",
+        tour_step1_desc: "பச்சை பொத்தான்: மோட்டாரை இயக்க தட்டவும். சிவப்பு பொத்தான்: நிறுத்த தட்டவும்.",
+        tour_step2_title: "தொட்டி நிரம்பியதா?",
+        tour_step2_desc: "தொட்டி நிரம்பியதா என இங்கே தெரியும். நிரம்பி மோட்டார் நிற்கும்போது செய்தி வரும்.",
+        tour_step3_title: "தானாக இயங்குதல்",
+        tour_step3_desc: "இங்கே நேரத்தைத் தேர்ந்தெடுத்து சுவிட்சை இயக்கவும். மோட்டார் தினமும் அந்த நேரத்தில் இயங்கும்.",
+        tour_step4_title: "முகப்புத் திரையில் செயலி",
+        tour_step4_desc: "SmartTank-ஐ முகப்புத் திரையில் நிறுவினால் எப்போது வேண்டுமானாலும் எளிதாகத் திறக்கலாம்.",
+        tour_finish: "SmartTank பயன்படுத்தத் தொடங்கு &rarr;",
+        tour_step_counter: "படி {step} / 4",
+        history_title: "மோட்டார் வரலாறு",
+        history_subtitle: "மோட்டார் எப்போது, எவ்வளவு நேரம் ஓடியது",
+        stat_runtime: "இந்த வாரம் ஓடிய நேரம்",
+        stat_power: "மின் யூனிட் (சுமார்)",
+        chart_label: "மோட்டார் தினமும் எத்தனை நிமிடம் ஓடியது",
+        recent_runs: "சமீபத்தியவை",
+        no_runs_yet: "மோட்டார் இன்னும் ஓடவில்லை.",
+        started_label: "தொடக்கம்",
+        stopped_label: "நிறுத்தம்",
+        under_min: "1 நிமிடத்திற்கும் குறைவு",
+        trigger_schedule: "டைமர்",
+        trigger_touch: "தொடு பொத்தான்",
+        trigger_app: "ஃபோன்",
+        trigger_manual: "வைஃபை பக்கம்",
+        reason_tank_full: "தொட்டி நிரம்பியது",
+        reason_safety: "பாதுகாப்பு டைமர்",
+        reason_stopped: "கைமுறையாக",
+        status_unknown: "இப்போது தெரியவில்லை",
+        check_internet: "இந்த ஃபோனின் இணையத்தைச் சரிபார்க்கவும்",
+        running_for: "{m} நிமிடமாக ஓடுகிறது",
+        minutes: "{m} நிமிடம்",
+        today: "இன்று",
+        yesterday: "நேற்று",
+        ok: "சரி",
+        notice_full_title: "தொட்டி நிரம்பியது. மோட்டார் நின்றது.",
+        notice_full_text: "நீங்கள் எதுவும் செய்ய வேண்டாம்.",
+        notice_timer_title: "நேர வரம்பு முடிந்தது. மோட்டார் நின்றது.",
+        notice_timer_text: "தொட்டியில் தண்ணீரைச் சரிபார்க்கவும்.",
+        notice_blocked_title: "மோட்டார் இயங்கவில்லை. தொட்டி நிரம்பியுள்ளது.",
+        notice_blocked_text: "சிறிது தண்ணீர் பயன்படுத்திய பின் மீண்டும் முயலவும். தொட்டி நிரம்பவில்லை என்றால் தொழில்நுட்பவியலாளரை அழைக்கவும்.",
+        notice_skipped_title: "தானாக இயங்குதல் தவிர்க்கப்பட்டது. தொட்டி நிரம்பியுள்ளது.",
+        notice_skipped_text: "தொட்டி நிரம்பவில்லை என்றால் தொழில்நுட்பவியலாளரை அழைக்கவும்.",
+        notice_noreply_title: "மோட்டார் பெட்டி பதிலளிக்கவில்லை.",
+        notice_noreply_text: "மீண்டும் முயலவும். மோட்டாரை உடனே நிறுத்த மெயின் சுவிட்சை அணைக்கவும்.",
+        alerts_btn: "🔔 ஃபோன் எச்சரிக்கைகளை இயக்கு",
+        alerts_ready: "ஃபோன் எச்சரிக்கைகள் இயக்கத்தில். SmartTank பின்னணியில் திறந்திருக்கும்போது வேலை செய்யும்.",
+        autocut_off_warn: "எச்சரிக்கை: தொட்டி நிரம்பினாலும் மோட்டார் நிற்காது",
+        autocut_confirm: "தொட்டி நிரம்பினாலும் மோட்டார் நிற்காது. தண்ணீர் வழியலாம். இதை அணைக்கவா?",
+        tech_show: "தொழில்நுட்பவியலாளருக்கு",
+        tech_hide: "தொழில்நுட்ப விருப்பங்களை மறை"
+      },
+      gu: {
+        add: "ઉમેરો",
+        label: "ગુજરાતી",
+        app_sub: "પાણીની મોટર કંટ્રોલ",
+        no_devices: "કોઈ કંટ્રોલર જોડાયેલ નથી",
+        no_devices_sub: "SmartTank કંટ્રોલર ચાલુ કરો અને બોક્સ પરનો QR કોડ સ્કેન કરો.",
+        pair_first: "પહેલું કંટ્રોલર જોડો",
+        view_guide: "📖 આ કેવી રીતે કામ કરે છે",
+        choose_lang: "તમારી ભાષા પસંદ કરો",
+        choose_lang_sub: "ઉપરના બારમાંથી ગમે ત્યારે બદલી શકો છો.",
+        continue: "આગળ વધો &rarr;",
+        pair_new: "નવું કંટ્રોલર જોડો",
+        pair_box_sub: "બોક્સના સ્ટીકર પરનો ડિવાઇસ આઈડી અને સિક્રેટ કી નાખો.",
+        lbl_device_id: "ડિવાઇસ આઈડી",
+        lbl_secret_key: "સિક્રેટ કી",
+        lbl_nickname: "ડિવાઇસનું નામ",
+        link_btn: "જોડો",
+        start_motor: "મોટર ચાલુ કરો",
+        stop_motor: "મોટર બંધ કરો",
+        tap_to_run: "ચાલુ કરવા દબાવો",
+        tap_to_stop: "બંધ કરવા દબાવો",
+        motor_running: "મોટર ચાલુ છે",
+        motor_stopped: "મોટર બંધ છે",
+        tank_header: "પાણીની ટાંકી",
+        tank_normal: "ટાંકી ભરાઈ નથી",
+        tank_full: "ટાંકી ભરાઈ ગઈ છે",
+        last_full: "ટાંકી છેલ્લે ભરાઈ",
+        online: "જોડાયેલ છે",
+        offline: "જોડાયેલ નથી",
+        connecting_hw: "કૃપા કરી રાહ જુઓ...",
+        offline_msg: "મોટર બોક્સનો પાવર અને વાઇ-ફાઇ તપાસો",
+        check_controller: "હમણાં મોટર કંટ્રોલ થઈ શકતી નથી",
+        remove: "દૂર કરો",
+        confirm_remove: "આ ફોનમાંથી {id} ડિવાઇસ દૂર કરવું?",
+        presets_title: "સેટિંગ્સ",
+        chip_synced: "સેવ થયું",
+        chip_saving: "સેવ થઈ રહ્યું છે...",
+        morning_timer_title: "આપમેળે ચાલુ",
+        morning_timer_desc: "મોટર દરરોજ આ સમયે આપમેળે ચાલુ થશે.",
+        add_time: "સમય ઉમેરો",
+        remove_time: "સમય કાઢો",
+        daily: "દરરોજ",
+        max_runtime_title: "સુરક્ષા ટાઈમર",
+        max_runtime_desc: "મોટર આનાથી વધુ સમય ક્યારેય નહીં ચાલે.",
+        full_tank_safety: "ટાંકી ભરાય એટલે બંધ",
+        full_tank_desc: "પાણી ઉપર પહોંચે એટલે મોટર બંધ થશે. આ ચાલુ રાખો.",
+        back: "&larr; પાછા",
+        next: "આગળ &rarr;",
+        install_app: "ઍપ ઇન્સ્ટોલ કરો",
+        install_banner_title: "ફોનમાં SmartTank ઇન્સ્ટોલ કરો",
+        install_banner_sub: "હોમ સ્ક્રીન પરથી એક ટેપમાં ખોલો.",
+        tour_step1_title: "મોટર બટન",
+        tour_step1_desc: "લીલું બટન: મોટર ચાલુ કરવા દબાવો. લાલ બટન: બંધ કરવા દબાવો.",
+        tour_step2_title: "ટાંકી ભરાઈ ગઈ?",
+        tour_step2_desc: "ટાંકી ભરાઈ છે કે નહીં તે અહીં દેખાય છે. ભરાઈને મોટર બંધ થાય ત્યારે સંદેશ દેખાશે.",
+        tour_step3_title: "આપમેળે ચાલુ",
+        tour_step3_desc: "અહીં સમય પસંદ કરી સ્વિચ ચાલુ કરો. મોટર દરરોજ તે સમયે ચાલુ થશે.",
+        tour_step4_title: "હોમ સ્ક્રીન પર ઍપ",
+        tour_step4_desc: "SmartTank હોમ સ્ક્રીન પર ઇન્સ્ટોલ કરો, જેથી ગમે ત્યારે સહેલાઈથી ખોલી શકાય.",
+        tour_finish: "SmartTank વાપરવાનું શરૂ કરો &rarr;",
+        tour_step_counter: "પગલું {step} / 4",
+        history_title: "મોટરનો ઇતિહાસ",
+        history_subtitle: "મોટર ક્યારે અને કેટલો સમય ચાલી",
+        stat_runtime: "આ અઠવાડિયે ચાલી",
+        stat_power: "વીજ યુનિટ (આશરે)",
+        chart_label: "મોટર દરરોજ કેટલી મિનિટ ચાલી",
+        recent_runs: "તાજેતરની નોંધ",
+        no_runs_yet: "મોટર હજી ચાલી નથી.",
+        started_label: "ચાલુ",
+        stopped_label: "બંધ",
+        under_min: "1 મિનિટથી ઓછું",
+        trigger_schedule: "ટાઈમર",
+        trigger_touch: "ટચ બટન",
+        trigger_app: "ફોન",
+        trigger_manual: "વાઇ-ફાઇ પેજ",
+        reason_tank_full: "ટાંકી ભરાઈ",
+        reason_safety: "સુરક્ષા ટાઈમર",
+        reason_stopped: "હાથથી બંધ",
+        status_unknown: "હાલમાં ખબર નથી",
+        check_internet: "આ ફોનનું ઇન્ટરનેટ તપાસો",
+        running_for: "{m} મિનિટથી ચાલુ",
+        minutes: "{m} મિનિટ",
+        today: "આજે",
+        yesterday: "ગઈકાલે",
+        ok: "બરાબર",
+        notice_full_title: "ટાંકી ભરાઈ. મોટર બંધ થઈ.",
+        notice_full_text: "તમારે કંઈ કરવાની જરૂર નથી.",
+        notice_timer_title: "સમય પૂરો થયો. મોટર બંધ થઈ.",
+        notice_timer_text: "ટાંકીમાં પાણી તપાસો.",
+        notice_blocked_title: "મોટર ચાલુ ન થઈ. ટાંકી ભરેલી છે.",
+        notice_blocked_text: "થોડું પાણી વપરાયા પછી ફરી પ્રયાસ કરો. ટાંકી ભરેલી ન હોય તો ટેકનિશિયનને બોલાવો.",
+        notice_skipped_title: "આપમેળે ચાલુ થવાનું ટળ્યું. ટાંકી ભરેલી છે.",
+        notice_skipped_text: "ટાંકી ભરેલી ન હોય તો ટેકનિશિયનને બોલાવો.",
+        notice_noreply_title: "મોટર બોક્સે જવાબ ન આપ્યો.",
+        notice_noreply_text: "ફરી પ્રયાસ કરો. મોટર તરત બંધ કરવા મેઇન સ્વિચ બંધ કરો.",
+        alerts_btn: "🔔 ફોન એલર્ટ ચાલુ કરો",
+        alerts_ready: "ફોન એલર્ટ ચાલુ છે. SmartTank પાછળ ખુલ્લું હોય ત્યારે કામ કરે છે.",
+        autocut_off_warn: "ચેતવણી: ટાંકી ભરાય તો પણ મોટર બંધ નહીં થાય",
+        autocut_confirm: "ટાંકી ભરાય ત્યારે મોટર બંધ નહીં થાય. પાણી છલકાઈ શકે. આ બંધ કરવું?",
+        tech_show: "ટેકનિશિયન માટે",
+        tech_hide: "ટેકનિશિયન વિકલ્પો છુપાવો"
+      },
+      kn: {
+        add: "ಸೇರಿಸಿ",
+        label: "ಕನ್ನಡ",
+        app_sub: "ನೀರಿನ ಮೋಟರ್ ನಿಯಂತ್ರಣ",
+        no_devices: "ಯಾವುದೇ ಕಂಟ್ರೋಲರ್ ಜೋಡಿಸಿಲ್ಲ",
+        no_devices_sub: "SmartTank ಕಂಟ್ರೋಲರ್ ಆನ್ ಮಾಡಿ, ಬಾಕ್ಸ್ ಮೇಲಿನ QR ಕೋಡ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ.",
+        pair_first: "ಮೊದಲ ಕಂಟ್ರೋಲರ್ ಜೋಡಿಸಿ",
+        view_guide: "📖 ಇದು ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ",
+        choose_lang: "ನಿಮ್ಮ ಭಾಷೆ ಆಯ್ಕೆಮಾಡಿ",
+        choose_lang_sub: "ಮೇಲಿನ ಪಟ್ಟಿಯಿಂದ ಯಾವಾಗ ಬೇಕಾದರೂ ಬದಲಿಸಬಹುದು.",
+        continue: "ಮುಂದುವರಿಸಿ &rarr;",
+        pair_new: "ಹೊಸ ಕಂಟ್ರೋಲರ್ ಜೋಡಿಸಿ",
+        pair_box_sub: "ಬಾಕ್ಸ್ ಸ್ಟಿಕ್ಕರ್‌ನಲ್ಲಿರುವ ಡಿವೈಸ್ ಐಡಿ ಮತ್ತು ಸೀಕ್ರೆಟ್ ಕೀ ನಮೂದಿಸಿ.",
+        lbl_device_id: "ಡಿವೈಸ್ ಐಡಿ",
+        lbl_secret_key: "ಸೀಕ್ರೆಟ್ ಕೀ",
+        lbl_nickname: "ಡಿವೈಸ್ ಹೆಸರು",
+        link_btn: "ಜೋಡಿಸಿ",
+        start_motor: "ಮೋಟರ್ ಆನ್ ಮಾಡಿ",
+        stop_motor: "ಮೋಟರ್ ನಿಲ್ಲಿಸಿ",
+        tap_to_run: "ಆನ್ ಮಾಡಲು ಒತ್ತಿರಿ",
+        tap_to_stop: "ನಿಲ್ಲಿಸಲು ಒತ್ತಿರಿ",
+        motor_running: "ಮೋಟರ್ ಚಾಲೂ ಇದೆ",
+        motor_stopped: "ಮೋಟರ್ ನಿಂತಿದೆ",
+        tank_header: "ನೀರಿನ ಟ್ಯಾಂಕ್",
+        tank_normal: "ಟ್ಯಾಂಕ್ ತುಂಬಿಲ್ಲ",
+        tank_full: "ಟ್ಯಾಂಕ್ ತುಂಬಿದೆ",
+        last_full: "ಟ್ಯಾಂಕ್ ಕೊನೆಯದಾಗಿ ತುಂಬಿದ್ದು",
+        online: "ಸಂಪರ್ಕದಲ್ಲಿದೆ",
+        offline: "ಸಂಪರ್ಕವಿಲ್ಲ",
+        connecting_hw: "ದಯವಿಟ್ಟು ನಿರೀಕ್ಷಿಸಿ...",
+        offline_msg: "ಮೋಟರ್ ಬಾಕ್ಸ್‌ನ ವಿದ್ಯುತ್, ವೈ-ಫೈ ಪರಿಶೀಲಿಸಿ",
+        check_controller: "ಈಗ ಮೋಟರ್ ನಿಯಂತ್ರಿಸಲು ಆಗುತ್ತಿಲ್ಲ",
+        remove: "ತೆಗೆದುಹಾಕಿ",
+        confirm_remove: "ಈ ಫೋನ್‌ನಿಂದ {id} ಡಿವೈಸ್ ತೆಗೆಯಬೇಕೇ?",
+        presets_title: "ಸೆಟ್ಟಿಂಗ್‌ಗಳು",
+        chip_synced: "ಉಳಿಸಲಾಗಿದೆ",
+        chip_saving: "ಉಳಿಸಲಾಗುತ್ತಿದೆ...",
+        morning_timer_title: "ಸ್ವಯಂ ಚಾಲನೆ",
+        morning_timer_desc: "ಮೋಟರ್ ಪ್ರತಿದಿನ ಈ ಸಮಯಗಳಲ್ಲಿ ತಾನಾಗಿ ಆನ್ ಆಗುತ್ತದೆ.",
+        add_time: "ಸಮಯ ಸೇರಿಸಿ",
+        remove_time: "ಸಮಯ ತೆಗೆಯಿರಿ",
+        daily: "ಪ್ರತಿದಿನ",
+        max_runtime_title: "ಸುರಕ್ಷತಾ ಟೈಮರ್",
+        max_runtime_desc: "ಮೋಟರ್ ಇದಕ್ಕಿಂತ ಹೆಚ್ಚು ಹೊತ್ತು ಎಂದೂ ಓಡುವುದಿಲ್ಲ.",
+        full_tank_safety: "ಟ್ಯಾಂಕ್ ತುಂಬಿದಾಗ ನಿಲ್ಲಿಸಿ",
+        full_tank_desc: "ನೀರು ಮೇಲೆ ತಲುಪಿದಾಗ ಮೋಟರ್ ನಿಲ್ಲುತ್ತದೆ. ಇದನ್ನು ಆನ್ ಇಡಿ.",
+        back: "&larr; ಹಿಂದೆ",
+        next: "ಮುಂದೆ &rarr;",
+        install_app: "ಆ್ಯಪ್ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ",
+        install_banner_title: "ಫೋನ್‌ನಲ್ಲಿ SmartTank ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ",
+        install_banner_sub: "ಹೋಮ್ ಸ್ಕ್ರೀನ್‌ನಿಂದ ಒಂದೇ ಟ್ಯಾಪ್‌ನಲ್ಲಿ ತೆರೆಯಿರಿ.",
+        tour_step1_title: "ಮೋಟರ್ ಬಟನ್",
+        tour_step1_desc: "ಹಸಿರು ಬಟನ್: ಮೋಟರ್ ಆನ್ ಮಾಡಲು ಒತ್ತಿರಿ. ಕೆಂಪು ಬಟನ್: ನಿಲ್ಲಿಸಲು ಒತ್ತಿರಿ.",
+        tour_step2_title: "ಟ್ಯಾಂಕ್ ತುಂಬಿದೆಯೇ?",
+        tour_step2_desc: "ಟ್ಯಾಂಕ್ ತುಂಬಿದೆಯೇ ಎಂದು ಇಲ್ಲಿ ಕಾಣುತ್ತದೆ. ತುಂಬಿ ಮೋಟರ್ ನಿಂತಾಗ ಸಂದೇಶ ಬರುತ್ತದೆ.",
+        tour_step3_title: "ಸ್ವಯಂ ಚಾಲನೆ",
+        tour_step3_desc: "ಇಲ್ಲಿ ಸಮಯ ಆಯ್ಕೆ ಮಾಡಿ ಸ್ವಿಚ್ ಆನ್ ಮಾಡಿ. ಮೋಟರ್ ಪ್ರತಿದಿನ ಆ ಸಮಯಕ್ಕೆ ಆನ್ ಆಗುತ್ತದೆ.",
+        tour_step4_title: "ಹೋಮ್ ಸ್ಕ್ರೀನ್‌ನಲ್ಲಿ ಆ್ಯಪ್",
+        tour_step4_desc: "SmartTank ಅನ್ನು ಹೋಮ್ ಸ್ಕ್ರೀನ್‌ನಲ್ಲಿ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿದರೆ ಯಾವಾಗ ಬೇಕಾದರೂ ಸುಲಭವಾಗಿ ತೆರೆಯಬಹುದು.",
+        tour_finish: "SmartTank ಬಳಸಲು ಪ್ರಾರಂಭಿಸಿ &rarr;",
+        tour_step_counter: "ಹಂತ {step} / 4",
+        history_title: "ಮೋಟರ್ ಇತಿಹಾಸ",
+        history_subtitle: "ಮೋಟರ್ ಯಾವಾಗ, ಎಷ್ಟು ಹೊತ್ತು ಓಡಿತು",
+        stat_runtime: "ಈ ವಾರ ಓಡಿದ ಸಮಯ",
+        stat_power: "ವಿದ್ಯುತ್ ಯೂನಿಟ್ (ಅಂದಾಜು)",
+        chart_label: "ಮೋಟರ್ ದಿನವೂ ಎಷ್ಟು ನಿಮಿಷ ಓಡಿತು",
+        recent_runs: "ಇತ್ತೀಚಿನವು",
+        no_runs_yet: "ಮೋಟರ್ ಇನ್ನೂ ಓಡಿಲ್ಲ.",
+        started_label: "ಆನ್",
+        stopped_label: "ಆಫ್",
+        under_min: "1 ನಿಮಿಷಕ್ಕಿಂತ ಕಡಿಮೆ",
+        trigger_schedule: "ಟೈಮರ್",
+        trigger_touch: "ಟಚ್ ಬಟನ್",
+        trigger_app: "ಫೋನ್",
+        trigger_manual: "ವೈ-ಫೈ ಪುಟ",
+        reason_tank_full: "ಟ್ಯಾಂಕ್ ತುಂಬಿತು",
+        reason_safety: "ಸುರಕ್ಷತಾ ಟೈಮರ್",
+        reason_stopped: "ಕೈಯಿಂದ ನಿಲ್ಲಿಸಿದ್ದು",
+        status_unknown: "ಸದ್ಯ ತಿಳಿದಿಲ್ಲ",
+        check_internet: "ಈ ಫೋನ್‌ನ ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ",
+        running_for: "{m} ನಿಮಿಷದಿಂದ ಓಡುತ್ತಿದೆ",
+        minutes: "{m} ನಿಮಿಷ",
+        today: "ಇಂದು",
+        yesterday: "ನಿನ್ನೆ",
+        ok: "ಸರಿ",
+        notice_full_title: "ಟ್ಯಾಂಕ್ ತುಂಬಿತು. ಮೋಟರ್ ನಿಂತಿತು.",
+        notice_full_text: "ನೀವು ಏನೂ ಮಾಡಬೇಕಾಗಿಲ್ಲ.",
+        notice_timer_title: "ಸಮಯ ಮಿತಿ ಮುಗಿಯಿತು. ಮೋಟರ್ ನಿಂತಿತು.",
+        notice_timer_text: "ಟ್ಯಾಂಕ್‌ನಲ್ಲಿ ನೀರು ಪರಿಶೀಲಿಸಿ.",
+        notice_blocked_title: "ಮೋಟರ್ ಆನ್ ಆಗಲಿಲ್ಲ. ಟ್ಯಾಂಕ್ ತುಂಬಿದೆ.",
+        notice_blocked_text: "ಸ್ವಲ್ಪ ನೀರು ಬಳಸಿದ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ. ಟ್ಯಾಂಕ್ ತುಂಬಿಲ್ಲದಿದ್ದರೆ ತಂತ್ರಜ್ಞರನ್ನು ಕರೆಯಿರಿ.",
+        notice_skipped_title: "ಸ್ವಯಂ ಚಾಲನೆ ಬಿಡಲಾಯಿತು. ಟ್ಯಾಂಕ್ ತುಂಬಿದೆ.",
+        notice_skipped_text: "ಟ್ಯಾಂಕ್ ತುಂಬಿಲ್ಲದಿದ್ದರೆ ತಂತ್ರಜ್ಞರನ್ನು ಕರೆಯಿರಿ.",
+        notice_noreply_title: "ಮೋಟರ್ ಬಾಕ್ಸ್ ಉತ್ತರಿಸಲಿಲ್ಲ.",
+        notice_noreply_text: "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ. ಮೋಟರ್ ತಕ್ಷಣ ನಿಲ್ಲಿಸಲು ಮೇನ್ ಸ್ವಿಚ್ ಆಫ್ ಮಾಡಿ.",
+        alerts_btn: "🔔 ಫೋನ್ ಎಚ್ಚರಿಕೆ ಆನ್ ಮಾಡಿ",
+        alerts_ready: "ಫೋನ್ ಎಚ್ಚರಿಕೆ ಆನ್ ಆಗಿದೆ. SmartTank ಹಿನ್ನೆಲೆಯಲ್ಲಿ ತೆರೆದಿದ್ದಾಗ ಕೆಲಸ ಮಾಡುತ್ತದೆ.",
+        autocut_off_warn: "ಎಚ್ಚರಿಕೆ: ಟ್ಯಾಂಕ್ ತುಂಬಿದರೂ ಮೋಟರ್ ನಿಲ್ಲುವುದಿಲ್ಲ",
+        autocut_confirm: "ಟ್ಯಾಂಕ್ ತುಂಬಿದರೂ ಮೋಟರ್ ನಿಲ್ಲುವುದಿಲ್ಲ. ನೀರು ತುಂಬಿ ಹರಿಯಬಹುದು. ಇದನ್ನು ಆಫ್ ಮಾಡಬೇಕೇ?",
+        tech_show: "ತಂತ್ರಜ್ಞರಿಗಾಗಿ",
+        tech_hide: "ತಂತ್ರಜ್ಞ ಆಯ್ಕೆ ಮರೆಮಾಡಿ"
+      },
+      ml: {
+        add: "ചേർക്കുക",
+        label: "മലയാളം",
+        app_sub: "വാട്ടർ മോട്ടോർ കൺട്രോൾ",
+        no_devices: "കൺട്രോളർ ഒന്നും ബന്ധിപ്പിച്ചിട്ടില്ല",
+        no_devices_sub: "SmartTank കൺട്രോളർ ഓണാക്കി ബോക്സിലെ QR കോഡ് സ്കാൻ ചെയ്യുക.",
+        pair_first: "ആദ്യ കൺട്രോളർ ബന്ധിപ്പിക്കുക",
+        view_guide: "📖 ഇത് എങ്ങനെ പ്രവർത്തിക്കുന്നു",
+        choose_lang: "നിങ്ങളുടെ ഭാഷ തിരഞ്ഞെടുക്കുക",
+        choose_lang_sub: "മുകളിലെ ബാറിൽ നിന്ന് എപ്പോൾ വേണമെങ്കിലും മാറ്റാം.",
+        continue: "തുടരുക &rarr;",
+        pair_new: "പുതിയ കൺട്രോളർ ബന്ധിപ്പിക്കുക",
+        pair_box_sub: "ബോക്സ് സ്റ്റിക്കറിലെ ഡിവൈസ് ഐഡിയും സീക്രട്ട് കീയും നൽകുക.",
+        lbl_device_id: "ഡിവൈസ് ഐഡി",
+        lbl_secret_key: "സീക്രട്ട് കീ",
+        lbl_nickname: "ഡിവൈസിന്റെ പേര്",
+        link_btn: "ബന്ധിപ്പിക്കുക",
+        start_motor: "മോട്ടോർ ഓണാക്കുക",
+        stop_motor: "മോട്ടോർ ഓഫാക്കുക",
+        tap_to_run: "ഓണാക്കാൻ അമർത്തുക",
+        tap_to_stop: "ഓഫാക്കാൻ അമർത്തുക",
+        motor_running: "മോട്ടോർ പ്രവർത്തിക്കുന്നു",
+        motor_stopped: "മോട്ടോർ ഓഫാണ്",
+        tank_header: "വാട്ടർ ടാങ്ക്",
+        tank_normal: "ടാങ്ക് നിറഞ്ഞിട്ടില്ല",
+        tank_full: "ടാങ്ക് നിറഞ്ഞു",
+        last_full: "ടാങ്ക് അവസാനം നിറഞ്ഞത്",
+        online: "കണക്റ്റഡ്",
+        offline: "കണക്ഷൻ ഇല്ല",
+        connecting_hw: "ദയവായി കാത്തിരിക്കൂ...",
+        offline_msg: "മോട്ടോർ ബോക്സിലെ കറന്റും വൈ-ഫൈയും നോക്കുക",
+        check_controller: "ഇപ്പോൾ മോട്ടോർ നിയന്ത്രിക്കാനാവില്ല",
+        remove: "നീക്കുക",
+        confirm_remove: "ഈ ഫോണിൽ നിന്ന് {id} ഡിവൈസ് നീക്കണോ?",
+        presets_title: "ക്രമീകരണങ്ങൾ",
+        chip_synced: "സേവ് ചെയ്തു",
+        chip_saving: "സേവ് ചെയ്യുന്നു...",
+        morning_timer_title: "തനിയെ ഓണാകൽ",
+        morning_timer_desc: "മോട്ടോർ ദിവസവും ഈ സമയങ്ങളിൽ തനിയെ ഓണാകും.",
+        add_time: "സമയം ചേർക്കുക",
+        remove_time: "സമയം നീക്കുക",
+        daily: "ദിവസവും",
+        max_runtime_title: "സുരക്ഷാ ടൈമർ",
+        max_runtime_desc: "മോട്ടോർ ഇതിലും കൂടുതൽ നേരം ഒരിക്കലും പ്രവർത്തിക്കില്ല.",
+        full_tank_safety: "ടാങ്ക് നിറഞ്ഞാൽ ഓഫ്",
+        full_tank_desc: "വെള്ളം മുകളിലെത്തുമ്പോൾ മോട്ടോർ ഓഫാകും. ഇത് ഓണാക്കി വെക്കുക.",
+        back: "&larr; പിന്നോട്ട്",
+        next: "അടുത്തത് &rarr;",
+        install_app: "ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്യുക",
+        install_banner_title: "ഫോണിൽ SmartTank ഇൻസ്റ്റാൾ ചെയ്യുക",
+        install_banner_sub: "ഹോം സ്ക്രീനിൽ നിന്ന് ഒറ്റ ടാപ്പിൽ തുറക്കാം.",
+        tour_step1_title: "മോട്ടോർ ബട്ടൺ",
+        tour_step1_desc: "പച്ച ബട്ടൺ: മോട്ടോർ ഓണാക്കാൻ അമർത്തുക. ചുവപ്പ് ബട്ടൺ: ഓഫാക്കാൻ അമർത്തുക.",
+        tour_step2_title: "ടാങ്ക് നിറഞ്ഞോ?",
+        tour_step2_desc: "ടാങ്ക് നിറഞ്ഞോ എന്ന് ഇവിടെ കാണാം. നിറഞ്ഞ് മോട്ടോർ ഓഫാകുമ്പോൾ സന്ദേശം വരും.",
+        tour_step3_title: "തനിയെ ഓണാകൽ",
+        tour_step3_desc: "ഇവിടെ സമയം തിരഞ്ഞെടുത്ത് സ്വിച്ച് ഓണാക്കുക. മോട്ടോർ ദിവസവും ആ സമയത്ത് ഓണാകും.",
+        tour_step4_title: "ഹോം സ്ക്രീനിൽ ആപ്പ്",
+        tour_step4_desc: "SmartTank ഹോം സ്ക്രീനിൽ ഇൻസ്റ്റാൾ ചെയ്താൽ എപ്പോഴും എളുപ്പത്തിൽ തുറക്കാം.",
+        tour_finish: "SmartTank ഉപയോഗിച്ചു തുടങ്ങൂ &rarr;",
+        tour_step_counter: "ഘട്ടം {step} / 4",
+        history_title: "മോട്ടോർ ചരിത്രം",
+        history_subtitle: "മോട്ടോർ എപ്പോൾ, എത്ര നേരം പ്രവർത്തിച്ചു",
+        stat_runtime: "ഈ ആഴ്ച പ്രവർത്തിച്ചത്",
+        stat_power: "വൈദ്യുതി യൂണിറ്റ് (ഏകദേശം)",
+        chart_label: "മോട്ടോർ ദിവസവും എത്ര മിനിറ്റ് പ്രവർത്തിച്ചു",
+        recent_runs: "സമീപകാലം",
+        no_runs_yet: "മോട്ടോർ ഇതുവരെ പ്രവർത്തിച്ചിട്ടില്ല.",
+        started_label: "ഓൺ",
+        stopped_label: "ഓഫ്",
+        under_min: "1 മിനിറ്റിൽ താഴെ",
+        trigger_schedule: "ടൈമർ",
+        trigger_touch: "ടച്ച് ബട്ടൺ",
+        trigger_app: "ഫോൺ",
+        trigger_manual: "വൈ-ഫൈ പേജ്",
+        reason_tank_full: "ടാങ്ക് നിറഞ്ഞു",
+        reason_safety: "സുരക്ഷാ ടൈമർ",
+        reason_stopped: "കൈകൊണ്ട്",
+        status_unknown: "ഇപ്പോൾ അറിയില്ല",
+        check_internet: "ഈ ഫോണിലെ ഇന്റർനെറ്റ് നോക്കുക",
+        running_for: "{m} മിനിറ്റായി പ്രവർത്തിക്കുന്നു",
+        minutes: "{m} മിനിറ്റ്",
+        today: "ഇന്ന്",
+        yesterday: "ഇന്നലെ",
+        ok: "ശരി",
+        notice_full_title: "ടാങ്ക് നിറഞ്ഞു. മോട്ടോർ ഓഫായി.",
+        notice_full_text: "നിങ്ങൾ ഒന്നും ചെയ്യേണ്ടതില്ല.",
+        notice_timer_title: "സമയപരിധി കഴിഞ്ഞു. മോട്ടോർ ഓഫായി.",
+        notice_timer_text: "ടാങ്കിലെ വെള്ളം നോക്കുക.",
+        notice_blocked_title: "മോട്ടോർ ഓണായില്ല. ടാങ്ക് നിറഞ്ഞിരിക്കുന്നു.",
+        notice_blocked_text: "കുറച്ച് വെള്ളം ഉപയോഗിച്ച ശേഷം വീണ്ടും ശ്രമിക്കുക. ടാങ്ക് നിറഞ്ഞിട്ടില്ലെങ്കിൽ ടെക്നീഷ്യനെ വിളിക്കുക.",
+        notice_skipped_title: "തനിയെ ഓണാകൽ ഒഴിവാക്കി. ടാങ്ക് നിറഞ്ഞിരിക്കുന്നു.",
+        notice_skipped_text: "ടാങ്ക് നിറഞ്ഞിട്ടില്ലെങ്കിൽ ടെക്നീഷ്യനെ വിളിക്കുക.",
+        notice_noreply_title: "മോട്ടോർ ബോക്സ് പ്രതികരിച്ചില്ല.",
+        notice_noreply_text: "വീണ്ടും ശ്രമിക്കുക. മോട്ടോർ ഉടൻ ഓഫാക്കാൻ മെയിൻ സ്വിച്ച് ഓഫ് ചെയ്യുക.",
+        alerts_btn: "🔔 ഫോൺ അലേർട്ട് ഓണാക്കുക",
+        alerts_ready: "ഫോൺ അലേർട്ട് ഓണാണ്. SmartTank പിന്നിൽ തുറന്നിരിക്കുമ്പോൾ പ്രവർത്തിക്കും.",
+        autocut_off_warn: "മുന്നറിയിപ്പ്: ടാങ്ക് നിറഞ്ഞാലും മോട്ടോർ ഓഫാകില്ല",
+        autocut_confirm: "ടാങ്ക് നിറഞ്ഞാലും മോട്ടോർ ഓഫാകില്ല. വെള്ളം കവിഞ്ഞൊഴുകാം. ഇത് ഓഫാക്കണോ?",
+        tech_show: "ടെക്നീഷ്യനു വേണ്ടി",
+        tech_hide: "ടെക്നീഷ്യൻ ഓപ്ഷനുകൾ മറയ്ക്കുക"
       }
     };
 
@@ -1225,7 +1976,7 @@
 
     function updateLanguageUI() {
       // Update radio checkmark visuals in modal
-      ["en", "hi", "hinglish", "pa"].forEach(l => {
+      Object.keys(I18N).forEach(l => {
         const btn = document.getElementById(`optLang-${l}`);
         if (!btn) return;
         const icon = btn.querySelector(".check-icon");
@@ -1241,7 +1992,7 @@
       // Update current label in header (compact short code)
       const langLabel = document.getElementById("currentLangLabel");
       if (langLabel) {
-        const shortCodes = { en: "EN", hi: "हिं", hinglish: "HING", pa: "ਪੰ" };
+        const shortCodes = {"en":"EN","hi":"हिं","hinglish":"HING","pa":"ਪੰ","bn":"বাং","mr":"मरा","te":"తె","ta":"த","gu":"ગુ","kn":"ಕ","ml":"മ"};
         langLabel.innerText = shortCodes[currentLang] || "EN";
       }
 
@@ -1535,7 +2286,7 @@
     const DEVICE_OFFLINE_TIMEOUT_MS = 20000;
     const pendingRelay = {}; // devId -> { target, timer }: start/stop sent, not yet confirmed by the chip
 
-    const LOCALES = { en: "en-IN", hi: "hi-IN", hinglish: "en-IN", pa: "pa-IN" };
+    const LOCALES = {"en":"en-IN","hi":"hi-IN","hinglish":"en-IN","pa":"pa-IN","bn":"bn-IN","mr":"mr-IN","te":"te-IN","ta":"ta-IN","gu":"gu-IN","kn":"kn-IN","ml":"ml-IN"};
 
     function escapeHtml(text) {
       const el = document.createElement("div");
@@ -2218,7 +2969,7 @@
           const dayMin = Math.round(daySec / 60);
 
           days.push({
-            name: (i === 0) ? t("today") : d.toLocaleDateString(LOCALES[currentLang], { weekday: "short" }),
+            name: (i === 0) ? t("today") : d.toLocaleDateString(LOCALES[currentLang], { weekday: currentLang === "ml" ? "narrow" : "short" }) /* Malayalam "short" is the full word */,
             isToday: i === 0,
             minutes: dayMin
           });
@@ -2233,7 +2984,7 @@
             : "bg-slate-800";
 
           return `
-            <div class="flex-1 flex flex-col items-center justify-end h-full group">
+            <div class="flex-1 min-w-0 flex flex-col items-center justify-end h-full group">
               <div class="text-[8px] font-mono font-bold text-slate-400 group-hover:text-white transition-opacity ${d.minutes > 0 ? '' : 'opacity-0'}">
                 ${d.minutes > 0 ? d.minutes + 'm' : ''}
               </div>
