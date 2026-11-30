@@ -667,6 +667,7 @@
   <script>
     const I18N = {
       en: {
+        last_full: "Tank was last full",
         under_min: "less than 1 minute",
         stopped_label: "Stopped",
         started_label: "Started",
@@ -801,6 +802,7 @@
         ran_for: "Ran for"
       },
       hi: {
+        last_full: "पिछली बार टंकी भरी",
         under_min: "1 मिनट से कम",
         stopped_label: "बंद",
         started_label: "चालू",
@@ -935,6 +937,7 @@
         ran_for: "चली"
       },
       hinglish: {
+        last_full: "Pichhli baar tanki bhari",
         under_min: "1 minute se kam",
         stopped_label: "Band",
         started_label: "Chalu",
@@ -1069,6 +1072,7 @@
         ran_for: "Chali"
       },
       pa: {
+        last_full: "ਪਿਛਲੀ ਵਾਰ ਟੈਂਕੀ ਭਰੀ",
         under_min: "1 ਮਿੰਟ ਤੋਂ ਘੱਟ",
         stopped_label: "ਬੰਦ",
         started_label: "ਚਾਲੂ",
@@ -2150,8 +2154,17 @@
       triggerHaptic("click");
     }
 
+    function renderLastFull(devId) {
+      const box = document.getElementById(`lastFull-${devId}`);
+      if (!box) return;
+      const run = getStoredHistory(devId).find(h => h.off === 1 && h.t > 100000); // newest first; t = 0 means no clock
+      box.classList.toggle("hidden", !run);
+      if (run) document.getElementById(`lastFullTime-${devId}`).textContent = formatWhen(run.t);
+    }
+
     function renderWeeklyHistory() {
       if (devices.length === 0) return;
+      devices.forEach(dev => renderLastFull(dev.id));
       const activeDevId = devices[0].id;
       const history = getStoredHistory(activeDevId);
 
@@ -2363,6 +2376,12 @@
             </div>
           </div>
 
+          <!-- Last time the tank filled up (from the run history) -->
+          <div id="lastFull-${dev.id}" class="hidden -mt-2 mb-4 p-3 rounded-2xl bg-emerald-300 text-slate-950 text-center">
+            <div class="text-xs font-bold">✅ ${t("last_full")}</div>
+            <div class="text-xl font-black" id="lastFullTime-${dev.id}"></div>
+          </div>
+
           <!-- Big Tactile One-Handed Motor Button (Optimized for Android Thumb) -->
           <div class="flex flex-col items-center justify-center py-2">
             <button id="btnAction-${dev.id}" onclick="triggerMotorToggle('${dev.id}')" disabled
@@ -2502,6 +2521,7 @@
       lucide.createIcons();
       devices.forEach(dev => {
         renderNotice(dev.id);
+        renderLastFull(dev.id);
         if (deviceStates[dev.id] && typeof deviceStates[dev.id].relay !== "undefined") updateDeviceStateDOM(dev.id, deviceStates[dev.id]);
       });
       updatePresenceDOM();
