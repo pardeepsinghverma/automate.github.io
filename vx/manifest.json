@@ -1,0 +1,11 @@
+{
+  "name": "Smart Tank Pro",
+  "short_name": "Smart Tank",
+  "description": "See your tank level and run the motor",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eef4f5",
+  "theme_color": "#eef4f5",
+  "icons": [{ "src": "../icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

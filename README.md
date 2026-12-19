@@ -23,3 +23,6 @@ Ultra-fast, zero-maintenance, serverless commercial IoT controller for automated
 4. Under **Source**, select **Deploy from a branch** → Branch: `main` → Folder: `/ (root)`.
 5. Click **Save**. Your app will be live globally at `https://<YOUR_USERNAME>.github.io/<YOUR_REPO>/`!
 
+## New app (`/vx`)
+
+`vx/` is the simpler app with the animated tank. It uses the same units, commands and paired tanks as the main app (`index.html`), which is unchanged. Add `?demo` to the address to try it without a unit. Check its rules with `node vx/logic.test.js`.
