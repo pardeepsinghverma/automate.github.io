@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src wss://broker.hivemq.com:8884; worker-src 'self' blob:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Tank log</title>
+<link rel="icon" type="image/svg+xml" href="../icon.svg">
+<style>
+:root { color-scheme:light dark; --bg:#eef4f5; --card:#fff; --ink:#10262c; --soft:#4d656c; --line:#d3e0e3; --warn:#8a4b00; --focus:#0b5fa5 }
+@media (prefers-color-scheme:dark) { :root { --bg:#0b1a1f; --card:#13262c; --ink:#e8f1f3; --soft:#a3b8be; --line:#26404a; --warn:#ffc77d; --focus:#8accff } }
+* { box-sizing:border-box; margin:0 }
+body { background:var(--bg); color:var(--ink); font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; padding:16px }
+main { max-width:560px; margin:0 auto }
+h1 { font-size:1.125rem }
+#level { font-size:2.5rem; font-weight:700; line-height:1.2; margin-top:12px; font-variant-numeric:tabular-nums }
+.soft { color:var(--soft) } .warn { color:var(--warn) }
+button { font:inherit; font-weight:600; color:inherit; background:var(--card); border:1px solid var(--line); border-radius:12px; min-height:48px; padding:0 18px; margin:16px 0; cursor:pointer }
+:focus-visible { outline:3px solid var(--focus); outline-offset:2px }
+table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); font-variant-numeric:tabular-nums }
+th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line) } th { font-size:.875rem }
+th:nth-child(2), td:nth-child(2), th:nth-child(3), td:nth-child(3) { text-align:right }
+</style>
+</head>
+<body>
+<main>
+  <h1>Tank log</h1>
+  <div role="status"><p id="level">-</p><p id="note" class="soft">Connecting...</p></div>
+  <div id="log" hidden>
+    <button id="save">Download the last 24 hours</button>
+    <table><thead><tr><th>Time</th><th>Sensor to water</th><th>Readings</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table>
+  </div>
+</main>
+<script src="mqtt.min.js"></script>
+<script src="logs.js?v=1"></script>
+</body>
+</html>
