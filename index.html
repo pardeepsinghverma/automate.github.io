@@ -842,6 +842,8 @@
         notice_timer_title: "Time limit reached. Motor stopped.",
         notice_timer_text: "Please check the water in the tank.",
         notice_blocked_title: "Motor did not start. Tank is full.",
+        notice_refused_title: "Motor did not start.",
+        notice_refused_text: "The motor unit cannot see the tank level. Check that the tank module has power and is added under Linked modules.",
         notice_blocked_text: "Try again after some water is used. If the tank is not full, call your technician.",
         notice_skipped_title: "Daily start skipped. Tank is full.",
         notice_skipped_text: "If the tank is not full, call your technician.",
@@ -2809,7 +2811,9 @@
           }
         }
         appendLog("ALERT", `[${data.type}] ${data.msg}`, "amber");
-        const kind = Object.hasOwn(ALERT_NOTICES, data.type) ? ALERT_NOTICES[data.type] : null;
+        // mesh units say why a start was refused; only "tank is full" is the probe units' "blocked"
+        const kind = data.type === "START_BLOCKED" ? (/full/i.test(String(data.msg)) ? "blocked" : "refused")
+          : Object.hasOwn(ALERT_NOTICES, data.type) ? ALERT_NOTICES[data.type] : null;
         if (kind && !retained) {
           if (kind === "blocked" && pendingRelay[devId]) { // the device answered: stop waiting
             clearTimeout(pendingRelay[devId].timer);
@@ -3405,7 +3409,8 @@
       if (tankText && tankWrap) {
         const known = data.sensorRaw === 0 || data.sensorRaw === 1;
         const full = data.sensorRaw === 0;
-        tankText.innerText = !known ? t("status_unknown") : t(full ? "tank_full" : "tank_normal");
+        tankText.innerText = (!known ? t("status_unknown") : t(full ? "tank_full" : "tank_normal")) +
+          (known && typeof data.levelCm === "number" && data.levelCm > 0 ? ` · ${data.levelCm.toFixed(0)} cm` : "");
         tankText.className = `text-xl font-bold ${full ? "text-emerald-400" : "text-slate-200"}`;
         tankWrap.className = `w-10 h-10 flex-shrink-0 rounded-xl flex items-center justify-center transition ${full ? "bg-emerald-500/20 text-emerald-400" : "bg-slate-800 text-slate-400"}`;
       }
