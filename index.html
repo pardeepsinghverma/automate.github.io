@@ -216,18 +216,18 @@
       <div class="w-16 h-16 mx-auto mb-3.5 rounded-2xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-400 shadow-lg shadow-sky-500/10">
         <i data-lucide="radio" class="w-8 h-8"></i>
       </div>
-      <h3 class="text-lg font-bold text-white mb-1" data-i18n="no_devices">No Devices Paired Yet</h3>
-      <p class="text-xs text-slate-400 max-w-xs mx-auto mb-5 leading-relaxed" data-i18n="no_devices_sub">
-        Plug your SmartTank controller into power, and scan the QR code on your product box to link it.
-      </p>
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-2 max-w-xs mx-auto">
+      <h3 class="text-lg font-bold text-white mb-1" data-i18n="setup_title">Set up your Smart Tank Pro</h3>
+      <p class="text-xs text-slate-400 max-w-xs mx-auto mb-4 leading-relaxed" data-i18n="setup_sub">Takes about 2 minutes. Start with the motor unit.</p>
+      <ol class="text-left text-sm text-slate-200 max-w-xs mx-auto space-y-3 mb-5 list-decimal pl-5">
+        <li data-i18n="setup_s1">Switch on the motor unit. The blue light comes on.</li>
+        <li><span data-i18n="setup_s2">On this phone, open Wi-Fi settings and join</span> <b>Smart Tank …</b>. <span data-i18n="setup_s2b">Its full name and password are on the unit's sticker.</span></li>
+        <li><span data-i18n="setup_s3">A setup page opens by itself. If not, open</span> <a href="http://192.168.4.1" target="_blank" rel="noopener" class="text-sky-400 underline">192.168.4.1</a>. <span data-i18n="setup_s3b">Choose your home Wi-Fi and type its password.</span></li>
+        <li data-i18n="setup_s4">Tap Add to app on that page. You come back here and the unit is added.</li>
+      </ol>
+      <div class="flex flex-col items-center justify-center gap-2 max-w-xs mx-auto">
         <button onclick="openModal('modalAddDevice')"
-          class="w-full py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs transition shadow-lg shadow-sky-600/30" data-i18n="pair_first">
-          Pair Your First Device
-        </button>
-        <button onclick="startInteractiveTour(0)"
-          class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs transition border border-slate-700">
-          <span data-i18n="view_guide">📖 How It Works</span>
+          class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs transition border border-slate-700" data-i18n="setup_manual">
+          Add with ID and key instead
         </button>
       </div>
     </div>
@@ -716,6 +716,23 @@
         no_devices: "No Devices Paired Yet",
         no_devices_sub: "Plug your SmartTank controller into power, and scan the QR code on your product box to link it.",
         pair_first: "Pair Your First Device",
+        setup_title: "Set up your Smart Tank Pro",
+        setup_sub: "Takes about 2 minutes. Start with the motor unit.",
+        setup_s1: "Switch on the motor unit. The blue light comes on.",
+        setup_s2: "On this phone, open Wi-Fi settings and join",
+        setup_s2b: "Its full name and password are on the unit's sticker.",
+        setup_s3: "A setup page opens by itself. If not, open",
+        setup_s3b: "Choose your home Wi-Fi and type its password.",
+        setup_s4: "Tap Add to app on that page. You come back here and the unit is added.",
+        setup_manual: "Add with ID and key instead",
+        modules_title: "Linked modules",
+        modules_new: "New module found. Is it yours?",
+        modules_none: "Switch on your tank module within reach. It joins by itself; then add it here.",
+        mod_add: "Add",
+        mod_remove: "Remove",
+        mod_added: "Added",
+        mod_notheard: "not heard",
+        mod_fault: "sensor fault",
         view_guide: "📖 How It Works",
         live_activity: "Live Activity & Events",
         view_log: "View Log",
@@ -2687,6 +2704,17 @@
         connectTimeout: 5000
       });
 
+      // Every command to one unit carries that unit's pairing key; units from mesh v25 ignore control without it.
+      const rawPublish = mqttClient.publish.bind(mqttClient);
+      mqttClient.publish = (topic, msg, ...rest) => {
+        const m = /^smarttank\/([^/]+)\/cmd$/.exec(topic);
+        const dev = m && devices.find(d => d.id === m[1]);
+        if (dev && dev.key && typeof msg === "string") {
+          try { const o = JSON.parse(msg); o.key = dev.key; msg = JSON.stringify(o); } catch (e) { /* not JSON: send as is */ }
+        }
+        return rawPublish(topic, msg, ...rest);
+      };
+
       mqttClient.on("connect", () => {
         document.getElementById("mqttDot").className = "w-2 h-2 rounded-full bg-emerald-500";
         document.getElementById("mqttStatusText").innerText = "Cloud Gateway Live";
@@ -3156,6 +3184,8 @@
             </div>
           </div>
 
+          <div id="modules-${dev.id}" class="hidden mt-4 pt-3.5 border-t border-slate-800/80"></div>
+
           <!-- =============================================================== -->
           <!-- SMART PRESETS & AUTOMATIONS ACCORDION (Elderly-Friendly)       -->
           <!-- =============================================================== -->
@@ -3279,7 +3309,55 @@
     }
 
     // Fast Dynamic DOM Updater (Zero Thrashing)
+    // Modules the motor unit hears in its mesh (only units that report them, e.g. mesh v25+). Values come from the device: text only.
+    function renderModules(devId, mods) {
+      const box = document.getElementById(`modules-${devId}`);
+      if (!box || !Array.isArray(mods)) return;
+      box.classList.remove("hidden");
+      box.textContent = "";
+      const h = document.createElement("h3");
+      h.className = "text-xs font-bold text-white tracking-wide mb-2";
+      h.textContent = t("modules_title");
+      box.appendChild(h);
+      if (!mods.length) {
+        const p = document.createElement("p");
+        p.className = "text-[11px] text-slate-400";
+        p.textContent = t("modules_none");
+        box.appendChild(p);
+      }
+      mods.slice().sort((a, b) => b.linked - a.linked).forEach(m => {
+        const row = document.createElement("div");
+        row.className = "flex items-center justify-between gap-2 p-2.5 mb-2 rounded-xl border " + (m.linked ? "bg-slate-900/70 border-slate-800" : "bg-amber-500/10 border-amber-500/40");
+        const txt = document.createElement("div");
+        txt.className = "text-xs text-slate-200";
+        const role = String(m.role || "module"), id = String(m.id || "").replace(/[^0-9A-F]/gi, "");
+        let line = role.charAt(0).toUpperCase() + role.slice(1) + " " + id;
+        if (!m.on) line += " (" + t("mod_notheard") + ")";
+        else if (typeof m.cm === "number") line += m.cm > 0 ? ` · ${m.cm.toFixed(1)} cm` : " · " + t("mod_fault");
+        txt.textContent = line;
+        if (!m.linked) {
+          const q = document.createElement("div");
+          q.className = "text-[10px] text-amber-300 font-bold";
+          q.textContent = t("modules_new");
+          txt.appendChild(q);
+        }
+        const btn = document.createElement("button");
+        btn.className = "shrink-0 px-3 min-h-[40px] rounded-lg text-xs font-bold " + (m.linked ? "bg-slate-800 text-slate-300 border border-slate-700" : "bg-sky-600 text-white");
+        btn.textContent = m.linked ? t("mod_remove") : t("mod_add");
+        btn.onclick = () => {
+          if (m.linked && !confirm(t("mod_remove") + " " + id + "?")) return;
+          if (mqttClient && mqttClient.connected)
+            mqttClient.publish(`smarttank/${devId}/cmd`, JSON.stringify({ cmd: m.linked ? "unlink" : "link", module: id }), { qos: 1 });
+          btn.disabled = true;
+        };
+        row.appendChild(txt);
+        row.appendChild(btn);
+        box.appendChild(row);
+      });
+    }
+
     function updateDeviceStateDOM(devId, data) {
+      renderModules(devId, data.modules);
       const isRunning = data.relay === 1;
 
       const btn = document.getElementById(`btnAction-${devId}`);
