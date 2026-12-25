@@ -104,7 +104,35 @@
     [id^="modal"].fixed > div { margin: auto; }
     /* Technical details stay hidden until "For technician" is tapped */
     body:not(.show-tech) .tech { display: none !important; }
+    /* Animated tank for mesh units (shapes and motion from vx/index.html): in = filling, out = water in use */
+    .tankpic svg { width: 100%; max-width: 150px; height: auto; display: block }
+    .tankpic .pipe { fill: none; stroke: #475569; stroke-width: 16 } .tankpic .shell { fill: none; stroke: #475569; stroke-width: 6 }
+    .tankpic .glass { fill: #0f172a } .tankpic .lid { fill: #475569 } .tankpic .tick { stroke: #475569; stroke-width: 2 }
+    .tankpic .water { transition: transform 1.4s ease-out }
+    .tankpic .deep { fill: #0284c7 } .tankpic .back { fill: #38bdf8 }
+    .tankpic .wave { animation: tpwave 7s linear infinite } .tankpic .back { animation-duration: 11s; animation-direction: reverse }
+    .tankpic.in .wave { animation-duration: 2.6s } .tankpic.in .back { animation-duration: 4s } .tankpic.out .wave { animation-duration: 4.5s }
+    .tankpic .stream, .tankpic .drip, .tankpic .bub { opacity: 0; transition: opacity .4s }
+    .tankpic .stream, .tankpic .drip { fill: none; stroke: #0ea5e9; stroke-linecap: round }
+    .tankpic.in .stream { opacity: 1; animation: tprun .5s linear infinite } .tankpic.in .bub { opacity: 1 }
+    .tankpic.out .drip { opacity: 1; animation: tprun .9s linear infinite }
+    .tankpic .bub circle { fill: #fff; opacity: .55; animation: tprise 2.2s ease-in infinite }
+    .tankpic .bub circle:nth-child(2) { animation-delay: .7s } .tankpic .bub circle:nth-child(3) { animation-delay: 1.4s } .tankpic .bub circle:nth-child(4) { animation-delay: 1.9s }
+    .tankpic .arrow { fill: none; stroke: #fff; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; opacity: 0 }
+    .tankpic.in .up, .tankpic.out .down { opacity: .9; animation: tpnudge 1.6s ease-in-out infinite alternate }
+    .tankpic.out .down { --by: 10px } .tankpic.in .up { --by: -10px }
+    .tankpic .pump circle { fill: #1e293b; stroke: #475569; stroke-width: 6 } .tankpic .pump path { fill: #475569; transform-origin: 26px 22px }
+    .tankpic.motor .pump circle { fill: #10b981; stroke: #10b981 } .tankpic.motor .pump path { fill: #fff; animation: tpspin .9s linear infinite }
+    .tankpic .unknown { display: none; fill: #94a3b8; font-size: 72px; font-weight: 600; text-anchor: middle } .tankpic.nolevel .unknown { display: block }
+    .tankpic.nolevel .water { opacity: .35 }
+    @keyframes tpwave { to { transform: translateX(-200px) } }
+    @keyframes tprun { to { stroke-dashoffset: -28 } }
+    @keyframes tprise { from { transform: translateY(0) } to { transform: translateY(-150px); opacity: 0 } }
+    @keyframes tpnudge { to { transform: translateY(var(--by)) } }
+    @keyframes tpspin { to { transform: rotate(360deg) } }
+    @media (prefers-reduced-motion: reduce) { .tankpic * { animation: none !important; transition: none !important } }
   </style>
+  <script src="vx/logic.js"></script>
 </head>
 
 <body class="text-slate-100 min-h-screen flex flex-col justify-between selection:bg-sky-500 selection:text-white">
@@ -726,6 +754,13 @@
         setup_s4: "Tap Add to app on that page. You come back here and the unit is added.",
         setup_manual: "Add with ID and key instead",
         modules_title: "Linked modules",
+        tp_filling: "Filling",
+        tp_using: "Water in use",
+        tp_steady: "Level steady",
+        tp_pumping: "Motor on",
+        tp_nolevel: "No level reading",
+        tp_depth: "Empty tank depth (cm from sensor)",
+        tp_save: "Save",
         modules_new: "New module found. Is it yours?",
         modules_none: "Switch on your tank module within reach. It joins by itself; then add it here.",
         mod_add: "Add",
@@ -3159,6 +3194,41 @@
             </div>
           </div>
 
+          <!-- Animated tank, only for mesh units (their state carries "modules") -->
+          <div id="tankPic-${dev.id}" class="hidden -mt-2 mb-4 p-3.5 rounded-2xl bg-slate-900/60 border border-slate-800/80">
+            <div class="flex items-center gap-4">
+              <div class="tankpic w-2/5 shrink-0" id="tankPicBox-${dev.id}">
+                <svg viewBox="0 -6 270 336" role="img" aria-label="Water tank"><defs><clipPath id="tpin-${dev.id}"><rect x="38" y="53" width="184" height="244" rx="22"/></clipPath></defs>
+                  <path class="pipe" d="M0 22H84V48"/><path class="pipe" d="M222 264H252V288"/>
+                  <g class="pump"><circle cx="26" cy="22" r="22"/><path d="M26 22c-9-3-9-13 0-15 3 5 3 10 0 15zm0 0c2-9 11-12 15-4-4 5-9 6-15 4zm0 0c9 3 9 13 0 15-3-5-3-10 0-15zm0 0c-2 9-11 12-15 4 4-5 9-6 15-4z"/></g>
+                  <rect class="glass" x="38" y="53" width="184" height="244" rx="22"/>
+                  <path class="tick" d="M42 114h14M42 175h14M42 236h14"/>
+                  <path class="stream" d="M84 50V297" stroke-width="10" stroke-dasharray="20 8"/>
+                  <g clip-path="url(#tpin-${dev.id})"><g class="water" style="transform:translateY(250px)">
+                    <path class="back wave" d="M30 59q50-13 100 0t100 0 100 0 100 0 100 0V560H30z"/>
+                    <path class="deep wave" d="M30 63q50 13 100 0t100 0 100 0 100 0 100 0V560H30z"/>
+                    <g class="bub"><circle cx="84" cy="235" r="5"/><circle cx="100" cy="250" r="3.5"/><circle cx="70" cy="245" r="4"/><circle cx="92" cy="262" r="3"/></g>
+                  </g></g>
+                  <path class="arrow up" d="M112 196l18-18 18 18"/><path class="arrow down" d="M112 178l18 18 18-18"/>
+                  <rect class="shell" x="38" y="53" width="184" height="244" rx="22"/><rect class="lid" x="98" y="38" width="64" height="14" rx="5"/>
+                  <path class="drip" d="M252 292V326" stroke-width="9" stroke-dasharray="12 16"/>
+                  <text class="unknown" x="130" y="200">?</text>
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <div class="text-5xl font-black text-white tabular-nums" id="tankPicPct-${dev.id}"></div>
+                <div class="text-lg font-bold text-sky-300" id="tankPicFlow-${dev.id}" role="status"></div>
+                <div class="text-xs text-slate-400 mt-1" id="tankPicCm-${dev.id}"></div>
+              </div>
+            </div>
+            <form class="mt-3 flex items-end gap-2" onsubmit="saveTankDepth(event, '${dev.id}')">
+              <label class="flex-1 text-[11px] text-slate-400">${t("tp_depth")}
+                <input id="tankPicDepth-${dev.id}" type="number" min="21" max="500" required class="mt-1 w-full min-h-[44px] px-3 rounded-lg bg-slate-950 border border-slate-700 text-white text-base">
+              </label>
+              <button class="min-h-[44px] px-4 rounded-lg bg-slate-800 border border-slate-700 text-slate-200 text-sm font-bold">${t("tp_save")}</button>
+            </form>
+          </div>
+
           <!-- Last time the tank filled up (from the run history) -->
           <div id="lastFull-${dev.id}" class="hidden -mt-2 mb-4 p-3 rounded-2xl bg-emerald-300 text-slate-950 text-center">
             <div class="text-xs font-bold">✅ ${t("last_full")}</div>
@@ -3360,8 +3430,36 @@
       });
     }
 
+    // Level history per unit while the app is open: { t, h } with h = -cm from the sensor, so higher = more water
+    const tankSamples = {};
+    function renderTankPic(devId, data) {
+      const box = document.getElementById(`tankPic-${devId}`), pic = document.getElementById(`tankPicBox-${devId}`);
+      if (!box || !pic || !Array.isArray(data.modules)) return;
+      box.classList.remove("hidden");
+      const now = Date.now(), cm = typeof data.levelCm === "number" && data.levelCm > 0 ? data.levelCm : null;
+      const sm = tankSamples[devId] = (tankSamples[devId] || []).filter(x => now - x.t < 1800000);
+      if (cm !== null) sm.push({ t: now, h: -cm });
+      const dir = window.Tank ? Tank.trend(sm, now) : "";
+      const motor = data.relay === 1, level = cm !== null && typeof data.level === "number" ? data.level : null;
+      const flow = dir === "up" ? "in" : dir === "down" ? "out" : motor ? "in" : "";
+      pic.className = "tankpic w-2/5 shrink-0" + (flow ? " " + flow : "") + (motor ? " motor" : "") + (level === null ? " nolevel" : "");
+      pic.querySelector(".water").style.transform = `translateY(${(100 - (level ?? 50)) / 100 * 232}px)`;
+      document.getElementById(`tankPicPct-${devId}`).textContent = level === null ? "--" : level + "%";
+      document.getElementById(`tankPicFlow-${devId}`).textContent =
+        level === null ? t("tp_nolevel") : dir === "up" ? t("tp_filling") : dir === "down" ? t("tp_using") : motor ? t("tp_pumping") : t("tp_steady");
+      document.getElementById(`tankPicCm-${devId}`).textContent = cm === null ? "" : `${cm.toFixed(1)} cm`;
+      const depth = document.getElementById(`tankPicDepth-${devId}`);
+      if (depth && !depth.matches(":focus") && typeof data.emptyCm === "number") depth.value = data.emptyCm;
+    }
+    function saveTankDepth(e, devId) {
+      e.preventDefault();
+      const v = Number(document.getElementById(`tankPicDepth-${devId}`).value);
+      if (mqttClient && mqttClient.connected) mqttClient.publish(`smarttank/${devId}/cmd`, JSON.stringify({ empty_cm: v }), { qos: 1 });
+    }
+
     function updateDeviceStateDOM(devId, data) {
       renderModules(devId, data.modules);
+      renderTankPic(devId, data);
       const isRunning = data.relay === 1;
 
       const btn = document.getElementById(`btnAction-${devId}`);
